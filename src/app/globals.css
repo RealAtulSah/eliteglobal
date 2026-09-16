@@ -1,26 +1,172 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: #00A3FF;
+  --color-primary-hover: #2F6FED;
+  --color-secondary: #0B1220;
+  --color-accent: #FF7A00;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --background: #0B1220;
+  --foreground: #ffffff;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Glass panel utility */
+.glass-panel {
+  background: rgba(16, 24, 38, 0.6);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(90deg, #00A3FF, #2F6FED);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ========== ANIMATED GRADIENT MESH HERO ========== */
+.hero-gradient-mesh {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.hero-gradient-mesh::before,
+.hero-gradient-mesh::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  animation: heroFloat 12s ease-in-out infinite alternate;
+}
+
+.hero-gradient-mesh::before {
+  width: 60%;
+  height: 60%;
+  top: -10%;
+  right: -10%;
+  background: radial-gradient(circle, rgba(0,163,255,0.25) 0%, rgba(47,111,237,0.1) 50%, transparent 70%);
+}
+
+.hero-gradient-mesh::after {
+  width: 50%;
+  height: 50%;
+  bottom: -15%;
+  left: -5%;
+  background: radial-gradient(circle, rgba(47,111,237,0.2) 0%, rgba(0,163,255,0.08) 50%, transparent 70%);
+  animation-delay: -6s;
+  animation-direction: alternate-reverse;
+}
+
+.hero-blob-1 {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  top: 20%;
+  left: 50%;
+  background: radial-gradient(circle, rgba(0,163,255,0.18), transparent 70%);
+  border-radius: 50%;
+  filter: blur(80px);
+  animation: heroFloat 10s ease-in-out infinite alternate;
+  animation-delay: -3s;
+}
+
+.hero-blob-2 {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  top: 60%;
+  right: 15%;
+  background: radial-gradient(circle, rgba(47,111,237,0.15), transparent 70%);
+  border-radius: 50%;
+  filter: blur(80px);
+  animation: heroFloat 14s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes heroFloat {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(30px, -20px) scale(1.05); }
+  100% { transform: translate(-20px, 15px) scale(0.95); }
+}
+
+/* ========== SECTION GLOW ACCENTS ========== */
+@keyframes glowPulse {
+  0% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.1); }
+  100% { opacity: 0.4; transform: scale(1); }
+}
+
+@property --gradient-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes border-spin {
+  0% { --gradient-angle: 0deg; }
+  100% { --gradient-angle: 360deg; }
+}
+
+.animate-border-spin {
+  animation: border-spin 4s linear infinite;
+}
+
+.glow-accent {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  pointer-events: none;
+  z-index: 0;
+  animation: glowPulse 5s ease-in-out infinite;
+}
+
+/* ========== MARQUEE / LOGO CAROUSEL ========== */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* ========== ANIMATED GRID OVERLAY ========== */
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 4rem 4rem;
+  mask-image: radial-gradient(ellipse 60% 50% at 50% 50%, #000 70%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 60% 50% at 50% 50%, #000 70%, transparent 100%);
+}
+
+/* ========== REDUCED MOTION ========== */
+@media (prefers-reduced-motion: reduce) {
+  .hero-gradient-mesh::before,
+  .hero-gradient-mesh::after,
+  .hero-blob-1,
+  .hero-blob-2 {
+    animation: none !important;
+  }
+  .marquee-track {
+    animation: none !important;
+  }
 }
