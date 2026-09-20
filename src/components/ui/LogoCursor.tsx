@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 export function LogoCursor() {
   const cursorRef = useRef<HTMLDivElement>(null);
   const tiltRef = useRef<HTMLDivElement>(null);
-  const imgRef = useRef<HTMLImageElement>(null);
+  const sphereRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia(
@@ -14,13 +14,13 @@ export function LogoCursor() {
 
     const cursor = cursorRef.current;
     const tilt = tiltRef.current;
-    const image = imgRef.current;
+    const sphere = sphereRef.current;
 
-    if (!cursor || !tilt || !image || !mediaQuery.matches) return;
+    if (!cursor || !tilt || !sphere || !mediaQuery.matches) return;
 
     const elCursor = cursor;
     const elTilt = tilt;
-    const elImage = image;
+    const elSphere = sphere;
 
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -47,6 +47,7 @@ export function LogoCursor() {
 
     let isInside = false;
     let rafId: number | null = null;
+    let sphereAngle = 0;
 
     const lerp = (start: number, end: number, factor: number) =>
       start + (end - start) * factor;
@@ -62,34 +63,10 @@ export function LogoCursor() {
       elCursor.classList.toggle("is-hovering", !!hoverTarget);
     }
 
-    function updateSpinSpeed() {
-      if (reducedMotion.matches) return;
-
-      const movementSpeed = Math.min(speed, 80);
-
-      /*
-        Idle: 6s
-        Fast movement: approaches 2.5s
-      */
-      const normalized = clamp(movementSpeed / 80, 0, 1);
-
-      const duration =
-        6 - normalized * 3.5;
-
-      elImage.style.setProperty(
-        "--spin-duration",
-        `${duration.toFixed(2)}s`
-      );
-    }
-
     function animate() {
       currentX = lerp(currentX, mouseX, 0.2);
       currentY = lerp(currentY, mouseY, 0.2);
 
-      /*
-        The outer cursor uses translate3d only.
-        The logo itself stays centered around the pointer.
-      */
       elCursor.style.transform =
         `translate3d(${currentX - 24}px, ${currentY - 24}px, 0)`;
 
@@ -107,9 +84,6 @@ export function LogoCursor() {
           `${currentTiltY.toFixed(2)}deg`
         );
 
-        /*
-          Gradually reduce velocity when the mouse stops.
-        */
         velocityX = lerp(velocityX, 0, 0.12);
         velocityY = lerp(velocityY, 0, 0.12);
 
@@ -118,22 +92,16 @@ export function LogoCursor() {
           velocityY * velocityY
         );
 
-        /*
-          Tilt follows movement direction.
-        */
-        targetTiltX = clamp(
-          velocityY * -0.55,
-          -20,
-          20
-        );
+        targetTiltX = clamp(velocityY * -0.45, -15, 15);
+        targetTiltY = clamp(velocityX * 0.45, -15, 15);
 
-        targetTiltY = clamp(
-          velocityX * 0.55,
-          -20,
-          20
-        );
-
-        updateSpinSpeed();
+        // Smooth horizontal 3D rotation:
+        // Base steady rotation: 0.2 frames per tick (~1.9s per full 360 turn)
+        // Velocity adds responsive rotation in the direction of mouse travel
+        const rotationDelta = 0.2 + (velocityX * 0.04);
+        sphereAngle = (sphereAngle + rotationDelta + 24000) % 24;
+        const frameIndex = Math.floor(sphereAngle) % 24;
+        elSphere.style.backgroundPosition = `${-frameIndex * 48}px 0px`;
       } else {
         targetTiltX = 0;
         targetTiltY = 0;
@@ -141,15 +109,9 @@ export function LogoCursor() {
         currentTiltX = lerp(currentTiltX, 0, 0.15);
         currentTiltY = lerp(currentTiltY, 0, 0.15);
 
-        elTilt.style.setProperty(
-          "--tilt-x",
-          `${currentTiltX}deg`
-        );
-
-        elTilt.style.setProperty(
-          "--tilt-y",
-          `${currentTiltY}deg`
-        );
+        elTilt.style.setProperty("--tilt-x", "0deg");
+        elTilt.style.setProperty("--tilt-y", "0deg");
+        elSphere.style.backgroundPosition = "0px 0px";
       }
 
       previousX = mouseX;
@@ -198,16 +160,6 @@ export function LogoCursor() {
       elCursor.classList.remove("is-hidden");
     }
 
-    const handleReducedMotionChange = () => {
-      if (reducedMotion.matches) {
-        elImage.style.animation = "none";
-        targetTiltX = 0;
-        targetTiltY = 0;
-      } else {
-        elImage.style.animation = "";
-      }
-    };
-
     window.addEventListener(
       "mousemove",
       handleMouseMove,
@@ -238,8 +190,6 @@ export function LogoCursor() {
       { passive: true }
     );
 
-    reducedMotion.addEventListener("change", handleReducedMotionChange);
-
     elCursor.classList.add("is-hidden");
 
     rafId = requestAnimationFrame(animate);
@@ -251,21 +201,13 @@ export function LogoCursor() {
       window.removeEventListener("mouseup", handleMouseUp);
       window.removeEventListener("mouseleave", handleMouseLeave);
       window.removeEventListener("mouseenter", handleMouseEnter);
-      reducedMotion.removeEventListener("change", handleReducedMotionChange);
     };
   }, []);
 
   return (
     <div id="logo-cursor" ref={cursorRef} aria-hidden="true">
       <div className="logo-cursor-tilt" ref={tiltRef}>
-        <img
-          ref={imgRef}
-          src="/icon_logo.png"
-          alt=""
-          draggable="false"
-          width="128"
-          height="128"
-        />
+        <div className="logo-cursor-sphere" ref={sphereRef} />
       </div>
     </div>
   );

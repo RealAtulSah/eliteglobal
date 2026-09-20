@@ -20,7 +20,7 @@ Removed redundant top contact bar (`+1 (800) 123-4567` and `sales@hyphenet.net`)
 - Sharp & QtFastStart & PyAV (Asset Optimization)
 
 ### Completed Features
-- Interactive 3D Spinning & Tilting Logo Cursor (`/icon_logo.png`) with velocity-based physics, hover scaling, and click feedback
+- True 3D Horizontal Rotating Logo Cursor (24-angle turntable from `ChatGPT Image Sep 20, 2026, 11_58_25 PM.png`) with directional velocity physics, hover scaling, and click feedback
 - Integrated official metallic & orange "Elite Global" image logo in Header and Footer (from `ChatGPT Image Sep 20, 2026, 11_32_25 PM.png`)
 - Removed top contact information bar from header navigation
 - Pricing section & comparison UI redesign with glassmorphism effects
@@ -225,3 +225,42 @@ Integrate custom 3D logo cursor using `/icon_logo.png` with HTML markup, preload
 
 ### Recommended Next Step
 Verify cursor feel and responsiveness at http://localhost:3000.
+
+---
+
+## 2026-09-21 — Upgraded Cursor to True 3D Horizontal Rotation (24-Angle Turntable)
+
+### User Request
+"ye jo icon hai na ye avi sirf as a image veritcal 2d image round kr kraha hai. mujhe aisa nahi chahiye. ye 'ChatGPT Image Sep 20, 2026, 11_58_25 PM' file issi folder mei hai, isme sare angle se image hai, mujhe jo cursor hai wo horiontally rotate krna chahiye aisa kro, with smooth transition"
+
+### Work Completed
+- Located `ChatGPT Image Sep 20, 2026, 11_58_25 PM.png` containing a 4x6 grid of 24 horizontal perspective views (0° to 345° in 15° steps).
+- Extracted and centered all 24 frames without text labels into a 3072x128 high-definition WebP sprite sheet at `public/images/sphere-spritesheet.webp` (181 KB) and `public/images/sphere-spritesheet.png`.
+- Replaced the flat 2D `rotateZ` animation with a true 3D horizontal turntable animation in `src/components/ui/LogoCursor.tsx`:
+  - Frame index dynamically steps through all 24 angles.
+  - Idle state smoothly glides through 360° horizontally (~1.9s per full turn).
+  - Horizontal mouse velocity (`velocityX`) influences the rotation dynamically — moving right speeds up clockwise rotation, moving left turns counter-clockwise, with smooth lerp momentum decay.
+- Updated `src/app/globals.css`:
+  - Replaced `.logo-cursor img` and 2D keyframe with `.logo-cursor-sphere` sprite background sizing (`1152px 48px`).
+  - Maintained 3D perspective tilt (`rotateX`, `rotateY`), hover scale (`1.4`), and click compression (`0.85`).
+- Updated `src/app/layout.tsx` to preload `/images/sphere-spritesheet.webp`.
+- Verified in browser subagent on `http://localhost:3000` with live screenshots confirming true 3D horizontal rotation across different sphere angles.
+- Verified `npm run build` production compilation (17/17 static routes).
+
+### Files Created
+- `public/images/sphere-spritesheet.webp`
+- `public/images/sphere-spritesheet.png`
+- `public/images/sphere_frames/*.webp` (24 individual frame backups)
+
+### Files Modified
+- `src/components/ui/LogoCursor.tsx`
+- `src/app/globals.css`
+- `src/app/layout.tsx`
+- `editing.md`
+
+### Testing
+- Subagent browser inspection verified true 3D horizontal turntable rotation, velocity responsiveness, and hover scaling on `http://localhost:3000`.
+- Next.js build (`npm run build`) passed with all 17 routes static.
+
+### Recommended Next Step
+Test the horizontal 3D rotation feel at http://localhost:3000.

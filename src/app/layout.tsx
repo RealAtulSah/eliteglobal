@@ -24,7 +24,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} antialiased dark`} suppressHydrationWarning>
       <head>
-        <link rel="preload" as="image" href="/icon_logo.png" />
+        <link rel="preload" as="image" href="/images/sphere-spritesheet.webp" />
       </head>
       <body className="min-h-screen flex flex-col bg-background text-foreground font-sans" suppressHydrationWarning>
         <LogoCursor />

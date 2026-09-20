@@ -250,19 +250,18 @@ select option:checked {
     will-change: transform;
   }
 
-  #logo-cursor img {
+  .logo-cursor-sphere {
     display: block;
     width: 48px;
     height: 48px;
-    object-fit: contain;
+    background-image: url('/images/sphere-spritesheet.webp');
+    background-size: 1152px 48px;
+    background-position: 0px 0px;
+    background-repeat: no-repeat;
     user-select: none;
     -webkit-user-drag: none;
     filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
-
-    animation: logo-cursor-spin 6s linear infinite;
-    animation-duration: var(--spin-duration, 6s);
-    transform-origin: center;
-    will-change: transform;
+    will-change: background-position;
   }
 
   #logo-cursor.is-hovering .logo-cursor-tilt {
@@ -273,25 +272,11 @@ select option:checked {
     --cursor-scale: 0.85;
   }
 
-  @keyframes logo-cursor-spin {
-    from {
-      transform: rotateZ(0deg);
-    }
-
-    to {
-      transform: rotateZ(360deg);
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
     #logo-cursor .logo-cursor-tilt {
       --tilt-x: 0deg;
       --tilt-y: 0deg;
       transition: transform 0.15s ease;
-    }
-
-    #logo-cursor img {
-      animation: none;
     }
   }
 }
