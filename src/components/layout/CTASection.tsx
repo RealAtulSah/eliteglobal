@@ -7,7 +7,7 @@ export function CTASection() {
   return (
     <section 
       className="relative pt-32 pb-20 md:pt-40 md:pb-24 z-0 bg-fixed bg-cover bg-center"
-      style={{ backgroundImage: 'url("/cta-new-bg.jpg")' }}
+      style={{ backgroundImage: 'url("/cta-new-bg.webp")' }}
     >
       {/* Dark overlay to ensure text readability */}
       <div className="absolute inset-0 bg-[#0a101a]/60 z-0" />

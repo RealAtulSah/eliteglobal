@@ -27,6 +27,15 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        source: "/posters/:all*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
         source: "/:file(.*\\.(?:mp4|webm|webp|png|jpg|jpeg|svg|ico))",
         headers: [
           {

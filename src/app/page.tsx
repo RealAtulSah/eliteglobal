@@ -404,7 +404,7 @@ function ComparisonSection() {
         <div className="sticky top-0 w-full h-screen overflow-hidden bg-white">
           <div className="relative w-full max-h-[70vh] overflow-hidden">
             <Image
-              src="/comparison-bg.png"
+              src="/comparison-bg.webp"
               alt="Comparison Background"
               width={1920}
               height={1080}
@@ -494,6 +494,7 @@ export default function Home() {
           muted 
           playsInline 
           preload="auto"
+          poster="/posters/Ribbons_forming_glowing_text_1080p_202609091807.webp"
           className="absolute inset-0 w-full h-full object-cover z-[1] opacity-70 scale-[1.3]"
         >
           <source src="/videos/Ribbons_forming_glowing_text_1080p_202609091807.mp4" type="video/mp4" />
@@ -654,6 +655,7 @@ export default function Home() {
           muted 
           playsInline 
           preload="auto"
+          poster="/posters/Digital_security_shield_glowing_1080p_20260910230635.webp"
           className="absolute inset-0 w-full h-full object-cover -z-20"
         >
           <source src="/Digital_security_shield_glowing_1080p_20260910230635.mp4" type="video/mp4" />

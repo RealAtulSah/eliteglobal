@@ -27,7 +27,7 @@ export function PricingComparison() {
   return (
     <section 
       className="py-20 md:py-28 relative bg-cover bg-center bg-fixed"
-      style={{ backgroundImage: 'url("/pexels-steve-12623750.jpg")' }}
+      style={{ backgroundImage: 'url("/pexels-steve-12623750.webp")' }}
     >
       {/* Overall semi-transparent overlay */}
       <div className="absolute inset-0 bg-white/40 z-0" />

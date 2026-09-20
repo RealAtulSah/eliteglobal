@@ -23,6 +23,7 @@ export default function AboutPage() {
           muted 
           playsInline 
           preload="auto"
+          poster="/posters/about-hero-new.webp"
           className="absolute inset-0 w-full h-full object-cover z-0"
         >
           <source src="/videos/about-hero-new.mp4" type="video/mp4" />
@@ -98,6 +99,7 @@ export default function AboutPage() {
           muted 
           playsInline 
           preload="auto"
+          poster="/posters/12280043_1920_1080_30fps.webp"
           className="absolute inset-0 w-full h-full object-cover z-0"
         >
           <source src="/videos/12280043_1920_1080_30fps.mp4" type="video/mp4" />
