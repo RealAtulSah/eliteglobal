@@ -148,6 +148,8 @@ Push commit to GitHub to deploy instant poster rendering on Vercel.
 
 ### Testing
 - `npm run build` completed with 0 errors and all 17 static routes successfully prerendered.
+- Pushed commit `acb2232` to GitHub `origin/main`.
+- Live browser inspection at `https://eliteglobal-flax.vercel.app/` confirmed that the top contact info bar (`+1 (800) 123-4567` and `sales@hyphenet.net`) is completely removed.
 
 ### Recommended Next Step
-Commit and push changes to GitHub repository for automatic Vercel deployment.
+None. Live site is up to date and verified.
