@@ -201,82 +201,250 @@ select option:checked {
     cursor: none !important;
   }
 
-  input[type="text"],
-  input[type="search"],
-  input[type="email"],
-  input[type="url"],
-  input[type="tel"],
-  input[type="password"],
-  textarea {
-    cursor: text !important;
-  }
-
-  #logo-cursor {
+  #cyber-cursor {
     --cursor-scale: 1;
-    --tilt-x: 0deg;
-    --tilt-y: 0deg;
+    --cursor-rot: 0deg;
+    --cursor-pitch: 0deg;
 
     position: fixed;
     left: 0;
     top: 0;
-    width: 48px;
-    height: 48px;
+    width: 100px;
+    height: 64px;
     pointer-events: none;
     z-index: 999999;
     will-change: transform;
-    transform: translate3d(-100px, -100px, 0);
+    transform: translate3d(-200px, -200px, 0);
     opacity: 1;
     transition: opacity 0.2s ease;
   }
 
-  #logo-cursor.is-hidden {
+  #cyber-cursor.is-hidden {
     opacity: 0;
   }
 
-  .logo-cursor-tilt {
+  .cyber-cursor-tilt {
+    position: relative;
     width: 100%;
     height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    perspective: 400px;
+    transform-origin: 50px 20px;
     transform:
-      rotateX(var(--tilt-x))
-      rotateY(var(--tilt-y))
+      rotate(var(--cursor-rot))
+      rotateX(var(--cursor-pitch))
       scale(var(--cursor-scale));
     transition:
-      transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+      transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
     transform-style: preserve-3d;
     will-change: transform;
   }
 
-  .logo-cursor-sphere {
-    display: block;
-    width: 48px;
-    height: 48px;
-    background-image: url('/images/sphere-spritesheet.webp');
-    background-size: 1152px 48px;
-    background-position: 0px 0px;
+  .cyber-cursor-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-size: contain;
     background-repeat: no-repeat;
-    user-select: none;
-    -webkit-user-drag: none;
-    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
-    will-change: background-position;
+    background-position: center;
+    pointer-events: none;
+    transition: opacity 0.22s ease;
+    will-change: opacity;
   }
 
-  #logo-cursor.is-hovering .logo-cursor-tilt {
-    --cursor-scale: 1.4;
+  .layer-default {
+    background-image: url('/images/cursor/cursor-default.webp');
+    opacity: 1;
   }
 
-  #logo-cursor.is-pressed .logo-cursor-tilt {
-    --cursor-scale: 0.85;
+  .layer-hover {
+    background-image: url('/images/cursor/cursor-hover.webp');
+    opacity: 0;
+    filter: drop-shadow(0 0 12px rgba(0, 220, 255, 0.7));
+  }
+
+  .layer-click {
+    background-image: url('/images/cursor/cursor-click.webp');
+    opacity: 0;
+    filter: drop-shadow(0 0 16px rgba(0, 240, 255, 0.85));
+  }
+
+  /* Text I-Beam Mode */
+  .cyber-cursor-text {
+    position: absolute;
+    top: 20px;
+    left: 50px;
+    width: 18px;
+    height: 26px;
+    transform: translate(-50%, -50%);
+    background-image: url('/images/cursor/cursor-text.webp');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    filter: drop-shadow(0 0 8px rgba(0, 210, 255, 0.85));
+    pointer-events: none;
+  }
+
+  /* Hover State */
+  #cyber-cursor.is-hovering .cyber-cursor-tilt {
+    --cursor-scale: 1.15;
+  }
+  #cyber-cursor.is-hovering .layer-hover {
+    opacity: 1;
+  }
+  #cyber-cursor.is-hovering .layer-default {
+    opacity: 0.15;
+  }
+
+  /* Pressed / Click State */
+  #cyber-cursor.is-pressed .cyber-cursor-tilt {
+    --cursor-scale: 0.92;
+  }
+  #cyber-cursor.is-pressed .layer-click {
+    opacity: 1;
+  }
+  #cyber-cursor.is-pressed .layer-default,
+  #cyber-cursor.is-pressed .layer-hover {
+    opacity: 0;
+  }
+
+  /* Text State */
+  #cyber-cursor.is-text .layer-default,
+  #cyber-cursor.is-text .layer-hover,
+  #cyber-cursor.is-text .layer-click {
+    opacity: 0;
+  }
+  #cyber-cursor.is-text .cyber-cursor-text {
+    opacity: 1;
+  }
+
+  /* Expanding Shockwave Container and Elements */
+  #cyber-shockwave-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999998;
+    overflow: hidden;
+  }
+
+  .cyber-shockwave {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    margin-left: -50px;
+    margin-top: -50px;
+    pointer-events: none;
+  }
+
+  .shockwave-outer {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid rgba(0, 240, 255, 0.9);
+    box-shadow:
+      0 0 20px rgba(0, 230, 255, 0.8),
+      inset 0 0 15px rgba(0, 230, 255, 0.5);
+    animation: shockwave-expand-outer 0.5s cubic-bezier(0.1, 0.85, 0.25, 1) forwards;
+  }
+
+  .shockwave-inner {
+    position: absolute;
+    inset: 16px;
+    border-radius: 50%;
+    border: 1.5px dashed rgba(100, 240, 255, 0.75);
+    animation: shockwave-expand-inner 0.45s cubic-bezier(0.1, 0.85, 0.25, 1) forwards;
+  }
+
+  .shockwave-spark {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: #00ffff;
+    box-shadow: 0 0 8px #00ffff;
+    border-radius: 1px;
+    opacity: 1;
+  }
+
+  .spark-1 {
+    top: 15%;
+    left: 20%;
+    animation: spark-fly-1 0.45s ease-out forwards;
+  }
+  .spark-2 {
+    bottom: 20%;
+    left: 25%;
+    animation: spark-fly-2 0.45s ease-out forwards;
+  }
+  .spark-3 {
+    top: 50%;
+    right: 15%;
+    animation: spark-fly-3 0.45s ease-out forwards;
+  }
+
+  @keyframes shockwave-expand-outer {
+    0% {
+      transform: scale(0.15);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1.35);
+      opacity: 0;
+    }
+  }
+
+  @keyframes shockwave-expand-inner {
+    0% {
+      transform: scale(0.2);
+      opacity: 0.9;
+    }
+    100% {
+      transform: scale(1.15);
+      opacity: 0;
+    }
+  }
+
+  @keyframes spark-fly-1 {
+    0% {
+      transform: translate(0, 0) scale(1);
+      opacity: 1;
+    }
+    100% {
+      transform: translate(-18px, -18px) scale(0.2);
+      opacity: 0;
+    }
+  }
+
+  @keyframes spark-fly-2 {
+    0% {
+      transform: translate(0, 0) scale(1);
+      opacity: 1;
+    }
+    100% {
+      transform: translate(-16px, 16px) scale(0.2);
+      opacity: 0;
+    }
+  }
+
+  @keyframes spark-fly-3 {
+    0% {
+      transform: translate(0, 0) scale(1);
+      opacity: 1;
+    }
+    100% {
+      transform: translate(20px, -6px) scale(0.2);
+      opacity: 0;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    #logo-cursor .logo-cursor-tilt {
-      --tilt-x: 0deg;
-      --tilt-y: 0deg;
+    #cyber-cursor .cyber-cursor-tilt {
+      --cursor-rot: 0deg;
+      --cursor-pitch: 0deg;
       transition: transform 0.15s ease;
+    }
+    .cyber-shockwave {
+      display: none !important;
     }
   }
 }

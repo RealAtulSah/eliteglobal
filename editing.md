@@ -9,7 +9,7 @@ Elite Global / Booking3
 IT Services & Solutions booking and corporate presentation web application.
 
 ### Current Status
-Removed redundant top contact bar (`+1 (800) 123-4567` and `sales@hyphenet.net`) from the header navigation and mobile menu. Completely eliminated the 1-2s loading delay on Vercel deployment by extracting instant first-frame WebP posters for all videos, adding `poster` and `preload="auto"` attributes across all hero/section videos, and configuring Vercel edge caching headers. Next.js production build verified clean (17/17 routes).
+Implemented high-tech cyberpunk electric neon-blue mouse cursor effect from `ChatGPT Image Sep 21, 2026, 12_39_37 AM.png`, featuring pixel-perfect arrowhead hotspot calibration, velocity-coupled 3D tilt, hover flare bloom, tactile click compression with expanding concentric shockwave rings and digital sparks, and cyber I-beam text mode. Verified with browser subagent and production build (17/17 routes).
 
 ### Technology
 - Next.js 16.3.4 (App Router, Turbopack)
@@ -17,10 +17,16 @@ Removed redundant top contact bar (`+1 (800) 123-4567` and `sales@hyphenet.net`)
 - Tailwind CSS / Vanilla CSS
 - TypeScript
 - Lucide React (SVG icons)
-- Sharp & QtFastStart & PyAV (Asset Optimization)
+- Sharp & QtFastStart & PyAV & Pillow (Asset Processing)
 
 ### Completed Features
-- Motion-Coupled 3D Logo Cursor: Rotates ONLY when user moves mouse (zero idle auto-rotation), with physical roll momentum, smooth friction decay, 3D perspective tilt, hover scale (1.4x), and click press feedback (0.85x)
+- Cyberpunk Electric Neon-Blue Cursor System:
+  - Pixel-perfect apex hotspot registration (tip aligned at (50, 20) with zero drift on scale/tilt)
+  - Default state: dark metallic chrome arrowhead with streaming cyan light wake and digital square particles
+  - Hover state: brilliant neon-cyan energy aura and laser tip flare for interactive elements (`a`, `button`, etc.)
+  - Click state: tactile press compression (`scale(0.92)`) plus dynamic expanding concentric shockwave ripple rings and flying cyber sparks
+  - Text state: glowing cyan cyber I-beam cursor for form inputs and textareas
+  - Velocity-coupled dynamic tilt with natural friction decay to rest (zero idle auto-rotation)
 - True 3D Horizontal Multi-Angle Turntable (24 angles from `ChatGPT Image Sep 20, 2026, 11_58_25 PM.png`)
 - Integrated official metallic & orange "Elite Global" image logo in Header and Footer (from `ChatGPT Image Sep 20, 2026, 11_32_25 PM.png`)
 - Removed top contact information bar from header navigation
@@ -43,9 +49,10 @@ None.
 - No representative emojis, use SVG icons instead.
 - Preserve existing styling and responsive layout.
 - Ensure all video elements include both `preload="auto"` and lightweight WebP `poster` attributes.
+- Keep cursor assets under public/images/cursor/ preloaded in layout.tsx.
 
 ### Recommended Next Step
-Test and preview locally at http://localhost:3000.
+Interact with the live cursor on http://localhost:3000.
 
 ---
 
@@ -295,3 +302,67 @@ Test the horizontal 3D rotation feel at http://localhost:3000.
 
 ### Recommended Next Step
 Test motion responsiveness on http://localhost:3000.
+
+---
+
+## 2026-09-21 — Cyberpunk Electric Neon-Blue Mouse Cursor Effect
+
+### User Request
+"ye mouse cursor effect dedo \"ChatGPT Image Sep 21, 2026, 12_39_37 AM\""
+
+### Work Completed
+- Located `ChatGPT Image Sep 21, 2026, 12_39_37 AM.png` (1536x1024 RGBA transparent graphic asset).
+- Analyzed and cleanly extracted all key cursor visual states without label button artifacts:
+  - `DEFAULT`: Angular chrome arrowhead with streaming cyan light wake and digital square particles.
+  - `HOVER`: Blazing neon-blue energy aura with radiating laser flares at the tip.
+  - `CLICK`: Concentric electric blue sonic shockwave ripple rings and flying cyber sparks.
+  - `TEXT`: Glowing cyan cyber I-beam.
+- Calibrated apex tip hotspots across all states onto a unified 560x360 canvas with the arrow tip registered precisely at (280, 110), yielding rendered element dimensions of 100x64 with hotspot at (50, 20).
+- Generated high-definition lightweight WebP and PNG assets in `public/images/cursor/`:
+  - `cursor-default.webp` (44 KB)
+  - `cursor-hover.webp` (46 KB)
+  - `cursor-click.webp` (60 KB)
+  - `cursor-text.webp` (8 KB)
+- Implemented `src/components/ui/LogoCursor.tsx` featuring:
+  - Precision arrowhead tracking with tip pinned at mouse coordinate $(X, Y)$
+  - Smooth velocity-coupled 3D tilt with natural friction decay to rest (zero idle auto-rotation)
+  - Hover detection (`a, button, [role="button"], [data-cursor="hover"]`, etc.) with cross-fade bloom to `layer-hover` and `scale(1.15)` anchored at the tip (`transform-origin: 50px 20px`)
+  - Click detection (`mousedown`) with tactile press compression (`scale(0.92)`), activating `layer-click` and spawning dynamic `.cyber-shockwave` ripple rings with flying cyber sparks centered at the click point
+  - Text input detection with smooth transition to the cyber I-beam (`.cyber-cursor-text`)
+- Updated `src/app/globals.css`:
+  - Replaced `#logo-cursor` with `#cyber-cursor` and `.cyber-cursor-tilt`
+  - Added layered opacity transitions and drop shadows
+  - Added `@keyframes shockwave-expand-outer`, `@keyframes shockwave-expand-inner`, and particle fly animations
+  - Full `prefers-reduced-motion` compliance
+- Updated `src/app/layout.tsx` to preload `/images/cursor/cursor-default.webp` and `/images/cursor/cursor-hover.webp`.
+- Verified production build: `npm run build` compiled 17/17 routes cleanly with zero TypeScript errors.
+- Verified in live browser via `browser_subagent` on `http://localhost:3000`:
+  - Default pointer tracking with streaming cyan wake verified
+  - Hover state on 'Book a Service' button verified with bright energy aura and tip laser flare
+  - Click state verified with concentric shockwave rings and sparks
+  - Form input on `/contact` verified with cyber I-beam cursor
+
+### Files Created
+- `public/images/cursor/cursor-default.webp` & `.png`
+- `public/images/cursor/cursor-hover.webp` & `.png`
+- `public/images/cursor/cursor-click.webp` & `.png`
+- `public/images/cursor/cursor-text.webp` & `.png`
+
+### Files Modified
+- `src/components/ui/LogoCursor.tsx`
+- `src/app/globals.css`
+- `src/app/layout.tsx`
+- `editing.md`
+
+### Testing
+- Live browser subagent verification on `http://localhost:3000` with screenshots:
+  - `cursor_initial_400_300_1789932542106.png`
+  - `cursor_moved_700_350_1789932548292.png`
+  - `cursor_hover_book_service_1789932569416.png`
+  - `cursor_click_shockwave_1789932578050.png`
+  - `cursor_text_ibeam_1789932658115.png`
+- `npm run build` static generation verified (17/17 routes).
+
+### Recommended Next Step
+Test the new cyber cursor live at http://localhost:3000.
+

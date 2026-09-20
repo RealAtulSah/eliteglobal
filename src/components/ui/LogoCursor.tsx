@@ -5,140 +5,123 @@ import { useEffect, useRef } from "react";
 export function LogoCursor() {
   const cursorRef = useRef<HTMLDivElement>(null);
   const tiltRef = useRef<HTMLDivElement>(null);
-  const sphereRef = useRef<HTMLDivElement>(null);
+  const shockwaveContainerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia(
-      "(hover: hover) and (pointer: fine)"
-    );
-
+    const mediaQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
     const cursor = cursorRef.current;
     const tilt = tiltRef.current;
-    const sphere = sphereRef.current;
+    const shockwaves = shockwaveContainerRef.current;
 
-    if (!cursor || !tilt || !sphere || !mediaQuery.matches) return;
+    if (!cursor || !tilt || !mediaQuery.matches) return;
 
     const elCursor = cursor;
     const elTilt = tilt;
-    const elSphere = sphere;
+    const elShockwaves = shockwaveContainerRef.current;
 
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    );
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     let mouseX = window.innerWidth / 2;
     let mouseY = window.innerHeight / 2;
-
     let currentX = mouseX;
     let currentY = mouseY;
-    let prevCurrentX = mouseX;
-    let prevCurrentY = mouseY;
+    let prevX = mouseX;
+    let prevY = mouseY;
 
-    let targetTiltX = 0;
-    let targetTiltY = 0;
-    let currentTiltX = 0;
-    let currentTiltY = 0;
-
-    let rotationVelocity = 0;
-    let sphereAngle = 0;
-    let lastDir = 1;
+    let targetAngle = 0;
+    let currentAngle = 0;
+    let targetPitch = 0;
+    let currentPitch = 0;
 
     let isInside = false;
     let rafId: number | null = null;
 
     const lerp = (start: number, end: number, factor: number) =>
       start + (end - start) * factor;
-
     const clamp = (value: number, min: number, max: number) =>
       Math.max(min, Math.min(max, value));
 
-    function updateHoverState(target: Element | null) {
-      const hoverTarget = target?.closest?.(
-        'a, button, [data-cursor="hover"]'
-      );
+    function updateCursorMode(target: Element | null) {
+      if (!target) return;
 
-      elCursor.classList.toggle("is-hovering", !!hoverTarget);
+      const isText = !!target.closest(
+        'input[type="text"], input[type="search"], input[type="email"], input[type="password"], input[type="tel"], input[type="url"], textarea, [contenteditable="true"]'
+      );
+      elCursor.classList.toggle("is-text", isText);
+
+      const isHover =
+        !isText &&
+        !!target.closest(
+          'a, button, [role="button"], input[type="submit"], input[type="button"], [data-cursor="hover"], .interactive, select, summary'
+        );
+      elCursor.classList.toggle("is-hovering", isHover);
     }
 
     function animate() {
-      // Smooth cursor position interpolation
-      currentX = lerp(currentX, mouseX, 0.25);
-      currentY = lerp(currentY, mouseY, 0.25);
+      // Fluid, responsive cursor tracking
+      currentX = lerp(currentX, mouseX, 0.4);
+      currentY = lerp(currentY, mouseY, 0.4);
 
-      elCursor.style.transform =
-        `translate3d(${currentX - 24}px, ${currentY - 24}px, 0)`;
+      // Render offset: element size is 100x64, arrow tip is calibrated at (50, 20)
+      elCursor.style.transform = `translate3d(${currentX - 50}px, ${currentY - 20}px, 0)`;
 
-      // Real movement delta of the cursor element
-      const dx = currentX - prevCurrentX;
-      const dy = currentY - prevCurrentY;
-      prevCurrentX = currentX;
-      prevCurrentY = currentY;
+      const vx = currentX - prevX;
+      const vy = currentY - prevY;
+      prevX = currentX;
+      prevY = currentY;
 
       if (!reducedMotion.matches) {
-        // Dynamic 3D perspective tilt coupled to cursor movement
-        targetTiltX = clamp(dy * -1.8, -15, 15);
-        targetTiltY = clamp(dx * 1.8, -15, 15);
+        // Dynamic tilt coupled to movement velocity
+        targetAngle = clamp(vx * 0.75, -12, 12);
+        targetPitch = clamp(vy * -0.5, -8, 8);
 
-        currentTiltX = lerp(currentTiltX, targetTiltX, 0.12);
-        currentTiltY = lerp(currentTiltY, targetTiltY, 0.12);
+        currentAngle = lerp(currentAngle, targetAngle, 0.18);
+        currentPitch = lerp(currentPitch, targetPitch, 0.18);
 
-        elTilt.style.setProperty(
-          "--tilt-x",
-          `${currentTiltX.toFixed(2)}deg`
-        );
+        // Glide smoothly to rest when stopped
+        if (Math.abs(currentAngle) < 0.02) currentAngle = 0;
+        if (Math.abs(currentPitch) < 0.02) currentPitch = 0;
 
-        elTilt.style.setProperty(
-          "--tilt-y",
-          `${currentTiltY.toFixed(2)}deg`
-        );
-
-        // Track horizontal movement direction
-        if (Math.abs(dx) > 0.1) {
-          lastDir = dx > 0 ? 1 : -1;
-        }
-
-        // Physical rolling impulse driven ONLY by user cursor motion
-        // (Circumference ~150px = 24 frames, so ~0.14 frames/px roll ratio)
-        const motionImpulse = (dx * 0.14) + (lastDir * Math.abs(dy) * 0.03);
-
-        // Smooth momentum blend
-        rotationVelocity = lerp(rotationVelocity, motionImpulse, 0.35);
-
-        // Smooth friction decay so it glides naturally to a stop when mouse stops
-        rotationVelocity *= 0.90;
-
-        // When mouse is idle/stopped, halt completely (no autonomous rotation)
-        if (
-          Math.abs(rotationVelocity) < 0.0008 &&
-          Math.abs(dx) < 0.05 &&
-          Math.abs(dy) < 0.05
-        ) {
-          rotationVelocity = 0;
-        }
-
-        // Advance 3D turntable frame only when motion velocity exists
-        if (rotationVelocity !== 0) {
-          sphereAngle = (sphereAngle + rotationVelocity + 24000) % 24;
-          const frameIndex = Math.floor(sphereAngle) % 24;
-          elSphere.style.backgroundPosition = `${-frameIndex * 48}px 0px`;
-        }
+        elTilt.style.setProperty("--cursor-rot", `${currentAngle.toFixed(2)}deg`);
+        elTilt.style.setProperty("--cursor-pitch", `${currentPitch.toFixed(2)}deg`);
       } else {
-        currentTiltX = lerp(currentTiltX, 0, 0.15);
-        currentTiltY = lerp(currentTiltY, 0, 0.15);
-
-        elTilt.style.setProperty("--tilt-x", "0deg");
-        elTilt.style.setProperty("--tilt-y", "0deg");
-        elSphere.style.backgroundPosition = "0px 0px";
+        elTilt.style.setProperty("--cursor-rot", "0deg");
+        elTilt.style.setProperty("--cursor-pitch", "0deg");
       }
 
       rafId = requestAnimationFrame(animate);
     }
 
-    function handleMouseMove(event: MouseEvent) {
-      mouseX = event.clientX;
-      mouseY = event.clientY;
+    function spawnShockwave(x: number, y: number) {
+      if (!elShockwaves) return;
 
-      updateHoverState(event.target as Element);
+      const wave = document.createElement("div");
+      wave.className = "cyber-shockwave";
+      wave.style.left = `${x}px`;
+      wave.style.top = `${y}px`;
+
+      wave.innerHTML = `
+        <div class="shockwave-outer"></div>
+        <div class="shockwave-inner"></div>
+        <div class="shockwave-spark spark-1"></div>
+        <div class="shockwave-spark spark-2"></div>
+        <div class="shockwave-spark spark-3"></div>
+      `;
+
+      elShockwaves.appendChild(wave);
+
+      setTimeout(() => {
+        if (wave.parentNode === elShockwaves) {
+          elShockwaves.removeChild(wave);
+        }
+      }, 520);
+    }
+
+    function handleMouseMove(e: MouseEvent) {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+
+      updateCursorMode(e.target as Element);
 
       if (!isInside) {
         isInside = true;
@@ -146,8 +129,9 @@ export function LogoCursor() {
       }
     }
 
-    function handleMouseDown() {
+    function handleMouseDown(e: MouseEvent) {
       elCursor.classList.add("is-pressed");
+      spawnShockwave(e.clientX, e.clientY);
     }
 
     function handleMouseUp() {
@@ -159,6 +143,7 @@ export function LogoCursor() {
       elCursor.classList.add("is-hidden");
       elCursor.classList.remove("is-pressed");
       elCursor.classList.remove("is-hovering");
+      elCursor.classList.remove("is-text");
     }
 
     function handleMouseEnter() {
@@ -186,10 +171,24 @@ export function LogoCursor() {
   }, []);
 
   return (
-    <div id="logo-cursor" ref={cursorRef} aria-hidden="true">
-      <div className="logo-cursor-tilt" ref={tiltRef}>
-        <div className="logo-cursor-sphere" ref={sphereRef} />
+    <>
+      <div id="cyber-cursor" ref={cursorRef} aria-hidden="true">
+        <div className="cyber-cursor-tilt" ref={tiltRef}>
+          {/* Default Chrome Arrow with Streaming Cyan Trail */}
+          <div className="cyber-cursor-layer layer-default" />
+          {/* Hover State: Glowing Neon-Blue Aura & Laser Flare */}
+          <div className="cyber-cursor-layer layer-hover" />
+          {/* Click State: Electric Concentric Shockwave Pulse */}
+          <div className="cyber-cursor-layer layer-click" />
+          {/* Text Input State: Glowing Cyber I-Beam */}
+          <div className="cyber-cursor-text" />
+        </div>
       </div>
-    </div>
+      <div
+        id="cyber-shockwave-container"
+        ref={shockwaveContainerRef}
+        aria-hidden="true"
+      />
+    </>
   );
 }
