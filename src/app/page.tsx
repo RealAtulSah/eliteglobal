@@ -408,6 +408,7 @@ function ComparisonSection() {
               alt="Comparison Background"
               width={1920}
               height={1080}
+              priority
               className="w-full h-auto object-top"
             />
             {/* Blend gradient to fade out bottom edge */}
@@ -492,6 +493,7 @@ export default function Home() {
           loop 
           muted 
           playsInline 
+          preload="auto"
           className="absolute inset-0 w-full h-full object-cover z-[1] opacity-70 scale-[1.3]"
         >
           <source src="/videos/Ribbons_forming_glowing_text_1080p_202609091807.mp4" type="video/mp4" />
@@ -651,6 +653,7 @@ export default function Home() {
           loop 
           muted 
           playsInline 
+          preload="auto"
           className="absolute inset-0 w-full h-full object-cover -z-20"
         >
           <source src="/Digital_security_shield_glowing_1080p_20260910230635.mp4" type="video/mp4" />

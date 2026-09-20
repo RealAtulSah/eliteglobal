@@ -366,6 +366,7 @@ export default function CaseStudiesPage() {
           loop 
           muted 
           playsInline 
+          preload="auto"
           className="absolute inset-0 w-full h-full object-cover z-0"
         >
           <source src="/videos/11851036-hd_1920_1080_24fps.mp4" type="video/mp4" />

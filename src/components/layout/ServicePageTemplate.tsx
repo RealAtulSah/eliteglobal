@@ -57,7 +57,7 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
       {/* ── HERO SECTION ── */}
       <section className="relative pt-40 pb-32 md:pt-48 md:pb-40 min-h-screen flex flex-col items-center justify-center overflow-hidden bg-white text-gray-900">
         {videoSrc ? (
-          <video autoPlay loop muted playsInline className="absolute inset-0 w-full h-full object-cover z-0">
+          <video autoPlay loop muted playsInline preload="auto" className="absolute inset-0 w-full h-full object-cover z-0">
             <source src={videoSrc} type="video/mp4" />
           </video>
         ) : (
@@ -451,6 +451,7 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
                   loop
                   muted
                   playsInline
+                  preload="auto"
                   className="w-full h-full object-cover opacity-60 pointer-events-none"
                 >
                   <source src={data.benefitsVideo} type="video/mp4" />

@@ -11,6 +11,7 @@ export function BookHero() {
         loop 
         muted 
         playsInline
+        preload="auto"
         className="absolute inset-0 w-full h-full object-cover z-0 opacity-80"
       >
         <source src="/videos/unified_enterprise_it_ecosystem.mp4" type="video/mp4" />
