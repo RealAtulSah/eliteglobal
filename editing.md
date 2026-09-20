@@ -20,6 +20,7 @@ Removed redundant top contact bar (`+1 (800) 123-4567` and `sales@hyphenet.net`)
 - Sharp & QtFastStart & PyAV (Asset Optimization)
 
 ### Completed Features
+- Interactive 3D Spinning & Tilting Logo Cursor (`/icon_logo.png`) with velocity-based physics, hover scaling, and click feedback
 - Integrated official metallic & orange "Elite Global" image logo in Header and Footer (from `ChatGPT Image Sep 20, 2026, 11_32_25 PM.png`)
 - Removed top contact information bar from header navigation
 - Pricing section & comparison UI redesign with glassmorphism effects
@@ -186,3 +187,41 @@ Local dev server active on http://localhost:3000. Test changes locally.
 
 ### Recommended Next Step
 Review logo on http://localhost:3000.
+
+---
+
+## 2026-09-20 — Added 3D Spinning & Tilting Logo Cursor
+
+### User Request
+Integrate custom 3D logo cursor using `/icon_logo.png` with HTML markup, preloading link, CSS rules for pointer-fine devices, and JavaScript animation loop for velocity tilt, continuous 3D spin, and interactive hover/press states.
+
+### Work Completed
+- Extracted and centered `icon logo.png` into an optimized 256x256 transparent square asset at `public/icon_logo.png` (85.5 KB).
+- Implemented `src/components/ui/LogoCursor.tsx` client component featuring:
+  - Smooth lerp position tracking (`lerp(current, mouse, 0.2)`).
+  - Velocity calculation with dynamic 3D tilting (`--tilt-x`, `--tilt-y`).
+  - Speed-responsive spin acceleration (approaching 2.5s on fast moves, 6s idle).
+  - Hover detection (`closest('a, button, [data-cursor="hover"]')`) with 1.4x scale up.
+  - Pressed state (`is-pressed`) with 0.85x scale down.
+  - Full `prefers-reduced-motion` compliance.
+  - Safe event cleanup on unmount.
+- Appended responsive cursor styles under `@media (hover: hover) and (pointer: fine)` in `src/app/globals.css`.
+- Injected `<link rel="preload" as="image" href="/icon_logo.png" />` in `<head>` and mounted `<LogoCursor />` in `src/app/layout.tsx`.
+- Tested on `http://localhost:3000` with browser subagent: verified cursor tracking, 3D spin, tilt physics, hover expansion, and click tactile contraction.
+- Verified Next.js production build (`npm run build`) passed with 0 errors across 17 static routes.
+
+### Files Created
+- `src/components/ui/LogoCursor.tsx`
+- `public/icon_logo.png`
+
+### Files Modified
+- `src/app/globals.css`
+- `src/app/layout.tsx`
+- `editing.md`
+
+### Testing
+- Subagent browser inspection verified cursor physics and hover scaling on `http://localhost:3000`.
+- Production build `npm run build` static generation verified.
+
+### Recommended Next Step
+Verify cursor feel and responsiveness at http://localhost:3000.

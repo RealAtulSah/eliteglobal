@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { LogoCursor } from "@/components/ui/LogoCursor";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -22,7 +23,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} antialiased dark`} suppressHydrationWarning>
+      <head>
+        <link rel="preload" as="image" href="/icon_logo.png" />
+      </head>
       <body className="min-h-screen flex flex-col bg-background text-foreground font-sans" suppressHydrationWarning>
+        <LogoCursor />
         <SmoothScroll>
           <Header />
           <main className="flex-grow">{children}</main>
