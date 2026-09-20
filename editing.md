@@ -9,24 +9,25 @@ Elite Global / Booking3
 IT Services & Solutions booking and corporate presentation web application.
 
 ### Current Status
-Implemented high-tech cyberpunk electric neon-blue mouse cursor effect from `ChatGPT Image Sep 21, 2026, 12_39_37 AM.png`, featuring pixel-perfect arrowhead hotspot calibration, velocity-coupled 3D tilt, hover flare bloom, tactile click compression with expanding concentric shockwave rings and digital sparks, and cyber I-beam text mode. Verified with browser subagent and production build (17/17 routes).
+Decoupled fixed static sparklings from the cursor pointer. The cursor itself is now an ultra-sharp, pure chrome arrowhead with an electric cyan outline (zero fixed trail). As the cursor moves across the screen, it dynamically emits a wake of cyan digital square sparks and electric streaming light ribbons on a high-performance fullscreen HTML5 canvas. When the mouse stops, all sparklings naturally fade and dissolve to 0. Hover flare, tactile click shockwaves, and text I-beam mode remain fully interactive and verified.
 
 ### Technology
 - Next.js 16.3.4 (App Router, Turbopack)
 - React 19
 - Tailwind CSS / Vanilla CSS
+- HTML5 Canvas 2D (Dynamic Motion Particles Engine)
 - TypeScript
 - Lucide React (SVG icons)
-- Sharp & QtFastStart & PyAV & Pillow (Asset Processing)
+- Pillow & Sharp (Asset Processing)
 
 ### Completed Features
-- Cyberpunk Electric Neon-Blue Cursor System:
-  - Pixel-perfect apex hotspot registration (tip aligned at (50, 20) with zero drift on scale/tilt)
-  - Default state: dark metallic chrome arrowhead with streaming cyan light wake and digital square particles
-  - Hover state: brilliant neon-cyan energy aura and laser tip flare for interactive elements (`a`, `button`, etc.)
-  - Click state: tactile press compression (`scale(0.92)`) plus dynamic expanding concentric shockwave ripple rings and flying cyber sparks
-  - Text state: glowing cyan cyber I-beam cursor for form inputs and textareas
-  - Velocity-coupled dynamic tilt with natural friction decay to rest (zero idle auto-rotation)
+- Dynamic Cyberpunk Mouse Cursor & Motion Sparklings System:
+  - Clean metallic chrome arrowhead cursor (38x38px, hotspot calibrated at (4.5, 4.5) with zero fixed trail attached)
+  - Motion-Coupled Dynamic Sparklings Engine: leaves behind a wake of electric cyan digital square sparks (with white-hot cores) and curving light ribbons as the cursor moves
+  - Natural Dissipation: sparklings smoothly fade away when mouse is stationary, leaving the clean cursor with zero residual particles
+  - Hover state: organic cyan energy aura and laser tip flare for interactive elements (`a`, `button`, etc.)
+  - Click state: tactile press compression (`scale(0.90)`) with expanding concentric shockwave rings and bursting radial spark particles
+  - Text mode: glowing cyan cyber I-beam on form inputs and textareas
 - True 3D Horizontal Multi-Angle Turntable (24 angles from `ChatGPT Image Sep 20, 2026, 11_58_25 PM.png`)
 - Integrated official metallic & orange "Elite Global" image logo in Header and Footer (from `ChatGPT Image Sep 20, 2026, 11_32_25 PM.png`)
 - Removed top contact information bar from header navigation
@@ -364,5 +365,56 @@ Test motion responsiveness on http://localhost:3000.
 - `npm run build` static generation verified (17/17 routes).
 
 ### Recommended Next Step
-Test the new cyber cursor live at http://localhost:3000.
+Test motion sparklings responsiveness on http://localhost:3000.
+
+---
+
+## 2026-09-21 — Decoupled Cursor & Dynamic Motion Sparklings Trail
+
+### User Request
+"mouse cursor ke bahar se jo blue sparklings hai na wo fix cursor ke saath mt do, wo sparklings animations mei hai wo. wo jo blue hai na use cursor se hata kr cursor jaise jaise mouve kare usse uss hisaab se sparkiling lights chhorte hue jaayega aur sparkling waisa hi dena jaisa image mei hai"
+
+### Work Completed
+- Decoupled the fixed static trail/sparklings from the cursor pointer:
+  - Extracted the pure chrome metallic arrowhead cursor from `ChatGPT Image Sep 21, 2026, 12_39_37 AM.png` (zero fixed trail or sparklings attached).
+  - Saved clean assets: `public/images/cursor/cyber-arrow.webp` and `cyber-arrow-hover.webp`.
+  - Calibrated cursor element dimensions to 38x38px with exact hotspot at $(4.5, 4.5)$ (`transform-origin: 4.5px 4.5px`).
+- Implemented high-performance fullscreen HTML5 Canvas motion sparklings engine (`#cyber-sparkles-canvas`) in `src/components/ui/LogoCursor.tsx`:
+  - **Dynamic Digital Square Sparks**: As the mouse moves, it emits bright electric cyan square pixels with glowing neon bloom (`#00f0ff`) and white-hot inner cores (`#ffffff`) in the wake of the cursor, exactly matching the reference image.
+  - **Flowing Light Ribbons**: Smooth cubic/bezier curving electric stream lines trace behind the moving cursor, with dynamic wave perturbation and fading tail gradients.
+  - **Automatic Natural Dissipation**: When the mouse is stationary ($\Delta d < 0.1$ px), zero new sparklings are spawned, and existing particles fade away smoothly within ~400ms, leaving the clean chrome arrow resting with zero particles around it.
+  - **Click Burst**: On mousedown, in addition to the concentric sonic shockwaves, a radial burst of digital square sparks emits from the click point.
+  - Text input mode and interactive hover states remain seamless.
+- Updated `src/app/globals.css`:
+  - Added `#cyber-sparkles-canvas` with full viewport fixed sizing and GPU composition.
+  - Refined `#cyber-cursor` styling for the 38x38px clean pointer.
+- Updated `src/app/layout.tsx` to preload the new clean assets (`cyber-arrow.webp`, `cyber-arrow-hover.webp`).
+- Verified production build: `npm run build` compiled 17/17 routes cleanly with zero TypeScript errors.
+- Verified in live browser via `browser_subagent` on `http://localhost:3000`:
+  - Stationary state verified: cursor is completely clean with 0 fixed sparklings.
+  - Motion state verified: leaves behind a wake of cyan digital square sparks along the mouse curve.
+  - Hover state verified: clean cyan flare on buttons.
+  - Click state verified: concentric shockwaves and spark bursts.
+
+### Files Created
+- `public/images/cursor/cyber-arrow.webp` & `.png`
+- `public/images/cursor/cyber-arrow-hover.webp` & `.png`
+
+### Files Modified
+- `src/components/ui/LogoCursor.tsx`
+- `src/app/globals.css`
+- `src/app/layout.tsx`
+- `editing.md`
+
+### Testing
+- Subagent browser verification with screenshots on `http://localhost:3000`:
+  - `stationary_cursor_fully_faded_1789933511331.png`
+  - `moving_sparks_curve_1789933522191.png`
+  - `hover_flare_book_service_exact_1789933581213.png`
+  - `click_shockwave_1789933594893.png`
+- Next.js build (`npm run build`) passed with 17/17 static routes.
+
+### Recommended Next Step
+Interact with the dynamic sparklings trail on http://localhost:3000.
+
 

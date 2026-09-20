@@ -24,8 +24,8 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} antialiased dark`} suppressHydrationWarning>
       <head>
-        <link rel="preload" as="image" href="/images/cursor/cursor-default.webp" />
-        <link rel="preload" as="image" href="/images/cursor/cursor-hover.webp" />
+        <link rel="preload" as="image" href="/images/cursor/cyber-arrow.webp" />
+        <link rel="preload" as="image" href="/images/cursor/cyber-arrow-hover.webp" />
       </head>
       <body className="min-h-screen flex flex-col bg-background text-foreground font-sans" suppressHydrationWarning>
         <LogoCursor />

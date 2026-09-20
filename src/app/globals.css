@@ -201,6 +201,15 @@ select option:checked {
     cursor: none !important;
   }
 
+  #cyber-sparkles-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 999997;
+  }
+
   #cyber-cursor {
     --cursor-scale: 1;
     --cursor-rot: 0deg;
@@ -209,12 +218,12 @@ select option:checked {
     position: fixed;
     left: 0;
     top: 0;
-    width: 100px;
-    height: 64px;
+    width: 38px;
+    height: 38px;
     pointer-events: none;
     z-index: 999999;
     will-change: transform;
-    transform: translate3d(-200px, -200px, 0);
+    transform: translate3d(-100px, -100px, 0);
     opacity: 1;
     transition: opacity 0.2s ease;
   }
@@ -227,13 +236,13 @@ select option:checked {
     position: relative;
     width: 100%;
     height: 100%;
-    transform-origin: 50px 20px;
+    transform-origin: 4.5px 4.5px;
     transform:
       rotate(var(--cursor-rot))
       rotateX(var(--cursor-pitch))
       scale(var(--cursor-scale));
     transition:
-      transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+      transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
     transform-style: preserve-3d;
     will-change: transform;
   }
@@ -247,32 +256,27 @@ select option:checked {
     background-repeat: no-repeat;
     background-position: center;
     pointer-events: none;
-    transition: opacity 0.22s ease;
+    transition: opacity 0.2s ease;
     will-change: opacity;
   }
 
   .layer-default {
-    background-image: url('/images/cursor/cursor-default.webp');
+    background-image: url('/images/cursor/cyber-arrow.webp');
     opacity: 1;
+    filter: drop-shadow(0 0 6px rgba(0, 220, 255, 0.45));
   }
 
   .layer-hover {
-    background-image: url('/images/cursor/cursor-hover.webp');
+    background-image: url('/images/cursor/cyber-arrow-hover.webp');
     opacity: 0;
-    filter: drop-shadow(0 0 12px rgba(0, 220, 255, 0.7));
-  }
-
-  .layer-click {
-    background-image: url('/images/cursor/cursor-click.webp');
-    opacity: 0;
-    filter: drop-shadow(0 0 16px rgba(0, 240, 255, 0.85));
+    filter: drop-shadow(0 0 14px rgba(0, 230, 255, 0.85));
   }
 
   /* Text I-Beam Mode */
   .cyber-cursor-text {
     position: absolute;
-    top: 20px;
-    left: 50px;
+    top: 50%;
+    left: 50%;
     width: 18px;
     height: 26px;
     transform: translate(-50%, -50%);
@@ -288,31 +292,23 @@ select option:checked {
 
   /* Hover State */
   #cyber-cursor.is-hovering .cyber-cursor-tilt {
-    --cursor-scale: 1.15;
+    --cursor-scale: 1.18;
   }
   #cyber-cursor.is-hovering .layer-hover {
     opacity: 1;
   }
   #cyber-cursor.is-hovering .layer-default {
-    opacity: 0.15;
+    opacity: 0;
   }
 
   /* Pressed / Click State */
   #cyber-cursor.is-pressed .cyber-cursor-tilt {
-    --cursor-scale: 0.92;
-  }
-  #cyber-cursor.is-pressed .layer-click {
-    opacity: 1;
-  }
-  #cyber-cursor.is-pressed .layer-default,
-  #cyber-cursor.is-pressed .layer-hover {
-    opacity: 0;
+    --cursor-scale: 0.90;
   }
 
   /* Text State */
   #cyber-cursor.is-text .layer-default,
-  #cyber-cursor.is-text .layer-hover,
-  #cyber-cursor.is-text .layer-click {
+  #cyber-cursor.is-text .layer-hover {
     opacity: 0;
   }
   #cyber-cursor.is-text .cyber-cursor-text {
