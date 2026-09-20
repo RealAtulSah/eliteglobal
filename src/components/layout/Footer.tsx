@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link"
+import Image from "next/image"
 import { Mail, Phone, MapPin, ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/Button"
 import { Input } from "@/components/ui/Input"
@@ -30,9 +31,13 @@ export function Footer() {
           {/* Company Info */}
           <div>
             <Link href="/" className="inline-block mb-6">
-              <span className="text-2xl font-bold tracking-tight text-white">
-                Elite Global <span className="text-[#F97316]">IT Services</span>
-              </span>
+              <Image
+                src="/images/elite-global-logo.webp"
+                alt="Elite Global"
+                width={220}
+                height={68}
+                className="h-10 md:h-11 w-auto object-contain hover:opacity-90 transition-opacity"
+              />
             </Link>
             <p className="text-white/60 mb-6 leading-relaxed">
               Global IT Support & Managed Services. Empowering businesses with enterprise-grade technology solutions, 24x7.

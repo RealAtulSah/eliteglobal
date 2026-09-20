@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import Link from "next/link"
+import Image from "next/image"
 import { motion, AnimatePresence } from "framer-motion"
 import { Menu, X, ChevronDown } from "lucide-react"
 import { Button } from "@/components/ui/Button"
@@ -40,9 +41,14 @@ export function Header() {
       <div className="container mx-auto px-4 md:px-6">
         <div className="bg-black/30 backdrop-blur-xl rounded-[2rem] px-6 py-2.5 flex items-center justify-between shadow-2xl">
           <Link href="/" className="flex items-center gap-2 z-50">
-            <span className="text-xl md:text-2xl font-bold tracking-tight text-white">
-              Elite Global <span className="text-[#F97316]">IT Services</span>
-            </span>
+            <Image
+              src="/images/elite-global-logo.webp"
+              alt="Elite Global"
+              width={220}
+              height={68}
+              priority
+              className="h-9 sm:h-10 md:h-11 w-auto object-contain hover:opacity-90 transition-opacity"
+            />
           </Link>
 
           {/* Desktop Navigation */}
