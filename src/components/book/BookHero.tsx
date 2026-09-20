@@ -13,7 +13,7 @@ export function BookHero() {
         playsInline
         className="absolute inset-0 w-full h-full object-cover z-0 opacity-80"
       >
-        <source src="/3129902-uhd_3840_2160_25fps.mp4" type="video/mp4" />
+        <source src="/videos/unified_enterprise_it_ecosystem.mp4" type="video/mp4" />
       </video>
       <div className="absolute inset-0 bg-black/60 z-0" />
       <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#FF7A00]/10 rounded-full blur-[150px] -translate-y-1/2 translate-x-1/4 pointer-events-none z-0" />

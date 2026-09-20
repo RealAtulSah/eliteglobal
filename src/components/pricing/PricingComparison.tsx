@@ -2,23 +2,23 @@ import { Check, Minus } from "lucide-react";
 
 export function PricingComparison() {
   const features = [
-    { name: "Hardware Support", essential: "✓", business: "✓", managed: "✓" },
-    { name: "Software Support", essential: "✓", business: "✓", managed: "✓" },
-    { name: "Network Management", essential: "Basic", business: "✓", managed: "✓" },
-    { name: "Cloud Services", essential: "—", business: "✓", managed: "✓" },
-    { name: "Cybersecurity", essential: "Basic", business: "✓", managed: "Advanced" },
-    { name: "Managed IT", essential: "—", business: "Basic", managed: "✓" },
-    { name: "Remote Support", essential: "✓", business: "✓", managed: "✓" },
-    { name: "On-site Support", essential: "Optional", business: "✓", managed: "✓" },
-    { name: "Monitoring", essential: "—", business: "✓", managed: "✓" },
-    { name: "Backup Management", essential: "—", business: "✓", managed: "✓" },
+    { name: "Hardware Support", essential: "check", business: "check", managed: "check" },
+    { name: "Software Support", essential: "check", business: "check", managed: "check" },
+    { name: "Network Management", essential: "Basic", business: "check", managed: "check" },
+    { name: "Cloud Services", essential: "none", business: "check", managed: "check" },
+    { name: "Cybersecurity", essential: "Basic", business: "check", managed: "Advanced" },
+    { name: "Managed IT", essential: "none", business: "Basic", managed: "check" },
+    { name: "Remote Support", essential: "check", business: "check", managed: "check" },
+    { name: "On-site Support", essential: "Optional", business: "check", managed: "check" },
+    { name: "Monitoring", essential: "none", business: "check", managed: "check" },
+    { name: "Backup Management", essential: "none", business: "check", managed: "check" },
   ];
 
   const renderValue = (val: string) => {
-    if (val === "✓") {
+    if (val === "check") {
       return <Check className="w-5 h-5 text-emerald-500 mx-auto" />;
     }
-    if (val === "—") {
+    if (val === "none") {
       return <Minus className="w-5 h-5 text-gray-300 mx-auto" />;
     }
     return <span className="text-gray-700 font-medium">{val}</span>;

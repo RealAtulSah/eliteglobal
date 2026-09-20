@@ -41,3 +41,13 @@ yarn-error.log*
 next-env.d.ts
 
 .vercel
+
+# root-level loose media and temporary files
+/*.mp4
+/*.mov
+/*.avi
+/*.png
+/*.jpg
+/*.jpeg
+/*.webp
+/*.txt
