@@ -89,6 +89,7 @@ export const servicesData: Record<string, ServiceData> = {
       highlight2: "Business Running"
     },
     heroDescription: "From desktops and laptops to servers, printers, and network equipment, our hardware support services help businesses maintain reliable, high-performing IT infrastructure. We diagnose hardware issues, resolve failures, manage devices, and provide ongoing support to reduce downtime and keep your teams productive.",
+    heroVideo: "/videos/Modern_IT_hardware_workspace_setup_20260918152724.mp4",
     overviewImage: "/images/overview-hardware.png",
     overviewText: [
       "Hardware problems can bring business operations to a standstill. A failed workstation, malfunctioning printer, damaged server, or network device can prevent employees from doing their jobs and create unnecessary operational costs.",
@@ -146,7 +147,7 @@ export const servicesData: Record<string, ServiceData> = {
       }
     ],
     featureListSection: {
-      title: "How Hardware Support Helps Your Business",
+      title: "How *Hardware Support* Helps Your Business",
       subtitle: "Keep Your Technology Reliable, Fast & Ready for Work\n\nYour employees rely on computers, monitors, printers, servers, networking equipment, and other hardware to get their work done every day. When equipment fails or starts performing poorly, even a small hardware problem can quickly affect productivity.\n\nOur Hardware Support Services help businesses keep their equipment reliable and operational through troubleshooting, repairs, maintenance, upgrades, and practical hardware recommendations. We focus on resolving problems efficiently while helping you make informed decisions about when to repair, upgrade, or replace equipment.",
       features: [
         {
@@ -192,7 +193,7 @@ export const servicesData: Record<string, ServiceData> = {
     ],
     bottomSectionContent: {
       enabled: true,
-      title: "Our Hardware Support Process",
+      title: "Our *Hardware Support* Process",
       subtitle: "From Hardware Problems to Reliable Solutions\n\nHardware issues can range from a simple peripheral failure to a critical workstation or server problem. Our structured support process helps us understand the issue, identify the actual cause, apply the right solution, and make sure the equipment is ready for continued use.\n\nWe focus on practical solutions—whether that means repairing the existing equipment, replacing a faulty component, upgrading the system, or recommending replacement when the hardware is no longer suitable.",
       steps: [
         {
@@ -343,7 +344,7 @@ export const servicesData: Record<string, ServiceData> = {
     ],
     bottomSectionContent: {
       enabled: true,
-      title: "Everything Your Business Software Needs to Work Better",
+      title: "Everything Your *Business Software* Needs to Work Better",
       steps: [
         {
           number: "01",
@@ -416,7 +417,7 @@ export const servicesData: Record<string, ServiceData> = {
 
     bottomSectionContent: {
       enabled: true,
-      title: "Our Network Management Approach",
+      title: "Our *Network Management* Approach",
       subtitle: "A Proactive Approach to a More Reliable Network\n\nA reliable network doesn't happen by simply fixing problems when they occur. Our structured approach combines assessment, continuous monitoring, troubleshooting, optimization, and regular maintenance to help keep your network stable, efficient, and prepared for changing business needs.",
       steps: [
         {
@@ -498,7 +499,7 @@ export const servicesData: Record<string, ServiceData> = {
       }
     ],
     featureListSection: {
-      title: "How Network Management Helps Your Business",
+      title: "How *Network Management* Helps Your Business",
       subtitle: "Keep Your Business Connected, Productive & Ready\n\nA reliable network is the backbone of modern business operations. Employees depend on stable connectivity to access applications, cloud services, servers, communication platforms, shared resources, and business data.\n\nOur Network Management Services help maintain a stable and efficient network environment through proactive monitoring, troubleshooting, configuration, optimization, and ongoing maintenance. By identifying potential issues early and keeping your infrastructure properly managed, we help reduce disruptions and support your business as it grows.",
       features: [
         {
@@ -624,7 +625,7 @@ export const servicesData: Record<string, ServiceData> = {
       "Reduce dependency on physical infrastructure"
     ],
     featureListSection: {
-      title: "How Cloud Services Help Your *Business*",
+      title: "How *Cloud Services* Help Your Business",
       subtitle: "Work Smarter With a More Flexible IT Environment\n\nModern businesses need technology that can adapt as quickly as they do. Cloud services help reduce dependence on physical infrastructure while giving your team easier access to applications, data, and IT resources.\n\nFrom supporting remote teams to improving collaboration and business continuity, a well-designed cloud environment can make your IT infrastructure more flexible, scalable, and easier to manage.",
       features: [
         {
@@ -661,7 +662,7 @@ export const servicesData: Record<string, ServiceData> = {
     },
     bottomSectionContent: {
       enabled: true,
-      title: "A Smarter Way to Move, Manage & Optimize Your Cloud",
+      title: "A *Smarter Way* to Move, Manage & Optimize Your *Cloud*",
       subtitle: "Moving to the cloud is more than simply transferring applications and data. A successful cloud environment needs the right planning, security, architecture, and ongoing management.\n\nOur structured approach helps businesses move to the cloud with greater clarity and control — from understanding your current environment to continuously improving performance, security, and efficiency.",
       steps: [
         {
@@ -707,7 +708,7 @@ export const servicesData: Record<string, ServiceData> = {
       highlight: "Cyber Threats",
       end: ""
     },
-    heroVideo: "/videos/cybersecurity_hero.mp4",
+    heroVideo: "/videos/digital_shield_protecting_it_inf.mp4",
     heroDescription: "Strengthen your organization's security with proactive cybersecurity solutions designed to protect systems, networks, applications, and business data from modern cyber threats.",
     overviewImage: "/images/cybersecurity_overview.png",
     overviewHeading: "Your Security Should Stay *Ahead of the Threat*.",
@@ -762,7 +763,7 @@ export const servicesData: Record<string, ServiceData> = {
       }
     ],
     featureListSection: {
-      title: "How Cybersecurity Helps Your Business",
+      title: "How *Cybersecurity* Helps Your Business",
       subtitle: "Stay Protected Without Slowing Your Business Down\n\nCybersecurity is about more than reacting to attacks after they happen. A strong security approach helps identify risks early, protect important business resources, and reduce the potential impact of security incidents.\n\nOur cybersecurity services help businesses strengthen their security across devices, accounts, networks, applications, and data—so your team can work confidently while your critical information remains better protected.",
       features: [
         {
@@ -798,7 +799,7 @@ export const servicesData: Record<string, ServiceData> = {
       ]
     },
     featureListSection2: {
-      title: "A Layered Approach to Business Security",
+      title: "A Layered Approach to *Business Security*",
       subtitle: "Protection Across Every Part of Your IT Environment\n\nModern businesses rely on a connected combination of devices, networks, applications, user accounts, data, and cloud services. A weakness in any one of these areas can create additional security risk.\n\nOur layered approach looks at your IT environment as a whole, helping strengthen security controls across the technologies your business depends on every day.",
       features: [
         {
@@ -844,7 +845,7 @@ export const servicesData: Record<string, ServiceData> = {
     ],
     bottomSectionContent: {
       enabled: true,
-      title: "Our Cybersecurity Approach",
+      title: "Our *Cybersecurity* Approach",
       subtitle: "Identify. Protect. Detect. Respond. Improve.\n\nCybersecurity is not a one-time activity. As your business, users, applications, and technology change, your security requirements change as well. Our structured approach helps you understand your risks, strengthen your defenses, identify potential threats, and continuously improve your overall security posture.",
       steps: [
         {
@@ -890,13 +891,16 @@ export const servicesData: Record<string, ServiceData> = {
       highlight: "IT Management",
       end: " Without the Complexity"
     },
+    heroVideo: "/videos/unified_enterprise_it_ecosystem.mp4",
     heroDescription: "Let our IT experts manage your technology environment while you focus on growing your business. Our Managed IT Services provide proactive monitoring, maintenance, support, security, and strategic IT management under one comprehensive solution.",
+    overviewImage: "/images/managed_it_overview.png",
     overviewText: [
       "Managing IT internally can become expensive and complicated as your business grows. Hiring multiple specialists, maintaining infrastructure, responding to issues, and keeping systems secure can take valuable time away from your core business.",
       "Our Managed IT Services provide businesses with an experienced IT team that works as an extension of their organization. Instead of waiting for problems to occur, we take a proactive approach to maintaining your IT environment."
     ],
     whatWeProvideHeading: "End-to-End *Managed IT* for Total *Peace of Mind*",
     benefitsHeading: "How *Managed IT* Accelerates Your Business Growth",
+    benefitsVideo: "/videos/12299107_1920_1080_30fps.mp4",
     whatWeProvide: [
       {
         title: "24/7 Monitoring",
@@ -939,6 +943,42 @@ export const servicesData: Record<string, ServiceData> = {
         ]
       }
     ],
+    featureListSection: {
+      title: "How *Managed IT Services* Help Your Business",
+      subtitle: "Stay Focused on Your Business While We Manage Your IT\n\nManaging technology requires continuous attention—from monitoring systems and maintaining devices to troubleshooting issues and supporting employees. Our Managed IT Services take a proactive approach to your IT environment, helping keep your systems reliable, your employees productive, and your technology aligned with your business requirements.",
+      features: [
+        {
+          number: "01",
+          title: "Reduce IT Downtime",
+          description: "IT downtime can interrupt employee productivity, delay important work, and affect day-to-day business operations. With proactive monitoring, regular maintenance, and ongoing technical support, we help identify potential issues early and address them before they become major disruptions. When problems do occur, our remote and on-site support helps get affected systems back into operation as quickly as possible."
+        },
+        {
+          number: "02",
+          title: "Improve System Reliability",
+          description: "Your business technology needs to work consistently—not just when something goes wrong. Ongoing IT management helps keep hardware, software, networks, cloud environments, and other essential systems properly maintained and configured. Regular checks and maintenance can help create a more stable IT environment and reduce recurring technical problems."
+        },
+        {
+          number: "03",
+          title: "Get Faster Technical Assistance",
+          description: "When employees encounter an IT problem, waiting too long for assistance can affect their ability to work. Managed IT support gives your team access to technical assistance when they need it, with remote support for suitable issues and on-site assistance when physical intervention is required."
+        },
+        {
+          number: "04",
+          title: "Predictable IT Management",
+          description: "Managing IT reactively can make it difficult to plan resources and respond consistently to technical requirements. An ongoing managed service model provides a structured approach to IT management, making it easier to plan your support requirements and maintain your technology environment over time.\n\nWith monthly managed support, businesses can have an ongoing IT service relationship rather than handling every technical requirement as a separate problem. The project brief identifies monthly retainers as one of the company's service models."
+        },
+        {
+          number: "05",
+          title: "Improve Employee Productivity",
+          description: "Employees depend on computers, applications, networks, cloud platforms, and other technology throughout their working day. When these tools aren't working properly, even small technical problems can interrupt productivity. Our managed IT approach helps keep the technology your employees rely on available, functional, and properly supported."
+        },
+        {
+          number: "06",
+          title: "Scale With Your Business",
+          description: "As your business grows, your IT requirements grow with it. More employees can mean more computers, users, applications, network devices, cloud resources, and security requirements. Managed IT Services provide a flexible foundation that can adapt as your technology environment becomes larger or more complex."
+        }
+      ]
+    },
     benefits: [
       "Predictable IT costs",
       "Reduced downtime",
@@ -949,10 +989,44 @@ export const servicesData: Record<string, ServiceData> = {
       "Scalable IT infrastructure",
       "Better employee productivity"
     ],
+    bottomSectionContent: {
+      enabled: true,
+      title: "Our *Managed IT* Approach",
+      subtitle: "A Structured Approach to Better IT Management\n\nEffective IT management is more than simply fixing problems when they occur. Our approach focuses on understanding your technology environment, planning the right support strategy, managing day-to-day IT requirements, continuously improving performance, and providing reliable assistance whenever your business needs it.\n\nFrom ongoing monthly IT support to specific technology requirements, we follow a structured process designed to keep your IT environment organized, reliable, and aligned with your business needs.",
+      steps: [
+        {
+          number: "01",
+          title: "Assess",
+          description: "Understand Your IT Environment Before We Manage It\nEvery business has a different technology setup. Before providing ongoing support, we take the time to understand your existing IT environment, infrastructure, devices, users, applications, and operational requirements.\nThis helps establish a clear understanding of what your business currently uses, where potential challenges exist, and what areas may require ongoing attention.\nWhat we focus on:\n• Existing IT infrastructure\n• Computers and business devices\n• Network environment\n• Software and applications\n• Cloud resources\n• User and access requirements\n• Current technical challenges\n• Business-specific IT requirements\nGoal:\nBuild a clear picture of your IT environment and identify the areas that require support and management."
+        },
+        {
+          number: "02",
+          title: "Plan",
+          description: "Create an IT Management Strategy Around Your Business\nOnce we understand your environment, we develop a practical approach for managing your IT requirements. The plan is based on your existing infrastructure, business operations, support requirements, and future technology needs.\nRather than applying the same solution to every business, we focus on creating a support approach that fits your actual environment.\nWhat we focus on:\n• Define support requirements\n• Identify priority systems and devices\n• Establish maintenance requirements\n• Plan monitoring and support activities\n• Identify areas for improvement\n• Determine remote and on-site support requirements\n• Align IT management with business needs\nGoal:\nCreate a clear and practical roadmap for managing your technology effectively."
+        },
+        {
+          number: "03",
+          title: "Manage",
+          description: "Keep Your IT Environment Running Day After Day\nOnce the support approach is established, we take care of the ongoing IT requirements that keep your business technology functioning properly.\nThis includes technical assistance, system maintenance, monitoring, troubleshooting, and day-to-day IT management across the areas covered by your service.\nWhat we manage:\n• IT systems and devices\n• Network infrastructure\n• Software and applications\n• Cloud environments\n• User and access requirements\n• Hardware-related issues\n• Technical troubleshooting\n• Routine maintenance\n• Ongoing IT support\nGoal:\nMaintain a stable and dependable IT environment while reducing the burden of day-to-day technology management on your business."
+        },
+        {
+          number: "04",
+          title: "Optimize",
+          description: "Continuously Improve Your IT Environment\nIT requirements change as businesses grow. Systems that work well today may need improvements as your team, devices, applications, and infrastructure expand.\nOur approach therefore goes beyond basic maintenance. We look for opportunities to improve the performance, reliability, security, and efficiency of your IT environment.\nWhat we focus on:\n• Identify recurring IT problems\n• Improve system performance\n• Optimize network performance\n• Review existing configurations\n• Identify outdated technology\n• Recommend appropriate upgrades\n• Improve IT efficiency\n• Support changing business requirements\nGoal:\nMake your technology environment more efficient, reliable, and better prepared for future requirements."
+        },
+        {
+          number: "05",
+          title: "Support",
+          description: "Reliable Assistance Whenever Your Business Needs It\nTechnology problems can happen at any time. When your team needs assistance, our support model provides access to technical help through remote and on-site support, depending on the nature of the issue.\nRemote support can help address suitable software, configuration, connectivity, and user-related problems, while on-site assistance can be provided when a situation requires hands-on technical attention.\nOur support can include:\n• Remote technical assistance\n• On-site IT support\n• Hardware troubleshooting\n• Software troubleshooting\n• Network troubleshooting\n• User assistance\n• System configuration\n• IT issue resolution\n• Ongoing technical guidance\nGoal:\nGive your business a reliable IT support partner that can respond when technical assistance is required."
+        }
+      ]
+    },
     whoWeServeHeading: "*Managed Services* That Grow With Your *Company*",
-    ctaTitle: "Turn IT From a Challenge Into an Advantage",
-    ctaText: "Get a dedicated technology partner that keeps your IT environment secure, reliable, and ready for growth.",
-    ctaButton: "Explore Managed IT Services →"
+    ctaTitle: "Let Us Manage Your IT. You Focus on Your Business.",
+    ctaText: "Your IT environment needs continuous attention to stay reliable, secure, and ready for growth. With managed IT support, you get an ongoing technology partner who can help manage everyday requirements, address technical issues, and support your changing business needs.",
+    ctaButton: "Get Managed IT Support",
+    ctaButton2: "Talk to an IT Expert",
+    ctaSupportingText: "Proactive IT management. Responsive support. Reliable business technology."
   },
 
   "remote-support": {
@@ -1064,7 +1138,7 @@ export const servicesData: Record<string, ServiceData> = {
     },
     bottomSectionContent: {
       enabled: true,
-      title: "Our Remote Support Process",
+      title: "Our *Remote Support* Process",
       subtitle: "Simple, Fast & Focused on Getting You Back to Work\n\nRemote IT support should be straightforward. Our structured process helps us understand the problem, investigate the cause, apply the right solution, and confirm that your system is working properly — without requiring an unnecessary on-site visit.",
       steps: [
         {
@@ -1174,7 +1248,7 @@ export const servicesData: Record<string, ServiceData> = {
     ],
     bottomSectionContent: {
       enabled: true,
-      title: "A Simple Approach to Solving IT Problems",
+      title: "A Simple Approach to Solving *IT Problems*",
       subtitle: "From the first assessment to the final checks, our on-site support process is designed to identify the real problem, resolve it efficiently, and make sure your technology is ready to work reliably again.",
       steps: [
         {
@@ -1211,7 +1285,7 @@ export const servicesData: Record<string, ServiceData> = {
     ctaButton2: "Talk to an IT Expert",
     ctaSupportingText: "On-site expertise. Faster fixes. Smoother business operations.",
     featureListSection: {
-      title: "How On-Site Support Helps Your *Business*",
+      title: "How *On-Site Support* Helps Your Business",
       subtitle: "Keep Your Business Moving When IT Problems Get in the Way\n\nIT issues can quickly turn into lost time, frustrated employees, and interrupted business operations. On-site support brings technical expertise directly to your workplace, allowing problems to be assessed and resolved where they actually occur.\n\nWhether it's a faulty workstation, network issue, printer failure, hardware problem, or infrastructure-related issue, our technicians provide hands-on assistance to get your workplace back on track.",
       features: [
         {

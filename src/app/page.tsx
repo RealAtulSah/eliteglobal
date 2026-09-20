@@ -520,7 +520,7 @@ export default function Home() {
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.35 }}
               className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start"
             >
-              <Button size="lg" asChild className="text-lg px-8 py-6 shadow-[0_0_25px_rgba(0,163,255,0.35)] hover:shadow-[0_0_40px_rgba(0,163,255,0.55)] hover:scale-[1.03] transition-all duration-300">
+              <Button size="lg" asChild className="text-lg px-8 py-6 shadow-[0_0_25px_rgba(232,108,20,0.35)] hover:shadow-[0_0_40px_rgba(232,108,20,0.55)] hover:scale-[1.03] transition-all duration-300">
                 <Link href="/book">Talk to an Expert <ArrowRight className="ml-2 w-5 h-5" /></Link>
               </Button>
               <Button size="lg" variant="outline" asChild className="text-lg px-8 py-6 bg-white/5 border-white/10 hover:bg-white/10 hover:text-white backdrop-blur-sm transition-all duration-300">
@@ -537,9 +537,9 @@ export default function Home() {
         <div className="glow-accent w-[500px] h-[500px] bg-primary/8 -top-40 -right-40" />
 
         <div className="container relative z-10 mx-auto px-4">
-          <FadeIn className="text-center max-w-5xl mx-auto mb-14">
+          <FadeIn className="text-center max-w-full mx-auto mb-14 px-2 lg:px-0">
             <h3 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] text-gray-900">Full-Spectrum IT Services</h3>
-            <p className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] text-gray-900">Everything You Need, Under One Roof</p>
+            <p className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] text-gray-900">Everything You Need, <span className="text-[#E86C14]">Under One Roof</span></p>
           </FadeIn>
 
           <ServicesTabs />

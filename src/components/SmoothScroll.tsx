@@ -14,6 +14,9 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
       wheelMultiplier: 1,
       touchMultiplier: 2,
     });
+    
+    // Expose lenis globally for custom scroll triggers
+    (window as any).lenis = lenis;
 
     function raf(time: number) {
       lenis.raf(time);

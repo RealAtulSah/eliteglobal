@@ -8,8 +8,8 @@ import { InteractiveServices } from "@/components/about/InteractiveServices";
 import { SupportModelCards } from "@/components/about/SupportModelCards";
 
 export const metadata: Metadata = {
-  title: "About Us | Assist Global Technology",
-  description: "Learn more about Assist Global Technology, your reliable IT partner for hardware, software, networks, cloud, cybersecurity, and managed IT services.",
+  title: "About Us | Elite Global IT Services",
+  description: "Learn more about Elite Global IT Services, your reliable IT partner for hardware, software, networks, cloud, cybersecurity, and managed IT services.",
 };
 
 export default function AboutPage() {
@@ -35,7 +35,7 @@ export default function AboutPage() {
         <div className="container relative z-10 mx-auto px-6 md:px-12 lg:px-24 flex flex-col lg:flex-row items-center">
           <div className="flex-1 text-center lg:text-left max-w-3xl lg:mr-auto">
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mt-8">
-              <Button size="lg" asChild className="w-full sm:w-auto text-lg px-8 shadow-[0_0_20px_rgba(0,163,255,0.4)] hover:shadow-[0_0_30px_rgba(0,163,255,0.6)] transition-all">
+              <Button size="lg" asChild className="w-full sm:w-auto text-lg px-8 shadow-[0_0_20px_rgba(232,108,20,0.4)] hover:shadow-[0_0_30px_rgba(232,108,20,0.6)] transition-all">
                 <Link href="/services">
                   Explore Our Services <ArrowRight className="ml-2 w-5 h-5" />
                 </Link>
@@ -73,7 +73,7 @@ export default function AboutPage() {
             </h3>
             
             <div className="bg-white text-[#1E3A8A] font-semibold px-6 py-3 rounded-full text-sm md:text-base mb-10 shadow-md">
-              At Assist Global Technology, our approach is simple: make technology easier to manage and easier to rely on.
+              At Elite Global IT Services, our approach is simple: make technology easier to manage and easier to rely on.
             </div>
 
             <div className="space-y-6 text-white/95 text-lg md:text-xl leading-relaxed mb-10 max-w-4xl mx-auto text-justify">
@@ -318,7 +318,7 @@ export default function AboutPage() {
         {/* Bottom Closing Note */}
         <div className="container mx-auto px-4 max-w-5xl text-center mt-10">
           <p className="font-semibold text-gray-800 text-base sm:text-lg">
-            This Remote + On-Site approach is a core part of how Assist Global Technology supports its customers.
+            This Remote + On-Site approach is a core part of how Elite Global IT Services supports its customers.
           </p>
         </div>
       </section>
@@ -377,7 +377,7 @@ export default function AboutPage() {
             <div className="text-gray-700 space-y-4 text-lg leading-relaxed max-w-3xl mx-auto text-justify">
               <p>When IT works properly, employees can focus on their work, customers can receive better service, and businesses can operate with greater confidence.</p>
               <p>Our goal is to help create that environment by providing dependable technical support across the systems and infrastructure your business relies on.</p>
-              <p>Whether you're dealing with an urgent technical issue, planning an IT upgrade, moving to the cloud, improving network performance, strengthening cybersecurity, or looking for ongoing IT management, Assist Global Technology is built to support your technology needs.</p>
+              <p>Whether you're dealing with an urgent technical issue, planning an IT upgrade, moving to the cloud, improving network performance, strengthening cybersecurity, or looking for ongoing IT management, Elite Global IT Services is built to support your technology needs.</p>
             </div>
           </div>
         </div>

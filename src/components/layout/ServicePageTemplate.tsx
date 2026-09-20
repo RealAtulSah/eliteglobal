@@ -46,6 +46,7 @@ const getFeatureIcon = (index: number) => {
 
 export function ServicePageTemplate({ data }: { data: ServiceData }) {
   const [activeStep, setActiveStep] = React.useState(0);
+  const [activeFeature2Tab, setActiveFeature2Tab] = React.useState(0);
 
   // If no specific video is available yet, we use the generic hardware one or a placeholder.
   // We can default to hardware-hero for now since it looks techy, or just use a dark gradient
@@ -63,8 +64,8 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
           <div className="absolute inset-0 bg-gray-50 z-0" />
         )}
         
-        {/* Smooth full-width bottom gradient */}
-        <div className="absolute bottom-0 left-0 w-full h-[40%] bg-gradient-to-t from-white via-white/80 to-transparent z-0 pointer-events-none" />
+        {/* Smooth full-width bottom gradient, made taller and more solid to hide video artifacts */}
+        <div className="absolute bottom-0 left-0 w-full h-[60%] bg-gradient-to-t from-white via-white/80 to-transparent z-0 pointer-events-none" />
 
         <div className="container relative z-10 mx-auto px-6 md:px-12 lg:px-24">
           <motion.div 
@@ -138,7 +139,7 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
               )}
             </h3>
             
-            <div className="bg-white text-[#1E3A8A] font-semibold px-6 py-3 rounded-full text-sm md:text-base mb-10 shadow-md">
+            <div className="bg-white text-[#1E3A8A] font-semibold px-6 py-3 rounded-full text-sm md:text-base mt-6 mb-10 shadow-md">
               {data.overviewSubtitle || "Reliable support for your most critical business systems."}
             </div>
 
@@ -238,9 +239,9 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
                 ))}
               </h2>
               {data.featureListSection.subtitle && (
-                <div className="text-lg md:text-xl text-gray-700 font-medium leading-relaxed space-y-4 text-justify">
+                <div className="text-lg md:text-xl text-gray-700 font-medium leading-relaxed space-y-4 text-justify mt-6 md:mt-8">
                   {data.featureListSection.subtitle.split('\n\n').map((para, i) => (
-                    <p key={i} className={i === 0 ? "mb-6" : ""}>{para}</p>
+                    <p key={i} className={i === 0 ? "mb-6 text-center text-black" : ""}>{para}</p>
                   ))}
                 </div>
               )}
@@ -296,44 +297,62 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
                 ))}
               </h2>
               {data.featureListSection2.subtitle && (
-                <div className="text-lg md:text-xl text-gray-700 font-medium leading-relaxed space-y-4 text-justify">
+                <div className="text-lg md:text-xl text-gray-700 font-medium leading-relaxed space-y-4 text-justify mt-6 md:mt-8">
                   {data.featureListSection2.subtitle.split('\n\n').map((para, i) => (
-                    <p key={i} className={i === 0 ? "mb-6" : ""}>{para}</p>
+                    <p key={i} className={i === 0 ? "mb-6 text-center text-black" : ""}>{para}</p>
                   ))}
                 </div>
               )}
             </div>
             
-            <div className="flex flex-col">
-              <div className="w-full h-px bg-gray-200" /> {/* Top border for first item */}
-              {data.featureListSection2.features.map((feature, idx) => (
-                <div key={idx} className="flex flex-col md:flex-row items-start md:items-center py-10 border-b border-gray-200 gap-8 md:gap-12">
-                  {/* Big Number */}
-                  <div className="shrink-0 w-24 flex justify-center">
-                    <span 
-                      className="text-5xl md:text-[4.5rem] font-light italic select-none"
-                      style={{ WebkitTextStroke: "1px #1e293b", color: "transparent" }}
+            <div className="flex flex-col lg:flex-row gap-8 lg:gap-16 items-start relative w-full">
+              {/* Left Side: Services List (Sticky Pill Style) */}
+              <div className="w-full lg:w-[30%] flex flex-col space-y-2 sticky top-24 z-30 bg-white/95 backdrop-blur-sm py-4 lg:py-0 lg:bg-transparent lg:backdrop-blur-none">
+                {data.featureListSection2.features.map((feature, idx) => {
+                  const isActive = idx === activeFeature2Tab;
+                  return (
+                    <button 
+                      key={idx} 
+                      onClick={() => {
+                        const el = document.getElementById(`feature2-step-${idx}`);
+                        if (el) {
+                          const yOffset = -120;
+                          const y = el.getBoundingClientRect().top + window.scrollY + yOffset;
+                          window.scrollTo({ top: y, behavior: 'smooth' });
+                        }
+                      }}
+                      className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left transition-all duration-300 border ${isActive ? "bg-[#E86C14] border-[#E86C14] text-white shadow-md shadow-orange-500/20 transform lg:scale-[1.02]" : "bg-white border-gray-100 text-gray-700 hover:bg-gray-50 hover:border-gray-200 shadow-sm opacity-60 hover:opacity-100"}`}
                     >
-                      {feature.number}
-                    </span>
-                  </div>
-                  
-                  {/* Content */}
-                  <div className="flex-1">
-                    <h3 className="text-lg md:text-xl font-bold text-[#1e293b] mb-2">{feature.title}</h3>
-                    <div className="text-sm text-gray-600 font-medium leading-relaxed space-y-2 text-justify">
+                      <div className={`px-2 py-1 rounded-lg text-sm font-black italic tracking-wide flex items-center justify-center ${isActive ? "bg-white/20 text-white" : "bg-[#E86C14]/10 text-[#E86C14]"}`}>
+                        {feature.number}
+                      </div>
+                      <span className="font-semibold text-base">{feature.title}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Right Side: Scrollable Cards */}
+              <div className="w-full lg:w-[70%] flex flex-col pt-12 lg:pt-0 gap-16 lg:gap-32 pb-24">
+                {data.featureListSection2.features.map((feature, idx) => (
+                  <motion.div 
+                    key={idx}
+                    id={`feature2-step-${idx}`}
+                    onViewportEnter={() => setActiveFeature2Tab(idx)}
+                    viewport={{ margin: "-40% 0px -40% 0px", amount: "some" }}
+                    className="flex flex-col"
+                  >
+                    <h3 className="text-2xl md:text-3xl font-bold text-gray-900 mb-6 leading-snug">
+                      {feature.title}
+                    </h3>
+                    <div className="text-lg text-gray-700 leading-relaxed font-normal space-y-6">
                       {feature.description.split('\n\n').map((para, i) => (
                         <p key={i}>{para}</p>
                       ))}
                     </div>
-                  </div>
-                  
-                  {/* Icon */}
-                  <div className="shrink-0 hidden md:flex items-center justify-center w-10 h-10 rounded-xl bg-gray-50 border border-gray-200 shadow-sm">
-                    <ShieldCheck className="w-5 h-5 text-[#1e293b]" />
-                  </div>
-                </div>
-              ))}
+                  </motion.div>
+                ))}
+              </div>
             </div>
           </div>
         </section>
@@ -484,13 +503,23 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
           <div className="container mx-auto px-6 md:px-12 lg:px-24">
             {data.bottomSectionContent.title && (
               <div className="mb-20 md:mb-32 text-center flex flex-col items-center">
-                <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] text-gray-900">
-                  {data.bottomSectionContent.title}
-                </h2>
+                  <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] text-gray-900">
+                    {data.bottomSectionContent.title.split('*').map((part, i) => (
+                      i % 2 === 1 ? (
+                        <span key={i} className="text-[#E86C14]">{part}</span>
+                      ) : (
+                        part
+                      )
+                    ))}
+                  </h2>
                 {data.bottomSectionContent.subtitle && (
-                  <p className="mt-6 text-xl text-gray-600 max-w-3xl leading-relaxed text-center mx-auto">
-                    {data.bottomSectionContent.subtitle}
-                  </p>
+                  <div className="mt-6 text-xl text-gray-600 max-w-6xl leading-relaxed text-justify mx-auto space-y-4">
+                    {data.bottomSectionContent.subtitle.split('\n\n').map((para, i) => (
+                      <p key={i} className={i === 0 ? "mb-6 text-center text-black font-medium" : ""}>
+                        {para}
+                      </p>
+                    ))}
+                  </div>
                 )}
               </div>
             )}

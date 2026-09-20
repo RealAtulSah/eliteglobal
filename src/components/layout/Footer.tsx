@@ -31,7 +31,7 @@ export function Footer() {
           <div>
             <Link href="/" className="inline-block mb-6">
               <span className="text-2xl font-bold tracking-tight text-white">
-                Assist<span className="text-primary">Global</span>
+                Elite Global <span className="text-[#F97316]">IT Services</span>
               </span>
             </Link>
             <p className="text-white/60 mb-6 leading-relaxed">

@@ -258,20 +258,20 @@ function CaseStudiesTabs() {
               className={cn(
                 "flex items-center justify-between w-full text-left py-3 px-5 md:py-4 md:px-6 rounded-r-2xl transition-all duration-300",
                 isActive 
-                  ? "bg-[#1E293B] border-l-[4px] border-[#FF7A00] shadow-[0_4px_30px_rgba(0,0,0,0.3)] z-10" 
-                  : "bg-white/5 border-l-[4px] border-transparent hover:bg-white/10"
+                  ? "bg-white border-l-[4px] border-[#FF7A00] shadow-[0_8px_30px_rgba(0,0,0,0.08)] z-10" 
+                  : "bg-gray-50/50 border-l-[4px] border-transparent hover:bg-gray-100/50 text-gray-500 hover:text-gray-900"
               )}
             >
               <div className="flex items-center gap-4 md:gap-6">
                 <span className={cn(
-                  "text-base md:text-lg font-medium transition-colors",
-                  isActive ? "text-[#FF7A00]" : "text-white/40"
+                  "text-base md:text-lg font-bold transition-colors",
+                  isActive ? "text-[#FF7A00]" : "text-gray-400"
                 )}>
                   {study.id}
                 </span>
                 <span className={cn(
-                  "text-sm md:text-base font-medium transition-colors line-clamp-2",
-                  isActive ? "text-white" : "text-white/60"
+                  "text-sm md:text-base font-bold transition-colors line-clamp-2",
+                  isActive ? "text-[#172554]" : "text-gray-500 group-hover:text-gray-900"
                 )}>
                   {study.title}
                 </span>
@@ -288,9 +288,9 @@ function CaseStudiesTabs() {
       </div>
 
       {/* Right Content Area */}
-      <div className="w-full lg:w-[60%] bg-[#1E293B] rounded-[2.5rem] p-6 md:p-8 lg:p-10 relative overflow-hidden flex flex-col min-h-[600px] border border-white/10">
+      <div className="w-full lg:w-[60%] bg-[#F8FAFC] rounded-[2.5rem] p-6 md:p-8 lg:p-10 relative overflow-hidden flex flex-col min-h-[600px] border border-gray-100">
         {/* Decorative background blur */}
-        <div className="absolute -bottom-32 -right-32 w-[400px] h-[400px] bg-[#FF7A00]/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-32 -right-32 w-[400px] h-[400px] bg-[#FF7A00]/5 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative flex-grow flex items-center h-full w-full">
           <AnimatePresence mode="wait">
@@ -303,17 +303,17 @@ function CaseStudiesTabs() {
               className="absolute w-full left-0 top-1/2 -translate-y-1/2 flex flex-col"
             >
               
-              <h3 className="text-2xl sm:text-3xl lg:text-4xl font-medium text-white mb-4 tracking-tight leading-tight">
+              <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#172554] mb-4 tracking-tight leading-tight">
                 {caseStudies[activeTab].title}
               </h3>
               
               <div className="space-y-4 mb-6">
                 <div>
-                  <h4 className="text-xs font-bold uppercase tracking-[0.15em] text-red-400 mb-2 flex items-center gap-2">
+                  <h4 className="text-xs font-bold uppercase tracking-[0.15em] text-red-500 mb-2 flex items-center gap-2">
                     <div className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
                     The Challenge
                   </h4>
-                  <p className="text-white/70 text-sm md:text-base leading-relaxed bg-white/[0.02] p-3 rounded-xl border border-white/[0.05]">
+                  <p className="text-gray-600 text-sm md:text-base leading-relaxed bg-white p-4 rounded-2xl border border-gray-100 shadow-sm">
                     {caseStudies[activeTab].challenge}
                   </p>
                 </div>
@@ -323,21 +323,21 @@ function CaseStudiesTabs() {
                     <Search className="w-3.5 h-3.5" />
                     Our Approach
                   </h4>
-                  <p className="text-white/70 text-sm md:text-base leading-relaxed bg-white/[0.02] p-3 rounded-xl border border-white/[0.05]">
+                  <p className="text-gray-600 text-sm md:text-base leading-relaxed bg-white p-4 rounded-2xl border border-gray-100 shadow-sm">
                     {caseStudies[activeTab].approach.split("\n\n")[0]}
                   </p>
                 </div>
 
                 <div>
-                  <h4 className="text-xs font-bold uppercase tracking-[0.15em] text-emerald-400 mb-2 flex items-center gap-2">
+                  <h4 className="text-xs font-bold uppercase tracking-[0.15em] text-emerald-500 mb-2 flex items-center gap-2">
                     <TrendingUp className="w-3.5 h-3.5" />
                     The Outcome
                   </h4>
-                  <ul className="space-y-2">
+                  <ul className="space-y-2 mt-3">
                     {caseStudies[activeTab].outcomes.slice(0, 3).map((outcome, i) => (
                       <li key={i} className="flex items-start gap-3">
-                        <div className="flex-shrink-0 mt-1.5 w-2 h-2 bg-emerald-500 rotate-45 rounded-[1px]" />
-                        <span className="text-white/80 text-sm md:text-base leading-relaxed">
+                        <div className="flex-shrink-0 mt-1.5 w-2 h-2 bg-[#FF7A00] rotate-45 rounded-[1px]" />
+                        <span className="text-gray-700 font-medium text-sm md:text-base leading-relaxed">
                           {outcome}
                         </span>
                       </li>
@@ -428,6 +428,9 @@ export default function CaseStudiesPage() {
       {/* ═══════════ FEATURED CASE STUDIES ═══════════ */}
       <section className="py-20 md:py-28 relative bg-[url('/images/pexels-mahmoudramadan-34268918.jpg')] bg-cover bg-center bg-fixed bg-no-repeat">
         
+        {/* Dark overlay to darken the background image */}
+        <div className="absolute inset-0 bg-black/60 z-0 pointer-events-none" />
+
         {/* Fade to black to blend with the intro section above */}
         <div className="absolute top-0 left-0 right-0 h-40 bg-gradient-to-b from-black to-transparent z-[1] pointer-events-none" />
         {/* Subtle side glows */}

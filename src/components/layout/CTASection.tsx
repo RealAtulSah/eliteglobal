@@ -19,7 +19,7 @@ export function CTASection() {
 
         
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <Button size="lg" asChild className="w-full sm:w-auto text-lg px-8 shadow-[0_0_20px_rgba(0,163,255,0.4)] hover:shadow-[0_0_30px_rgba(0,163,255,0.6)] transition-all">
+          <Button size="lg" asChild className="w-full sm:w-auto text-lg px-8 shadow-[0_0_20px_rgba(232,108,20,0.4)] hover:shadow-[0_0_30px_rgba(232,108,20,0.6)] transition-all">
             <Link href="/book">
               Talk to an Expert <ArrowRight className="ml-2 w-5 h-5" />
             </Link>

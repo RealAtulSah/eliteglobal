@@ -20,6 +20,22 @@ body {
   color: var(--foreground);
 }
 
+/* Select dropdown styling */
+select {
+  accent-color: #FF7A00;
+}
+
+select option:checked,
+select option:hover {
+  background-color: #FF7A00 !important;
+  color: white !important;
+}
+
+select option:checked {
+  background: linear-gradient(0deg, #FF7A00 0%, #FF7A00 100%);
+  color: white;
+}
+
 /* Glass panel utility */
 .glass-panel {
   background: rgba(16, 24, 38, 0.6);
