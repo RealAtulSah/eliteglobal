@@ -9,7 +9,7 @@ Elite Global / Booking3
 IT Services & Solutions booking and corporate presentation web application.
 
 ### Current Status
-Completely eliminated the 1-2s loading delay on Vercel deployment. Extracted instant first-frame WebP posters for all videos, wired `poster` attributes across all hero/section videos, added `preload="auto"`, switched background images to optimized WebP, configured `/posters/` and `/images/` with Vercel edge caching headers. Next.js production build verified clean (17/17 routes).
+Removed redundant top contact bar (`+1 (800) 123-4567` and `sales@hyphenet.net`) from the header navigation and mobile menu. Completely eliminated the 1-2s loading delay on Vercel deployment by extracting instant first-frame WebP posters for all videos, adding `poster` and `preload="auto"` attributes across all hero/section videos, and configuring Vercel edge caching headers. Next.js production build verified clean (17/17 routes).
 
 ### Technology
 - Next.js 16.3.4 (App Router, Turbopack)
@@ -20,6 +20,7 @@ Completely eliminated the 1-2s loading delay on Vercel deployment. Extracted ins
 - Sharp & QtFastStart & PyAV (Asset Optimization)
 
 ### Completed Features
+- Removed top contact information bar from header navigation
 - Pricing section & comparison UI redesign with glassmorphism effects
 - Booking and contact pages with responsive forms and CTAs
 - Heavyweight asset removal (~255MB reduction)
@@ -30,7 +31,7 @@ Completely eliminated the 1-2s loading delay on Vercel deployment. Extracted ins
 - Production build verified with all 17 routes static prerendered
 
 ### In Progress
-- Pushing poster and instant render updates to GitHub for live Vercel deployment.
+- Pushing updates to GitHub for live Vercel deployment.
 
 ### Known Issues
 None.
@@ -41,7 +42,7 @@ None.
 - Ensure all video elements include both `preload="auto"` and lightweight WebP `poster` attributes.
 
 ### Recommended Next Step
-Push commits to GitHub and verify instant visual rendering on https://eliteglobal-flax.vercel.app/.
+Push changes to Git repository to update live Vercel deployment.
 
 ---
 
@@ -127,3 +128,26 @@ Push commits to GitHub and verify instant visual rendering on https://elitegloba
 
 ### Recommended Next Step
 Push commit to GitHub to deploy instant poster rendering on Vercel.
+
+---
+
+## 2026-09-20 — Removed Header Contact Bar
+
+### User Request
+"ye hata do" (with attached screenshot of the top header bar showing `+1 (800) 123-4567` and `sales@hyphenet.net`).
+
+### Work Completed
+- Removed the top contact bar (`Phone` and `Mail` links) above the navigation in `src/components/layout/Header.tsx`.
+- Removed redundant contact info links from the mobile drawer in `src/components/layout/Header.tsx`.
+- Cleaned up unused Lucide icon imports (`Phone`, `Mail`) in `Header.tsx`.
+- Ran full Next.js production build (`npm run build`) to verify all 17 routes compile and prerender cleanly.
+
+### Files Modified
+- `src/components/layout/Header.tsx`
+- `editing.md`
+
+### Testing
+- `npm run build` completed with 0 errors and all 17 static routes successfully prerendered.
+
+### Recommended Next Step
+Commit and push changes to GitHub repository for automatic Vercel deployment.

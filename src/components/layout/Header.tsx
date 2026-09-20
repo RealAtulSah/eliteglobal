@@ -3,7 +3,7 @@
 import * as React from "react"
 import Link from "next/link"
 import { motion, AnimatePresence } from "framer-motion"
-import { Menu, X, ChevronDown, Phone, Mail } from "lucide-react"
+import { Menu, X, ChevronDown } from "lucide-react"
 import { Button } from "@/components/ui/Button"
 
 const services = [
@@ -36,17 +36,6 @@ export function Header() {
         isScrolled ? "pt-2" : "pt-4"
       }`}
     >
-      {/* Top Bar for Contact Info (Hides on scroll) */}
-      <div className={`container mx-auto px-4 md:px-6 transition-all duration-300 overflow-hidden hidden lg:block ${isScrolled ? "h-0 opacity-0 mb-0" : "h-6 opacity-100 mb-2"}`}>
-        <div className="flex justify-end items-center gap-6">
-          <a href="tel:+1234567890" className="flex items-center gap-1.5 text-xs text-white/80 hover:text-white transition-colors font-medium tracking-wide">
-            <Phone className="w-3.5 h-3.5" /> +1 (800) 123-4567
-          </a>
-          <a href="mailto:sales@hyphenet.net" className="flex items-center gap-1.5 text-xs text-white/80 hover:text-white transition-colors font-medium tracking-wide">
-            <Mail className="w-3.5 h-3.5" /> sales@hyphenet.net
-          </a>
-        </div>
-      </div>
 
       <div className="container mx-auto px-4 md:px-6">
         <div className="bg-black/30 backdrop-blur-xl rounded-[2rem] px-6 py-2.5 flex items-center justify-between shadow-2xl">
@@ -176,14 +165,7 @@ export function Header() {
                 <Button asChild size="lg" className="w-full">
                   <Link href="/book" onClick={() => setMobileMenuOpen(false)}>Get Support Now</Link>
                 </Button>
-                <div className="flex flex-col gap-2">
-                  <a href="tel:+1234567890" className="flex items-center gap-2 text-white/70">
-                    <Phone className="w-4 h-4" /> +1 (800) 123-4567
-                  </a>
-                  <a href="mailto:sales@hyphenet.net" className="flex items-center gap-2 text-white/70">
-                    <Mail className="w-4 h-4" /> sales@hyphenet.net
-                  </a>
-                </div>
+
               </div>
             </div>
           </motion.div>
