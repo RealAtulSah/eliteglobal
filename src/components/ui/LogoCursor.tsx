@@ -31,23 +31,20 @@ export function LogoCursor() {
 
     let currentX = mouseX;
     let currentY = mouseY;
-
-    let previousX = mouseX;
-    let previousY = mouseY;
-
-    let velocityX = 0;
-    let velocityY = 0;
-    let speed = 0;
+    let prevCurrentX = mouseX;
+    let prevCurrentY = mouseY;
 
     let targetTiltX = 0;
     let targetTiltY = 0;
-
     let currentTiltX = 0;
     let currentTiltY = 0;
 
+    let rotationVelocity = 0;
+    let sphereAngle = 0;
+    let lastDir = 1;
+
     let isInside = false;
     let rafId: number | null = null;
-    let sphereAngle = 0;
 
     const lerp = (start: number, end: number, factor: number) =>
       start + (end - start) * factor;
@@ -64,13 +61,24 @@ export function LogoCursor() {
     }
 
     function animate() {
-      currentX = lerp(currentX, mouseX, 0.2);
-      currentY = lerp(currentY, mouseY, 0.2);
+      // Smooth cursor position interpolation
+      currentX = lerp(currentX, mouseX, 0.25);
+      currentY = lerp(currentY, mouseY, 0.25);
 
       elCursor.style.transform =
         `translate3d(${currentX - 24}px, ${currentY - 24}px, 0)`;
 
+      // Real movement delta of the cursor element
+      const dx = currentX - prevCurrentX;
+      const dy = currentY - prevCurrentY;
+      prevCurrentX = currentX;
+      prevCurrentY = currentY;
+
       if (!reducedMotion.matches) {
+        // Dynamic 3D perspective tilt coupled to cursor movement
+        targetTiltX = clamp(dy * -1.8, -15, 15);
+        targetTiltY = clamp(dx * 1.8, -15, 15);
+
         currentTiltX = lerp(currentTiltX, targetTiltX, 0.12);
         currentTiltY = lerp(currentTiltY, targetTiltY, 0.12);
 
@@ -84,28 +92,37 @@ export function LogoCursor() {
           `${currentTiltY.toFixed(2)}deg`
         );
 
-        velocityX = lerp(velocityX, 0, 0.12);
-        velocityY = lerp(velocityY, 0, 0.12);
+        // Track horizontal movement direction
+        if (Math.abs(dx) > 0.1) {
+          lastDir = dx > 0 ? 1 : -1;
+        }
 
-        speed = Math.sqrt(
-          velocityX * velocityX +
-          velocityY * velocityY
-        );
+        // Physical rolling impulse driven ONLY by user cursor motion
+        // (Circumference ~150px = 24 frames, so ~0.14 frames/px roll ratio)
+        const motionImpulse = (dx * 0.14) + (lastDir * Math.abs(dy) * 0.03);
 
-        targetTiltX = clamp(velocityY * -0.45, -15, 15);
-        targetTiltY = clamp(velocityX * 0.45, -15, 15);
+        // Smooth momentum blend
+        rotationVelocity = lerp(rotationVelocity, motionImpulse, 0.35);
 
-        // Smooth horizontal 3D rotation:
-        // Base steady rotation: 0.2 frames per tick (~1.9s per full 360 turn)
-        // Velocity adds responsive rotation in the direction of mouse travel
-        const rotationDelta = 0.2 + (velocityX * 0.04);
-        sphereAngle = (sphereAngle + rotationDelta + 24000) % 24;
-        const frameIndex = Math.floor(sphereAngle) % 24;
-        elSphere.style.backgroundPosition = `${-frameIndex * 48}px 0px`;
+        // Smooth friction decay so it glides naturally to a stop when mouse stops
+        rotationVelocity *= 0.90;
+
+        // When mouse is idle/stopped, halt completely (no autonomous rotation)
+        if (
+          Math.abs(rotationVelocity) < 0.0008 &&
+          Math.abs(dx) < 0.05 &&
+          Math.abs(dy) < 0.05
+        ) {
+          rotationVelocity = 0;
+        }
+
+        // Advance 3D turntable frame only when motion velocity exists
+        if (rotationVelocity !== 0) {
+          sphereAngle = (sphereAngle + rotationVelocity + 24000) % 24;
+          const frameIndex = Math.floor(sphereAngle) % 24;
+          elSphere.style.backgroundPosition = `${-frameIndex * 48}px 0px`;
+        }
       } else {
-        targetTiltX = 0;
-        targetTiltY = 0;
-
         currentTiltX = lerp(currentTiltX, 0, 0.15);
         currentTiltY = lerp(currentTiltY, 0, 0.15);
 
@@ -114,23 +131,12 @@ export function LogoCursor() {
         elSphere.style.backgroundPosition = "0px 0px";
       }
 
-      previousX = mouseX;
-      previousY = mouseY;
-
       rafId = requestAnimationFrame(animate);
     }
 
     function handleMouseMove(event: MouseEvent) {
       mouseX = event.clientX;
       mouseY = event.clientY;
-
-      velocityX = mouseX - previousX;
-      velocityY = mouseY - previousY;
-
-      speed = Math.sqrt(
-        velocityX * velocityX +
-        velocityY * velocityY
-      );
 
       updateHoverState(event.target as Element);
 
@@ -160,38 +166,13 @@ export function LogoCursor() {
       elCursor.classList.remove("is-hidden");
     }
 
-    window.addEventListener(
-      "mousemove",
-      handleMouseMove,
-      { passive: true }
-    );
-
-    window.addEventListener(
-      "mousedown",
-      handleMouseDown,
-      { passive: true }
-    );
-
-    window.addEventListener(
-      "mouseup",
-      handleMouseUp,
-      { passive: true }
-    );
-
-    window.addEventListener(
-      "mouseleave",
-      handleMouseLeave,
-      { passive: true }
-    );
-
-    window.addEventListener(
-      "mouseenter",
-      handleMouseEnter,
-      { passive: true }
-    );
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    window.addEventListener("mousedown", handleMouseDown, { passive: true });
+    window.addEventListener("mouseup", handleMouseUp, { passive: true });
+    window.addEventListener("mouseleave", handleMouseLeave, { passive: true });
+    window.addEventListener("mouseenter", handleMouseEnter, { passive: true });
 
     elCursor.classList.add("is-hidden");
-
     rafId = requestAnimationFrame(animate);
 
     return () => {

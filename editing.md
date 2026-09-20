@@ -20,7 +20,8 @@ Removed redundant top contact bar (`+1 (800) 123-4567` and `sales@hyphenet.net`)
 - Sharp & QtFastStart & PyAV (Asset Optimization)
 
 ### Completed Features
-- True 3D Horizontal Rotating Logo Cursor (24-angle turntable from `ChatGPT Image Sep 20, 2026, 11_58_25 PM.png`) with directional velocity physics, hover scaling, and click feedback
+- Motion-Coupled 3D Logo Cursor: Rotates ONLY when user moves mouse (zero idle auto-rotation), with physical roll momentum, smooth friction decay, 3D perspective tilt, hover scale (1.4x), and click press feedback (0.85x)
+- True 3D Horizontal Multi-Angle Turntable (24 angles from `ChatGPT Image Sep 20, 2026, 11_58_25 PM.png`)
 - Integrated official metallic & orange "Elite Global" image logo in Header and Footer (from `ChatGPT Image Sep 20, 2026, 11_32_25 PM.png`)
 - Removed top contact information bar from header navigation
 - Pricing section & comparison UI redesign with glassmorphism effects
@@ -264,3 +265,33 @@ Verify cursor feel and responsiveness at http://localhost:3000.
 
 ### Recommended Next Step
 Test the horizontal 3D rotation feel at http://localhost:3000.
+
+---
+
+## 2026-09-21 — Motion-Coupled 3D Cursor (Zero Idle Auto-Rotation)
+
+### User Request
+"cursor ko aisa banao ki wo khud rotate nahi krte rae. jb user cursor ko use kare to uske motion ke according cursor rotate ho aur smoothly rotate hi bina kisi rukawat ke bilkul smoothly"
+
+### Work Completed
+- Removed all constant auto-rotation offsets (`0.2` base delta) so the cursor remains completely stationary when the mouse is still.
+- Coupled 3D rotation velocity directly to real frame-by-frame cursor movement delta (`dx`, `dy`) using physical roll ratio (`0.14 frames/px`, corresponding to a 48px sphere rolling with zero slip).
+- Added smooth momentum blend (`lerp(rotationVelocity, motionImpulse, 0.35)`) and smooth exponential friction decay (`* 0.90`) so movement glides naturally to a halt when the mouse stops without any sudden jerk or stutter.
+- Movement in the rightward direction rolls clockwise; leftward rolls counter-clockwise.
+- Coupled dynamic 3D perspective tilt (`rotateX`, `rotateY`) smoothly to cursor movement.
+- Tested on `http://localhost:3000` with browser subagent: verified that stationary cursor remains 100% still (no auto-spin) and moving mouse smoothly rolls the 3D sphere without stutter.
+- Production build verified (`npm run build` compiled 17/17 routes).
+
+### Files Modified
+- `src/components/ui/LogoCursor.tsx`
+- `editing.md`
+
+### Testing
+- Browser subagent verified on `http://localhost:3000`:
+  1. Stationary mouse -> cursor stops and does not auto-rotate.
+  2. Active mouse movement -> cursor rotates smoothly matching distance and direction of motion.
+  3. Directional movement and hover scale remain responsive.
+- Next.js build (`npm run build`) passed cleanly with 17/17 routes static.
+
+### Recommended Next Step
+Test motion responsiveness on http://localhost:3000.
