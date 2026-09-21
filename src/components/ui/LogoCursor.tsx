@@ -38,20 +38,18 @@ export function LogoCursor() {
     const elCursor = cursor;
     const elTilt = tilt;
     const elShockwaves = shockwaves;
-    const ctx = canvas.getContext("2d");
+    const ctx = canvas.getContext("2d", { alpha: true });
     if (!ctx) return;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    // Handle high DPI display canvas scaling
+    // Optimal 1x DPR canvas for maximum GPU fillrate & zero scroll interference
     function resizeCanvas() {
       if (!canvas) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = window.innerWidth * dpr;
-      canvas.height = window.innerHeight * dpr;
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
       canvas.style.width = `${window.innerWidth}px`;
       canvas.style.height = `${window.innerHeight}px`;
-      ctx?.scale(dpr, dpr);
     }
     resizeCanvas();
     window.addEventListener("resize", resizeCanvas, { passive: true });
@@ -63,6 +61,11 @@ export function LogoCursor() {
     let prevX = mouseX;
     let prevY = mouseY;
 
+    let prevRenderX = -999;
+    let prevRenderY = -999;
+    let prevAngle = -999;
+    let prevPitch = -999;
+
     let targetAngle = 0;
     let currentAngle = 0;
     let targetPitch = 0;
@@ -72,6 +75,7 @@ export function LogoCursor() {
     let isTextMode = false;
     let rafId: number | null = null;
     let lastTime = performance.now();
+    let canvasIsDirty = false;
 
     // Sparkles & stream trail system
     const sparkles: Sparkle[] = [];
@@ -82,14 +86,19 @@ export function LogoCursor() {
     const clamp = (value: number, min: number, max: number) =>
       Math.max(min, Math.min(max, value));
 
+    // High performance hover detection: decoupled from mousemove to save CPU
+    let currentHoverTarget: Element | null = null;
     function updateCursorMode(target: Element | null) {
-      if (!target) return;
+      if (!target || target === currentHoverTarget) return;
+      currentHoverTarget = target;
 
       const isText = !!target.closest(
         'input[type="text"], input[type="search"], input[type="email"], input[type="password"], input[type="tel"], input[type="url"], textarea, [contenteditable="true"]'
       );
-      isTextMode = isText;
-      elCursor.classList.toggle("is-text", isText);
+      if (isTextMode !== isText) {
+        isTextMode = isText;
+        elCursor.classList.toggle("is-text", isText);
+      }
 
       const isHover =
         !isText &&
@@ -104,7 +113,8 @@ export function LogoCursor() {
       y: number,
       dirX: number,
       dirY: number,
-      speed: number
+      speed: number,
+      isExplosion = false
     ) {
       // Color palette matching the reference image (electric cyan & sky blue)
       const colors = [
@@ -112,91 +122,99 @@ export function LogoCursor() {
         "rgba(80, 220, 255, ALPHA)",
         "rgba(0, 190, 255, ALPHA)",
         "rgba(140, 245, 255, ALPHA)",
+        "rgba(255, 255, 255, ALPHA)",
       ];
       const color = colors[Math.floor(Math.random() * colors.length)];
 
-      // Backward impulse + outward random spread
-      const backwardMag = Math.min(speed * 0.25, 4);
-      const spreadX = (Math.random() - 0.5) * 2.2;
-      const spreadY = (Math.random() - 0.5) * 2.2;
+      let vx: number;
+      let vy: number;
 
-      const vx = -dirX * backwardMag + spreadX;
-      const vy = -dirY * backwardMag + spreadY;
+      if (isExplosion) {
+        // High-velocity radial explosion with punchy spread
+        vx = -dirX * speed + (Math.random() - 0.5) * 2;
+        vy = -dirY * speed + (Math.random() - 0.5) * 2;
+      } else {
+        // Backward impulse + outward random spread
+        const backwardMag = Math.min(speed * 0.25, 4);
+        const spreadX = (Math.random() - 0.5) * 2.2;
+        const spreadY = (Math.random() - 0.5) * 2.2;
+        vx = -dirX * backwardMag + spreadX;
+        vy = -dirY * backwardMag + spreadY;
+      }
 
-      // 70% chance of digital square spark (matching image), 30% glowing micro-dot
+      // 72% chance of digital square spark (matching image), 28% glowing micro-dot
       const isSquare = Math.random() < 0.72;
+      const baseSize = isExplosion ? 4 + Math.random() * 4.5 : 3.5 + Math.random() * 4.5;
 
       sparkles.push({
         x,
         y,
         vx,
         vy,
-        size: isSquare ? 3.5 + Math.random() * 4.5 : 2 + Math.random() * 2.5,
-        maxLife: 400 + Math.random() * 250, // 400-650ms
+        size: isSquare ? baseSize : 2 + Math.random() * 2.5,
+        maxLife: isExplosion ? 300 + Math.random() * 250 : 380 + Math.random() * 240,
         life: 0,
         type: isSquare ? "square" : "dot",
         color,
       });
 
-      // Keep array bounded for performance
+      // Keep bounded for lightweight memory
       if (sparkles.length > 90) {
         sparkles.shift();
       }
     }
 
+    // High performance rendering: zero shadowBlur (avoids expensive 2D Gaussian blurs on main thread)
     function renderSparklesAndTrails(dt: number) {
       if (!ctx || !canvas) return;
 
       const now = Date.now();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
-      // 1. Remove expired trail points (> 320ms old)
-      while (trailPoints.length > 0 && now - trailPoints[0].time > 320) {
+      // 1. Remove expired trail points (> 280ms old)
+      while (trailPoints.length > 0 && now - trailPoints[0].time > 280) {
         trailPoints.shift();
       }
 
-      // 2. Draw flowing electric cyan stream ribbons if motion trail points exist
-      if (trailPoints.length >= 3 && !reducedMotion.matches && !isTextMode) {
-        // Draw 3 flowing streamlined threads (center, top, bottom)
-        const offsets = [-3.5, 0, 3.5];
+      const hasSparks = sparkles.length > 0;
+      const hasTrails = trailPoints.length >= 3 && !reducedMotion.matches && !isTextMode;
 
-        offsets.forEach((off, idx) => {
-          ctx.save();
-          ctx.beginPath();
-
-          for (let i = 0; i < trailPoints.length; i++) {
-            const pt = trailPoints[i];
-            const age = now - pt.time;
-            const progress = i / (trailPoints.length - 1); // 0 (oldest) to 1 (newest)
-
-            // Perpendicular displacement for wavy ribbon effect
-            const wave = Math.sin(progress * Math.PI * 2 + idx) * 1.5;
-            const px = pt.x + off * (1 - progress * 0.4) + wave;
-            const py = pt.y + off * (1 - progress * 0.4) - wave;
-
-            if (i === 0) {
-              ctx.moveTo(px, py);
-            } else {
-              const prev = trailPoints[i - 1];
-              const midX = (prev.x + px) / 2;
-              const midY = (prev.y + py) / 2;
-              ctx.quadraticCurveTo(prev.x, prev.y, midX, midY);
-            }
-          }
-
-          ctx.strokeStyle = idx === 1 ? "rgba(0, 240, 255, 0.75)" : "rgba(40, 200, 255, 0.5)";
-          ctx.lineWidth = idx === 1 ? 1.8 : 1.1;
-          ctx.shadowColor = "#00f0ff";
-          ctx.shadowBlur = 8;
-          ctx.lineCap = "round";
-          ctx.lineJoin = "round";
-          ctx.stroke();
-          ctx.restore();
-        });
+      // Sleep optimization: If nothing to draw, clear once and rest (0.0% CPU/GPU overhead)
+      if (!hasSparks && !hasTrails) {
+        if (canvasIsDirty) {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          canvasIsDirty = false;
+        }
+        return;
       }
 
-      // 3. Update & render active digital square particles & sparks
+      canvasIsDirty = true;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // 2. Draw flowing electric cyan stream ribbons (Dual layer pass: glow + core)
+      if (hasTrails) {
+        // Pass A: Outer soft neon stream ribbon
+        ctx.beginPath();
+        for (let i = 0; i < trailPoints.length; i++) {
+          const pt = trailPoints[i];
+          if (i === 0) {
+            ctx.moveTo(pt.x, pt.y);
+          } else {
+            const prev = trailPoints[i - 1];
+            ctx.quadraticCurveTo(prev.x, prev.y, (prev.x + pt.x) / 2, (prev.y + pt.y) / 2);
+          }
+        }
+        ctx.strokeStyle = "rgba(0, 240, 255, 0.25)";
+        ctx.lineWidth = 3.6;
+        ctx.lineCap = "round";
+        ctx.stroke();
+
+        // Pass B: Inner electric white-cyan beam
+        ctx.strokeStyle = "rgba(200, 250, 255, 0.85)";
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+      }
+
+      // 3. Render active digital square particles (Instant hardware quad blitting)
       for (let i = sparkles.length - 1; i >= 0; i--) {
         const s = sparkles[i];
         s.life += dt;
@@ -208,35 +226,42 @@ export function LogoCursor() {
 
         s.x += s.vx;
         s.y += s.vy;
-        s.vx *= 0.94;
-        s.vy *= 0.94;
+        s.vx *= 0.93;
+        s.vy *= 0.93;
 
         const progress = s.life / s.maxLife;
         const alpha = Math.max(0, 1 - progress);
-        const curSize = s.size * (1 - progress * 0.3);
+        const curSize = s.size * (1 - progress * 0.25);
 
-        ctx.save();
         if (s.type === "square") {
-          // Digital square spark with neon glow
-          ctx.shadowColor = "#00f0ff";
-          ctx.shadowBlur = 10;
-          ctx.fillStyle = s.color.replace("ALPHA", (alpha * 0.95).toFixed(2));
-          ctx.fillRect(s.x - curSize / 2, s.y - curSize / 2, curSize, curSize);
+          const halfCur = curSize / 2;
+          const glowSize = curSize * 2.2;
+          const halfGlow = glowSize / 2;
 
-          // White-hot energetic inner core
-          ctx.fillStyle = `rgba(255, 255, 255, ${(alpha * 0.9).toFixed(2)})`;
+          // Layer 1: Outer cyan neon bloom quad
+          ctx.fillStyle = s.color.replace("ALPHA", (alpha * 0.32).toFixed(2));
+          ctx.fillRect(s.x - halfGlow, s.y - halfGlow, glowSize, glowSize);
+
+          // Layer 2: Core cyan square
+          ctx.fillStyle = s.color.replace("ALPHA", (alpha * 0.95).toFixed(2));
+          ctx.fillRect(s.x - halfCur, s.y - halfCur, curSize, curSize);
+
+          // Layer 3: White-hot energetic center core
           const core = Math.max(1.2, curSize * 0.48);
+          ctx.fillStyle = `rgba(255, 255, 255, ${(alpha * 0.95).toFixed(2)})`;
           ctx.fillRect(s.x - core / 2, s.y - core / 2, core, core);
         } else {
-          // Glowing micro-dot
-          ctx.shadowColor = "#00e5ff";
-          ctx.shadowBlur = 6;
-          ctx.fillStyle = `rgba(120, 235, 255, ${(alpha * 0.85).toFixed(2)})`;
+          // Glowing micro-dot: outer soft glow + bright core
+          ctx.fillStyle = `rgba(0, 240, 255, ${(alpha * 0.35).toFixed(2)})`;
           ctx.beginPath();
-          ctx.arc(s.x, s.y, curSize / 2, 0, Math.PI * 2);
+          ctx.arc(s.x, s.y, curSize, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = `rgba(255, 255, 255, ${(alpha * 0.9).toFixed(2)})`;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, curSize * 0.45, 0, Math.PI * 2);
           ctx.fill();
         }
-        ctx.restore();
       }
     }
 
@@ -248,8 +273,14 @@ export function LogoCursor() {
       currentX = lerp(currentX, mouseX, 0.42);
       currentY = lerp(currentY, mouseY, 0.42);
 
-      // Render offset: element size is 38x38, arrowhead tip is at (4.5, 4.5)
-      elCursor.style.transform = `translate3d(${currentX - 4.5}px, ${currentY - 4.5}px, 0)`;
+      // Throttled DOM write: Only update transform if cursor moved > 0.05px
+      const dx = Math.abs(currentX - prevRenderX);
+      const dy = Math.abs(currentY - prevRenderY);
+      if (dx > 0.05 || dy > 0.05) {
+        elCursor.style.transform = `translate3d(${currentX - 4.5}px, ${currentY - 4.5}px, 0)`;
+        prevRenderX = currentX;
+        prevRenderY = currentY;
+      }
 
       const vx = currentX - prevX;
       const vy = currentY - prevY;
@@ -268,15 +299,21 @@ export function LogoCursor() {
         if (Math.abs(currentAngle) < 0.02) currentAngle = 0;
         if (Math.abs(currentPitch) < 0.02) currentPitch = 0;
 
-        elTilt.style.setProperty("--cursor-rot", `${currentAngle.toFixed(2)}deg`);
-        elTilt.style.setProperty("--cursor-pitch", `${currentPitch.toFixed(2)}deg`);
+        if (Math.abs(currentAngle - prevAngle) > 0.1) {
+          elTilt.style.setProperty("--cursor-rot", `${currentAngle.toFixed(1)}deg`);
+          prevAngle = currentAngle;
+        }
+        if (Math.abs(currentPitch - prevPitch) > 0.1) {
+          elTilt.style.setProperty("--cursor-pitch", `${currentPitch.toFixed(1)}deg`);
+          prevPitch = currentPitch;
+        }
 
         // Emit dynamic sparklings & light wake ONLY when cursor moves
         if (speed > 1.2 && !isTextMode) {
           const dirX = vx / (speed || 1);
           const dirY = vy / (speed || 1);
 
-          // Arrow tail/cleft position (behind the pointer tip)
+          // Arrow tail position (behind the pointer tip)
           const tailX = currentX + 14 - dirX * 4;
           const tailY = currentY + 16 - dirY * 4;
 
@@ -295,12 +332,9 @@ export function LogoCursor() {
             );
           }
         }
-      } else {
-        elTilt.style.setProperty("--cursor-rot", "0deg");
-        elTilt.style.setProperty("--cursor-pitch", "0deg");
       }
 
-      // Draw active sparks & trailing wake on canvas (fades out automatically when stationary)
+      // Draw active sparks & trailing wake on canvas
       renderSparklesAndTrails(dt);
 
       rafId = requestAnimationFrame(animate);
@@ -315,25 +349,33 @@ export function LogoCursor() {
       wave.style.top = `${y}px`;
 
       wave.innerHTML = `
+        <div class="shockwave-flash"></div>
         <div class="shockwave-outer"></div>
         <div class="shockwave-inner"></div>
+        <div class="shockwave-echo"></div>
         <div class="shockwave-spark spark-1"></div>
         <div class="shockwave-spark spark-2"></div>
         <div class="shockwave-spark spark-3"></div>
+        <div class="shockwave-spark spark-4"></div>
+        <div class="shockwave-spark spark-5"></div>
+        <div class="shockwave-spark spark-6"></div>
       `;
 
       elShockwaves.appendChild(wave);
 
-      // Also burst a ring of digital square sparks on click
-      for (let i = 0; i < 6; i++) {
-        const angle = (i / 6) * Math.PI * 2;
-        const speed = 3 + Math.random() * 2;
+      // Hard energetic burst: 20 explosive digital sparks radiating with high velocity
+      const particleCount = 20;
+      for (let i = 0; i < particleCount; i++) {
+        const angle = (i / particleCount) * Math.PI * 2 + (Math.random() - 0.5) * 0.35;
+        const isOuter = i % 2 === 0;
+        const speed = isOuter ? 7 + Math.random() * 7 : 3.5 + Math.random() * 3.5;
         addSparkle(
           x,
           y,
           -Math.cos(angle),
           -Math.sin(angle),
-          speed
+          speed,
+          true
         );
       }
 
@@ -341,18 +383,39 @@ export function LogoCursor() {
         if (wave.parentNode === elShockwaves) {
           elShockwaves.removeChild(wave);
         }
-      }, 520);
+      }, 550);
     }
 
+    // Ultra lightweight mousemove with viewport boundary detection
     function handleMouseMove(e: MouseEvent) {
+      // If cursor touches or crosses the screen edge, smoothly hide it
+      if (
+        e.clientX <= 0 ||
+        e.clientY <= 0 ||
+        e.clientX >= window.innerWidth - 1 ||
+        e.clientY >= window.innerHeight - 1
+      ) {
+        handleMouseLeave();
+        return;
+      }
+
       mouseX = e.clientX;
       mouseY = e.clientY;
 
-      updateCursorMode(e.target as Element);
-
       if (!isInside) {
-        isInside = true;
-        elCursor.classList.remove("is-hidden");
+        handleMouseEnter(e);
+      }
+    }
+
+    // Hover detection hooked to mouseover: Only runs when hovered element changes!
+    function handleMouseOver(e: MouseEvent) {
+      updateCursorMode(e.target as Element);
+    }
+
+    // Mouseout fallback: detects when cursor leaves the document completely
+    function handleMouseOut(e: MouseEvent) {
+      if (!e.relatedTarget && !(e as any).toElement) {
+        handleMouseLeave();
       }
     }
 
@@ -366,23 +429,53 @@ export function LogoCursor() {
     }
 
     function handleMouseLeave() {
+      if (!isInside) return;
       isInside = false;
       elCursor.classList.add("is-hidden");
       elCursor.classList.remove("is-pressed");
       elCursor.classList.remove("is-hovering");
       elCursor.classList.remove("is-text");
+      currentHoverTarget = null;
+      trailPoints.length = 0; // Clear ribbons so no line is left hanging on screen edge
     }
 
-    function handleMouseEnter() {
+    function handleMouseEnter(e?: MouseEvent) {
       isInside = true;
+      if (e) {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        // Snap coordinates immediately to prevent cursor flying in from past exit point
+        currentX = mouseX;
+        currentY = mouseY;
+        prevX = mouseX;
+        prevY = mouseY;
+        prevRenderX = -999;
+        prevRenderY = -999;
+        elCursor.style.transform = `translate3d(${currentX - 4.5}px, ${currentY - 4.5}px, 0)`;
+      }
+      trailPoints.length = 0;
       elCursor.classList.remove("is-hidden");
     }
 
+    function handleVisibilityChange() {
+      if (document.hidden) {
+        handleMouseLeave();
+      }
+    }
+
     window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    window.addEventListener("mouseover", handleMouseOver, { passive: true });
     window.addEventListener("mousedown", handleMouseDown, { passive: true });
     window.addEventListener("mouseup", handleMouseUp, { passive: true });
-    window.addEventListener("mouseleave", handleMouseLeave, { passive: true });
-    window.addEventListener("mouseenter", handleMouseEnter, { passive: true });
+
+    // Multi-target exit/enter listeners (captures exit to browser address bar, tabs, devtools)
+    document.addEventListener("mouseleave", handleMouseLeave, { passive: true });
+    document.addEventListener("mouseenter", handleMouseEnter, { passive: true });
+    document.addEventListener("mouseout", handleMouseOut, { passive: true });
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
+    document.documentElement.addEventListener("mouseleave", handleMouseLeave, { passive: true });
+    document.documentElement.addEventListener("mouseenter", handleMouseEnter, { passive: true });
 
     elCursor.classList.add("is-hidden");
     rafId = requestAnimationFrame(animate);
@@ -391,10 +484,15 @@ export function LogoCursor() {
       if (rafId) cancelAnimationFrame(rafId);
       window.removeEventListener("resize", resizeCanvas);
       window.removeEventListener("mousemove", handleMouseMove);
+      window.removeEventListener("mouseover", handleMouseOver);
       window.removeEventListener("mousedown", handleMouseDown);
       window.removeEventListener("mouseup", handleMouseUp);
-      window.removeEventListener("mouseleave", handleMouseLeave);
-      window.removeEventListener("mouseenter", handleMouseEnter);
+      document.removeEventListener("mouseleave", handleMouseLeave);
+      document.removeEventListener("mouseenter", handleMouseEnter);
+      document.removeEventListener("mouseout", handleMouseOut);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      document.documentElement.removeEventListener("mouseleave", handleMouseLeave);
+      document.documentElement.removeEventListener("mouseenter", handleMouseEnter);
     };
   }, []);
 

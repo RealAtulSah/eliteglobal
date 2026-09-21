@@ -84,7 +84,7 @@ export function ServiceRequestForm() {
             <h2 className="text-3xl font-bold text-[#172554]">Request Your Service</h2>
           </div>
           
-          <form onSubmit={handleSubmit} className="space-y-10">
+          <form onSubmit={handleSubmit} autoComplete="off" className="space-y-10">
             {/* Section 1: Your Information */}
             <div>
               <h3 className="text-xl font-bold text-gray-900 mb-6 flex items-center gap-2">
@@ -94,19 +94,19 @@ export function ServiceRequestForm() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <label htmlFor="fullName" className="text-sm font-semibold text-gray-700">Full Name*</label>
-                  <input required type="text" id="fullName" placeholder="Enter your full name" className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#FF7A00] focus:ring-2 focus:ring-[#FF7A00]/20 outline-none transition-all text-gray-900" />
+                  <input required type="text" id="fullName" placeholder="Enter your full name" autoComplete="off" spellCheck={false} className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#FF7A00] focus:ring-2 focus:ring-[#FF7A00]/20 outline-none transition-all text-gray-900" />
                 </div>
                 <div className="space-y-2">
                   <label htmlFor="email" className="text-sm font-semibold text-gray-700">Business Email*</label>
-                  <input required type="email" id="email" placeholder="Enter your business email" className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#FF7A00] focus:ring-2 focus:ring-[#FF7A00]/20 outline-none transition-all text-gray-900" />
+                  <input required type="email" id="email" placeholder="Enter your business email" autoComplete="off" spellCheck={false} className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#FF7A00] focus:ring-2 focus:ring-[#FF7A00]/20 outline-none transition-all text-gray-900" />
                 </div>
                 <div className="space-y-2">
                   <label htmlFor="phone" className="text-sm font-semibold text-gray-700">Phone Number*</label>
-                  <input required type="tel" id="phone" placeholder="Enter your phone number" className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#FF7A00] focus:ring-2 focus:ring-[#FF7A00]/20 outline-none transition-all text-gray-900" />
+                  <input required type="tel" id="phone" placeholder="Enter your phone number" autoComplete="off" spellCheck={false} className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#FF7A00] focus:ring-2 focus:ring-[#FF7A00]/20 outline-none transition-all text-gray-900" />
                 </div>
                 <div className="space-y-2">
                   <label htmlFor="company" className="text-sm font-semibold text-gray-700">Company Name</label>
-                  <input type="text" id="company" placeholder="Enter your company name" className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#FF7A00] focus:ring-2 focus:ring-[#FF7A00]/20 outline-none transition-all text-gray-900" />
+                  <input type="text" id="company" placeholder="Enter your company name" autoComplete="off" spellCheck={false} className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#FF7A00] focus:ring-2 focus:ring-[#FF7A00]/20 outline-none transition-all text-gray-900" />
                 </div>
               </div>
             </div>

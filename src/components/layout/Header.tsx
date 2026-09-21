@@ -18,6 +18,30 @@ const services = [
   { name: "On-site Support", href: "/services/on-site-support" },
 ]
 
+interface NavItemProps {
+  children: React.ReactNode
+  className?: string
+}
+
+function NavItem({ children, className = "" }: NavItemProps) {
+  return (
+    <motion.div
+      whileHover={{ scale: 1.16, y: -5 }}
+      whileTap={{ scale: 0.95, y: 0 }}
+      transition={{
+        type: "spring",
+        mass: 0.1,
+        stiffness: 150,
+        damping: 12,
+      }}
+      className={`relative inline-flex items-center justify-center hover:z-20 ${className}`}
+      style={{ transformOrigin: "center bottom" }}
+    >
+      {children}
+    </motion.div>
+  )
+}
+
 export function Header() {
   const [isScrolled, setIsScrolled] = React.useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false)
@@ -52,20 +76,24 @@ export function Header() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-3">
-            <Link href="/" className="px-5 py-2 bg-white text-gray-900 rounded-full text-xs font-bold tracking-wider uppercase hover:bg-gray-100 transition-colors shadow-sm">
-              Home
-            </Link>
+          <nav className="hidden lg:flex items-center gap-3 py-1">
+            <NavItem>
+              <Link href="/" className="px-5 py-2 bg-white text-gray-900 rounded-full text-xs font-bold tracking-wider uppercase hover:bg-gray-100 transition-colors shadow-sm whitespace-nowrap block">
+                Home
+              </Link>
+            </NavItem>
             
             {/* Mega Menu Dropdown */}
             <div 
-              className="relative group"
+              className="relative"
               onMouseEnter={() => setServicesOpen(true)}
               onMouseLeave={() => setServicesOpen(false)}
             >
-              <button className="flex items-center gap-1 px-5 py-2 bg-white text-gray-900 rounded-full text-xs font-bold tracking-wider uppercase hover:bg-gray-100 transition-colors shadow-sm">
-                Services <ChevronDown className={`w-3 h-3 transition-transform ${servicesOpen ? "rotate-180" : ""}`} />
-              </button>
+              <NavItem>
+                <button className="flex items-center gap-1 px-5 py-2 bg-white text-gray-900 rounded-full text-xs font-bold tracking-wider uppercase hover:bg-gray-100 transition-colors shadow-sm whitespace-nowrap">
+                  Services <ChevronDown className={`w-3 h-3 transition-transform duration-200 ${servicesOpen ? "rotate-180" : ""}`} />
+                </button>
+              </NavItem>
               
               <AnimatePresence>
                 {servicesOpen && (
@@ -74,41 +102,59 @@ export function Header() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 10 }}
                     transition={{ duration: 0.2 }}
-                    className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[400px] bg-[#0f172a] border border-white/10 rounded-xl shadow-2xl overflow-hidden"
+                    className="absolute top-full left-1/2 -translate-x-1/2 pt-2 w-[400px] z-50"
                   >
-                    <div className="p-4 grid grid-cols-2 gap-2">
-                      {services.map((service) => (
+                    <div className="bg-[#0f172a] border border-white/10 rounded-xl shadow-2xl overflow-hidden">
+                      <div className="p-4 grid grid-cols-2 gap-2">
+                        {services.map((service) => (
+                          <Link
+                            key={service.name}
+                            href={service.href}
+                            onClick={() => setServicesOpen(false)}
+                            className="px-4 py-3 rounded-lg hover:bg-white/5 text-sm text-white/80 hover:text-white transition-colors block"
+                          >
+                            {service.name}
+                          </Link>
+                        ))}
+                      </div>
+                      <div className="bg-[#1e293b] p-4 text-center">
                         <Link
-                          key={service.name}
-                          href={service.href}
-                          className="px-4 py-3 rounded-lg hover:bg-white/5 text-sm text-white/80 hover:text-white transition-colors block"
+                          href="/services"
+                          onClick={() => setServicesOpen(false)}
+                          className="text-sm font-medium text-primary hover:text-primary-hover flex justify-center items-center gap-1"
                         >
-                          {service.name}
+                          View All Services
                         </Link>
-                      ))}
-                    </div>
-                    <div className="bg-[#1e293b] p-4 text-center">
-                      <Link href="/services" className="text-sm font-medium text-primary hover:text-primary-hover flex justify-center items-center gap-1">
-                        View All Services
-                      </Link>
+                      </div>
                     </div>
                   </motion.div>
                 )}
               </AnimatePresence>
             </div>
 
-            <Link href="/pricing" className="px-5 py-2 bg-white text-gray-900 rounded-full text-xs font-bold tracking-wider uppercase hover:bg-gray-100 transition-colors shadow-sm">
-              Pricing
-            </Link>
-            <Link href="/case-studies" className="px-5 py-2 bg-white text-gray-900 rounded-full text-xs font-bold tracking-wider uppercase hover:bg-gray-100 transition-colors shadow-sm">
-              Case Studies
-            </Link>
-            <Link href="/about" className="px-5 py-2 bg-white text-gray-900 rounded-full text-xs font-bold tracking-wider uppercase hover:bg-gray-100 transition-colors shadow-sm">
-              About
-            </Link>
-            <Link href="/contact" className="px-5 py-2 bg-white text-gray-900 rounded-full text-xs font-bold tracking-wider uppercase hover:bg-gray-100 transition-colors shadow-sm">
-              Contact
-            </Link>
+            <NavItem>
+              <Link href="/pricing" className="px-5 py-2 bg-white text-gray-900 rounded-full text-xs font-bold tracking-wider uppercase hover:bg-gray-100 transition-colors shadow-sm whitespace-nowrap block">
+                Pricing
+              </Link>
+            </NavItem>
+
+            <NavItem>
+              <Link href="/case-studies" className="px-5 py-2 bg-white text-gray-900 rounded-full text-xs font-bold tracking-wider uppercase hover:bg-gray-100 transition-colors shadow-sm whitespace-nowrap block">
+                Case Studies
+              </Link>
+            </NavItem>
+
+            <NavItem>
+              <Link href="/about" className="px-5 py-2 bg-white text-gray-900 rounded-full text-xs font-bold tracking-wider uppercase hover:bg-gray-100 transition-colors shadow-sm whitespace-nowrap block">
+                About
+              </Link>
+            </NavItem>
+
+            <NavItem>
+              <Link href="/contact" className="px-5 py-2 bg-white text-gray-900 rounded-full text-xs font-bold tracking-wider uppercase hover:bg-gray-100 transition-colors shadow-sm whitespace-nowrap block">
+                Contact
+              </Link>
+            </NavItem>
           </nav>
 
           {/* Desktop Right Actions */}

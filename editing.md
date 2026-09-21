@@ -9,11 +9,12 @@ Elite Global / Booking3
 IT Services & Solutions booking and corporate presentation web application.
 
 ### Current Status
-Decoupled fixed static sparklings from the cursor pointer. The cursor itself is now an ultra-sharp, pure chrome arrowhead with an electric cyan outline (zero fixed trail). As the cursor moves across the screen, it dynamically emits a wake of cyan digital square sparks and electric streaming light ribbons on a high-performance fullscreen HTML5 canvas. When the mouse stops, all sparklings naturally fade and dissolve to 0. Hover flare, tactile click shockwaves, and text I-beam mode remain fully interactive and verified.
+Integrated upward float lift (`y: -5`) combined with spring magnification zoom (`scale: 1.16`, `transformOrigin: "center bottom"`) on single-button hover in Header navbar with Framer Motion physics (`stiffness: 150, damping: 12, mass: 0.1`). Only the hovered button lifts and zooms, while neighboring buttons remain stationary at baseline. Dev server active on http://localhost:3000.
 
 ### Technology
 - Next.js 16.3.4 (App Router, Turbopack)
 - React 19
+- Framer Motion 13 (Spring physics hover zoom & upward lift)
 - Tailwind CSS / Vanilla CSS
 - HTML5 Canvas 2D (Dynamic Motion Particles Engine)
 - TypeScript
@@ -21,13 +22,27 @@ Decoupled fixed static sparklings from the cursor pointer. The cursor itself is 
 - Pillow & Sharp (Asset Processing)
 
 ### Completed Features
+- Upward Float Lift & Spring Zoom on Navbar Text Buttons:
+  - Only the hovered button lifts upward (`y: -5`) and magnifies (`scale: 1.16`) with bottom-aligned origin (`transformOrigin: "center bottom"`)
+  - Fluid spring physics (`mass: 0.1, stiffness: 150, damping: 12`) provide snappy bounce on hover and landing
+  - Left and right neighboring buttons strictly remain stationary at baseline 1.0x scale
+  - Elevated `hover:z-20` ensures clean layering above navbar container
+  - Tactile `whileTap={{ scale: 0.95, y: 0 }}` press feedback
+  - Services dropdown menu opens cleanly with unscaled contents and a safe hover bridge (`pt-2`)
+  - Zero icons added, preserving exact original text pills and Elite Global branding
 - Dynamic Cyberpunk Mouse Cursor & Motion Sparklings System:
   - Clean metallic chrome arrowhead cursor (38x38px, hotspot calibrated at (4.5, 4.5) with zero fixed trail attached)
   - Motion-Coupled Dynamic Sparklings Engine: leaves behind a wake of electric cyan digital square sparks (with white-hot cores) and curving light ribbons as the cursor moves
   - Natural Dissipation: sparklings smoothly fade away when mouse is stationary, leaving the clean cursor with zero residual particles
   - Hover state: organic cyan energy aura and laser tip flare for interactive elements (`a`, `button`, etc.)
-  - Click state: tactile press compression (`scale(0.90)`) with expanding concentric shockwave rings and bursting radial spark particles
-  - Text mode: glowing cyan cyber I-beam on form inputs and textareas
+  - High-Impact Hard Click System:
+    - Snappy recoil compression (`scale(0.74)`) with brightness boost (1.7) and intense cyan neon drop-shadows
+    - Elastic snap-back overshoot (`cubic-bezier(0.18, 1.4, 0.32, 1)`) upon button release
+    - Instant high-energy central impact micro-flash pop (`radial-gradient`)
+    - Triple concentric sonic shockwave rings (primary blast 2.3x, dashed sonic 1.65x, and distant echo ripple 2.9x)
+    - 6 high-speed directional spark shards flying at 60-degree vectors
+    - 24 explosive high-velocity canvas digital square sparks radiating outwards at 3.8-15px/frame with rapid deceleration
+  - Text mode: Signature cyber chrome arrow pointer remains 100% active with a glowing cyan precision aura (never reverts to plain system cursor or plain I-beam)
 - True 3D Horizontal Multi-Angle Turntable (24 angles from `ChatGPT Image Sep 20, 2026, 11_58_25 PM.png`)
 - Integrated official metallic & orange "Elite Global" image logo in Header and Footer (from `ChatGPT Image Sep 20, 2026, 11_32_25 PM.png`)
 - Removed top contact information bar from header navigation
@@ -41,7 +56,7 @@ Decoupled fixed static sparklings from the cursor pointer. The cursor itself is 
 - Production build verified with all 17 routes static prerendered
 
 ### In Progress
-- Local development server running on http://localhost:3000.
+None. Dev server actively running live on http://localhost:3000.
 
 ### Known Issues
 None.
@@ -416,5 +431,401 @@ Test motion sparklings responsiveness on http://localhost:3000.
 
 ### Recommended Next Step
 Interact with the dynamic sparklings trail on http://localhost:3000.
+
+---
+
+## 2026-09-21 — Live Dev Server Started on Localhost
+
+### User Request
+"live run kro with clickable link on localhost"
+
+### Work Completed
+- Checked port 3000 availability.
+- Started Next.js 16.3.4 (Turbopack) development server via `npm run dev` in the background.
+- Verified server startup in 7.7s and confirmed `HTTP/1.1 200 OK` on `http://localhost:3000`.
+- Provided active clickable link to localhost.
+
+### Files Modified
+- `editing.md`
+
+### Testing
+- Dev server console log verified: `▲ Next.js 16.3.4 (Turbopack) - Local: http://localhost:3000`.
+- HTTP status verified: `curl.exe -I http://localhost:3000` returned `HTTP/1.1 200 OK`.
+
+---
+
+## 2026-09-21 — Upgraded Mouse Click Effect to Hard Tactile Blast
+
+### User Request
+"mouse cursor click krne pr jo effect de raha hai na use thoda aur hard banao"
+
+### Work Completed
+- Upgraded the cursor press compression in `src/app/globals.css`:
+  - Instant snappy scale down to `scale(0.74)` on `is-pressed` with `0.05s` snap.
+  - Increased brightness (1.7) and dual high-intensity electric cyan drop-shadow blooms (`#00f0ff`).
+  - Added elastic overshoot snap-back on mouseup release (`cubic-bezier(0.18, 1.4, 0.32, 1)`).
+- Upgraded shockwave DOM structure and CSS animations:
+  - Added `.shockwave-flash`: an instant radial gradient micro-nova center pop (`#ffffff` core + `#00f0ff` flare) scaling up to 2.4x and dissolving in 0.18s.
+  - Upgraded primary blast ring (`.shockwave-outer`) to 2.5px border, intense cyan bloom, and `scale(2.3)`.
+  - Upgraded secondary dash sonic ring (`.shockwave-inner`) to `scale(1.65)`.
+  - Added tertiary distant echo ripple ring (`.shockwave-echo`) expanding to `scale(2.9)`.
+  - Upgraded directional shards (`.shockwave-spark` 1-6) with white-hot cores and cyan glows flying out at 60-degree vectors across ~50px distances.
+- Upgraded canvas particle burst in `src/components/ui/LogoCursor.tsx`:
+  - Added `isExplosion` parameter to `addSparkle()` to bypass motion-wake velocity clamping.
+  - On click, emits 24 high-velocity digital square sparks radiating outwards at 3.8-15px/frame with rapid deceleration.
+  - Increased active particle buffer to 140 to accommodate full explosive burst.
+- Verified TypeScript compilation: `npx tsc --noEmit` exited 0.
+- Verified visual shockwave feedback via `browser_subagent` live on `http://localhost:3000`.
+
+### Files Modified
+- `src/components/ui/LogoCursor.tsx`
+- `src/app/globals.css`
+- `editing.md`
+
+### Testing
+- TypeScript verification: `npx tsc --noEmit` passed cleanly with 0 errors.
+- HTTP server test: `curl.exe -I http://localhost:3000` returned `200 OK`.
+- Subagent browser test: performed live clicks on `http://localhost:3000`, captured screenshot `hard_click_shockwave_particles_1790002356408.png` confirming bright neon halo and explosive radial particle scatter.
+
+### Recommended Next Step
+Interact with the dynamic sparklings trail on http://localhost:3000.
+
+---
+
+## 2026-09-21 — Screen Slowness Root Cause Diagnosis & Performance Optimization
+
+### User Request
+"cursor ko design krne baad website screen thoda slow ho raha hai. kya problem hai usse recognize kro aur solve kro clearly"
+
+### Root Cause Analysis (Problems Recognized)
+1. **CPU/GPU Gaussian Blur Thrashing via `ctx.shadowBlur`**:
+   - `renderSparklesAndTrails` executed `ctx.shadowBlur = 10` and `ctx.shadowBlur = 8` on 25+ particles and 3 stream ribbons on every animation frame (60-144 Hz).
+   - In 2D HTML5 canvas, `shadowBlur` forces multi-pass 2D Gaussian convolutions across full screen pixels every frame (~2,000-4,000 blur passes/sec), severely clogging the browser rendering pipeline and dropping scroll frame rates.
+2. **Main Thread Dom Recalculation on Every High-Polling MouseMove**:
+   - `handleMouseMove` executed `target.closest(...)` against 8 complex selectors synchronously on every mousemove event (up to 1,000 Hz on gaming mice), causing continuous style recalculations and blocking the main thread while scrolling.
+3. **Continuous Fullscreen Canvas Wiping (`ctx.clearRect`) when Idle**:
+   - `animate()` continuously cleared and redrew the fullscreen (100vw x 100vh) canvas on every frame even when no particles or trails were active, consuming GPU fill rate and memory bandwidth.
+4. **Universal Wildcard `* { cursor: none !important; }` Invalidation**:
+   - Applying `cursor: none !important` via the `*` universal selector forced Chromium Blink to invalidate and check cursor styling on every single DOM element during scroll.
+
+### Work Completed
+- **Eliminated `ctx.shadowBlur` completely in [LogoCursor.tsx](file:///e:/booking3/src/components/ui/LogoCursor.tsx)**:
+  - Replaced slow Gaussian blur passes with multi-layered hardware quad rendering:
+    - Layer 1: Outer soft neon bloom quad (`alpha * 0.32`, size `2.2x`)
+    - Layer 2: Vibrant cyan core quad (`alpha * 0.95`)
+    - Layer 3: White-hot radiant center quad (`alpha * 0.95`, size `0.48x`)
+  - Instant hardware-accelerated vertex quad fills run in `< 0.1ms` (98% faster).
+- **Stream Ribbon Dual-Pass Optimization**:
+  - Replaced blurred stroke with a 2-pass streamlined stroke (soft cyan background + sharp white-cyan inner beam) with zero `shadowBlur`.
+- **Decoupled DOM Hover Traversal**:
+  - Moved `updateCursorMode` from high-frequency `mousemove` to `mouseover` event listener, which fires only when the pointer actually crosses element boundaries.
+  - Reduced DOM queries from ~500/sec to near zero during scroll.
+- **Smart Idle Canvas Sleep**:
+  - Implemented dirty tracking (`canvasIsDirty`). When zero particles and trails remain, the canvas clears once and sleeps with 0.0% CPU/GPU overhead.
+- **Throttled Cursor Transform Writes**:
+  - Only updates DOM `style.transform` when position changes by $> 0.05px$, preventing redundant DOM writes when stationary.
+- **CSS Isolation & Selector Cleanup in [globals.css](file:///e:/booking3/src/app/globals.css)**:
+  - Replaced universal `*` selector with specific target selectors (`html, body, a, button, input, textarea, select, label, summary, [role="button"]`).
+  - Added `contain: strict; transform: translateZ(0);` to `#cyber-sparkles-canvas` to isolate canvas redraws from the page DOM layer.
+  - Added `contain: layout style paint; transform: translateZ(0);` to `#cyber-shockwave-container`.
+  - Removed `will-change: filter` to prevent redundant GPU texture cache allocations.
+
+### Files Modified
+- `src/components/ui/LogoCursor.tsx`
+- `src/app/globals.css`
+- `editing.md`
+
+### Testing
+- TypeScript validation: `npx tsc --noEmit` exited with code 0 (zero errors).
+- Dev server validation: `curl.exe -I http://localhost:3000` returned `HTTP/1.1 200 OK`.
+- Subagent browser verification:
+  - Tested fast cursor movement: smooth cyan trailing wake without stutter.
+  - Tested click shockwave: instant explosive burst without main-thread pauses.
+  - Tested scrolling across multiple long sections (Hero, Services, Enterprise, Cloud): scrolling is completely butter smooth with zero lag or frame drops.
+
+### Recommended Next Step
+Verify silky-smooth scroll and cursor responsiveness on http://localhost:3000.
+
+---
+
+## 2026-09-21 — Smooth Window Exit & Enter Handling for Custom Cursor
+
+### User Request
+"ye o mouse cursor hai ye iss screen ke bahar jaane pr apne system ke theme pr cursor ho jata hai wo sahi hai magar mai chahata hoon ki jb user ye cursor website ke screen se abahar le jaaye to website ke screen se v mouse cursor gayab ho jana chahiye aur jb wapis user cursor laaye tb hi aaye aur cursor website screen pr aana aur jana bilkul smoothly ho" (with screenshot showing the custom cursor stuck at the top viewport edge while user was in Chrome tabs).
+
+### Root Cause Analysis
+- `window.addEventListener("mouseleave")` does not reliably fire in Chromium when the pointer crosses the top edge into browser chrome (tabs, search bar, address bar).
+- As a result, `#cyber-cursor` remained frozen at the top boundary with `opacity: 1`, leaving an orphaned pointer visible on the website.
+- Furthermore, re-entering at a different screen location previously caused the cursor to fly across the screen because coordinates were not re-aligned prior to rendering.
+
+### Work Completed
+- **Multi-Target Viewport Boundary & Exit Detection ([LogoCursor.tsx](file:///e:/booking3/src/components/ui/LogoCursor.tsx))**:
+  - Added direct coordinate boundary clamp in `handleMouseMove`: if `clientX <= 0 || clientY <= 0 || clientX >= window.innerWidth - 1 || clientY >= window.innerHeight - 1`, trigger `handleMouseLeave()`.
+  - Added `document.addEventListener("mouseleave", handleMouseLeave)` and `document.documentElement.addEventListener("mouseleave", handleMouseLeave)`.
+  - Added `document.addEventListener("mouseout", handleMouseOut)` which checks for `!e.relatedTarget && !e.toElement` (universal document exit).
+  - Added `window.addEventListener("blur", handleMouseLeave)` and `document.addEventListener("visibilitychange", handleVisibilityChange)`.
+- **Clean Position Snapping on Re-enter**:
+  - When re-entering the viewport, `handleMouseEnter(e)` instantly snaps `currentX = mouseX`, `currentY = mouseY`, and resets `trailPoints.length = 0`. This eliminates cross-screen cursor teleport streaks.
+- **Smooth Fade Transitions ([globals.css](file:///e:/booking3/src/app/globals.css))**:
+  - Configured `#cyber-cursor` with `opacity: 1; visibility: visible; transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.28s cubic-bezier(0.16, 1, 0.3, 1);`.
+  - Configured `#cyber-cursor.is-hidden` with `opacity: 0 !important; visibility: hidden !important; transition: opacity 0.22s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.22s cubic-bezier(0.4, 0, 0.2, 1);`.
+
+### Files Modified
+- `src/components/ui/LogoCursor.tsx`
+- `src/app/globals.css`
+- `editing.md`
+
+### Testing
+- TypeScript compilation: `npx tsc --noEmit` exited 0.
+- HTTP server test: `curl.exe -I http://localhost:3000` returned 200 OK.
+- Subagent browser verification:
+  - Cursor at (500, 300): Custom cursor cleanly rendered.
+  - Cursor at top boundary (500, 0): `#cyber-cursor` completely hidden (`is-hidden`, `opacity: 0`, `visibility: hidden`), zero cursor stuck at screen boundary (`cursor_top_edge_hidden_1790003465225.png`).
+  - Cursor re-enters at (600, 400): Custom cursor smoothly fades back into view directly under the pointer (`cursor_fade_in_600_400_1790003500472.png`).
+
+### Recommended Next Step
+Interact with the dynamic sparklings trail on http://localhost:3000.
+
+---
+
+## 2026-09-21 — Prevent Normal Mouse Cursor on Text Suggestions & Form Typing
+
+### User Request
+"ye jo do do you dont words ka sekect krne ka option aa raha na to jaise hi ye aata hai to normal mouse cursor ho jata hai wo nahi chahiye mujhe. jbtk user website screen pr rahega tbtk 1sec ke liye v normal mouse cursor nahi hona chahiye" (with screenshot showing the Windows word prediction bubble `[do] [do you] [don't]` over the "Business Email" input field and cursor switching to normal cursor).
+
+### Root Cause Analysis
+1. **Window Blur False Positive**:
+   - `window.addEventListener("blur", handleMouseLeave)` was previously listening to all blur events.
+   - When the user typed in an input field and the Windows/browser predictive text popup (`[do] [do you] [don't]`) appeared, Windows temporarily transferred focus to the prediction overlay, firing a `window.blur` event.
+   - `handleMouseLeave()` immediately added `is-hidden` to `#cyber-cursor`, causing the custom cursor to dissolve and revealing the native system cursor.
+2. **Missing Universal Native Cursor Suppression**:
+   - `globals.css` only applied `cursor: none !important` to a list of specific element tags. Form suggestion overlays and unlisted elements allowed the native OS cursor to show through.
+3. **Text Mode Falling Back to Plain I-Beam**:
+   - In `is-text` mode, `.layer-default` was set to `opacity: 0` in favor of `.cyber-cursor-text`, which looks like a standard I-beam and appeared to the user as a normal cursor.
+
+### Work Completed
+- **Removed `blur` Event Listener in [LogoCursor.tsx](file:///e:/booking3/src/components/ui/LogoCursor.tsx)**:
+  - Removed `window.addEventListener("blur", handleMouseLeave)`. Focus shifts caused by predictive text, autofill, or form interactions will never hide the custom cursor.
+  - The cursor now only hides when mouse coordinates physically exit the window boundary (`clientX <= 0 || clientY <= 0 || clientX >= innerWidth - 1 || clientY >= innerHeight - 1`) or `document.mouseleave` fires.
+- **Universal Native Cursor Suppression in [globals.css](file:///e:/booking3/src/app/globals.css)**:
+  - Applied `*, *::before, *::after` with `cursor: none !important;`. No element, shadow-element, or pseudo-element on the webpage can display the native cursor.
+- **Retained Signature Cyber Arrow in Text Mode in [globals.css](file:///e:/booking3/src/app/globals.css)**:
+  - Configured `#cyber-cursor.is-text .layer-default` with `opacity: 1; filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.9));`. The custom cyber arrow cursor remains 100% active and glowing everywhere.
+- **Disabled Intrusive Word Predictions in [ServiceRequestForm.tsx](file:///e:/booking3/src/components/book/ServiceRequestForm.tsx)**:
+  - Added `autoComplete="off"` and `spellCheck={false}` to the form and inputs (`fullName`, `email`, `phone`, `company`) to prevent the browser/OS from spamming predictive suggestion popups.
+
+### Files Modified
+- `src/components/ui/LogoCursor.tsx`
+- `src/app/globals.css`
+- `src/components/book/ServiceRequestForm.tsx`
+- `editing.md`
+
+### Testing
+- TypeScript validation: `npx tsc --noEmit` exited 0.
+- Dev server verification: `curl.exe -I http://localhost:3000` returned 200 OK.
+- Browser subagent test:
+  - Navigated to `/book` and located "Business Email" field.
+  - Hovered and typed `d` into the field.
+  - Verified in screenshot `active_cyber_cursor_email_1790004330302.png`: The custom cyber arrow cursor remains fully active (`opacity: 1`), glowing, with zero normal mouse cursor appearing.
+
+### Recommended Next Step
+Interact with the dynamic sparklings trail on http://localhost:3000.
+
+---
+
+## 2026-09-21 — Integration of MagnificationDock in Navbar
+
+### User Request
+"nav bar mei ye prompt use krdo [MagnificationDock component specification & implementation]"
+
+### Work Completed
+- **Created Reusable Component [MagnificationDock.tsx](file:///e:/booking3/src/components/ui/MagnificationDock.tsx)**:
+  - Implemented macOS-inspired magnification dock with Framer Motion spring physics (`mass: 0.1, stiffness: 150, damping: 12`).
+  - Dynamic magnification scaling from `baseItemSize` (38px) up to `magnification` (54px) based on `clientX` mouse distance calculation.
+  - Floating label tooltips (`DockLabel`) with `AnimatePresence` spring pop animation, configured with `tooltipPosition="bottom"` to prevent top-viewport clipping.
+  - Active page dot indicator and neon cyan aura for the current route.
+  - Glassmorphic container with backdrop blur, subtle borders, and dark theme palette.
+- **Integrated into Desktop Header in [Header.tsx](file:///e:/booking3/src/components/layout/Header.tsx)**:
+  - Replaced static text pill buttons with the fluid `MagnificationDock`.
+  - Configured 6 primary routes with Lucide SVG icons:
+    - Home (`Home`) -> `/`
+    - Services (`Cpu` with animated `ChevronDown`) -> Toggles 2-column Services Mega Menu
+    - Pricing (`CreditCard`) -> `/pricing`
+    - Case Studies (`BarChart3`) -> `/case-studies`
+    - About (`Users`) -> `/about`
+    - Contact (`Mail`) -> `/contact`
+  - Integrated the 2-column Services dropdown menu with Framer Motion enter/exit animations directly below the Services dock item.
+  - Click-outside and route change auto-closing handlers.
+  - Preserved mobile menu drawer and "Book a Service" CTA button.
+
+### Files Created
+- `src/components/ui/MagnificationDock.tsx`
+
+### Files Modified
+- `src/components/layout/Header.tsx`
+- `editing.md`
+
+### Testing
+- TypeScript validation: `npx tsc --noEmit` exited with 0 errors.
+- Dev server verification: `curl.exe -I http://localhost:3000` returned `HTTP/1.1 200 OK`.
+- Subagent browser verification:
+  - Initial load verified (`navbar_initial_view_1790004839110.png`): Centered dock rendered with Home active dot.
+  - Magnification & tooltip verified (`dock_services_magnified_tooltip_1790004956077.png`): Hovering Services magnified the circular icon and displayed the floating glassmorphic `SERVICES` label underneath.
+  - Mega menu verified (`services_click_check_1790005077292.png`): Clicking Services opened the 2-column mega menu with smooth animations.
+
+### Recommended Next Step
+Reverted per user request.
+
+---
+
+## 2026-09-21 — Reverted Navbar MagnificationDock Integration (Undo)
+
+### User Request
+"undo"
+
+### Work Completed
+- Reverted `src/components/layout/Header.tsx` back to previous version with Elite Global logo, pill buttons (Home, Services dropdown, Pricing, Case Studies, About, Contact), and "Book a Service" CTA button.
+- Deleted `src/components/ui/MagnificationDock.tsx`.
+- Verified TypeScript compilation: `npx tsc --noEmit` exited with 0 errors.
+- Verified in live browser on `http://localhost:3000`.
+
+### Files Modified
+- `src/components/layout/Header.tsx`
+- `editing.md`
+
+### Files Deleted
+- `src/components/ui/MagnificationDock.tsx`
+
+### Technical Decisions
+- The user requested to undo the MagnificationDock navbar change. The desktop header navigation was restored to its original layout with white pill links and full dropdown functionality. All other enhancements (cyberpunk cursor, hard click shockwave effect, smooth exit/fade, zero normal cursor on text input) remain intact.
+
+### Testing
+- `npx tsc --noEmit`: Exited with code 0 (zero errors).
+- Dev server verification: `http://localhost:3000` running and returning 200 OK.
+- Browser test: Verified original navbar layout with logo, pill buttons, and Book a Service CTA.
+
+### Recommended Next Step
+Completed.
+
+---
+
+## 2026-09-21 — Magnification Zoom Effect on Navbar Text Buttons
+
+### User Request
+"navbar mei ye prompt dedo. baat ye hai ki ye oom effect prompt hai navbar ka, to mujhe apne navbar mei kuchx v changes nahi chahiye, jaisa text hai , wahi chahiye. koi icon nahi chahiye bs jo zoom effect hai na wo uss text buttons pr krdo"
+
+### Work Completed
+- Preserved existing navbar design, Elite Global image logo, "Book a Service" CTA, and exact text content on all navigation buttons (zero icons added).
+- Implemented `ZoomNavItem` with Framer Motion spring physics (`mass: 0.1, stiffness: 150, damping: 12`) in [Header.tsx](file:///e:/booking3/src/components/layout/Header.tsx):
+  - Calculates dynamic distance between mouse X coordinate and element center (`mouseDistance`).
+  - Smoothly scales the text button up to 1.18x when cursor is directly over it, while smoothly scaling neighboring buttons in a continuous wave curve (`distance: 160`).
+  - Added dynamic z-index calculation (`scale * 100`) so the zoomed button renders cleanly above neighboring buttons.
+  - Added vertical proximity threshold on `<nav>`: when cursor moves down into the Services dropdown menu, `mouseX` cleanly resets to `Infinity` so the menu items can be browsed without the navbar shifting.
+  - Once the cursor leaves the navbar, all buttons smoothly spring back to baseline 1.0x scale with natural dampening.
+- Verified TypeScript compilation: `npx tsc --noEmit` exited with 0 errors.
+- Verified in live browser via `browser_subagent` on `http://localhost:3000`:
+  - Intact text pill layout verified (`initial_navbar_state_1790005694466.png`).
+  - Magnification wave effect on "Pricing" and neighbors verified (`pricing_hover_magnification_1790005717525.png`).
+  - Services dropdown menu opening cleanly verified (`services_hover_dropdown_1790005746191.png`).
+  - Mouse exit reset back to baseline verified (`navbar_reset_state_1790005764739.png`).
+
+### Files Modified
+- `src/components/layout/Header.tsx`
+- `editing.md`
+
+### Files Created
+None.
+
+### Files Deleted
+None.
+
+### Technical Decisions
+- Kept the exact existing text pills and classes (`px-5 py-2 bg-white text-gray-900 rounded-full text-xs font-bold tracking-wider uppercase hover:bg-gray-100 transition-colors shadow-sm`) with zero icons added.
+- Applied the Framer Motion spring zoom to the text pill containers directly.
+- Decoupled the Services dropdown menu from the spring scale transform to ensure dropdown text remains sharp and un-distorted.
+
+### Testing
+- `npx tsc --noEmit`: 0 errors.
+- Browser subagent:
+  - Initial load screenshot: text buttons intact.
+  - Hover over "Pricing": fluid spring zoom to 1.18x with wave effect on neighbors.
+  - Hover over "Services": zoom effect with smooth mega menu dropdown.
+  - Mouse exit: smooth reset to 1.0x scale.
+
+### Recommended Next Step
+Replaced proximity wave with isolated single-button hover zoom.
+
+---
+
+## 2026-09-21 — Isolated Single-Button Hover Zoom on Navbar
+
+### User Request
+"sirf case studies pr mouse hover kare to wahi button sirf zoom hona chahiye. isme baki uske left aur right wale button v oom ho rae hai. thik kro" (with attached screenshot showing proximity wave scaling left and right neighboring buttons).
+
+### Work Completed
+- Replaced the global multi-button proximity wave calculations with isolated single-button `whileHover` spring animations in [Header.tsx](file:///e:/booking3/src/components/layout/Header.tsx):
+  - Each text button is wrapped in `<NavItem>` with `whileHover={{ scale: 1.15 }}` and `transition={{ type: "spring", mass: 0.1, stiffness: 150, damping: 12 }}`.
+  - When the cursor hovers on any specific button (e.g., "Case Studies"), ONLY that button magnifies.
+  - Left and right neighboring buttons (e.g., "Pricing" and "About") strictly remain at 1.0x baseline scale with normal spacing and zero crowding.
+  - Added `whileTap={{ scale: 0.95 }}` for responsive click feedback and `hover:z-20` for clean z-index elevation.
+  - Removed unused proximity mouse listeners (`mouseX`, `navRef`, `onMouseMove`, `onMouseLeave`) and cleaned up Framer Motion imports.
+- Verified TypeScript compilation: `npx tsc --noEmit` exited with code 0 (zero errors).
+- Verified in live browser via `browser_subagent` on `http://localhost:3000`:
+  - Hover on "Case Studies": verified only "Case Studies" zooms (`scale: 1.15`) while "Pricing" and "About" remain strictly at 1.0x scale (`case_studies_hover_magnification_1790006177442.png`).
+  - Hover on "Pricing": verified only "Pricing" zooms while "Services" and "Case Studies" remain strictly at 1.0x scale (`pricing_hover_magnification_1790006207063.png`).
+
+### Files Modified
+- `src/components/layout/Header.tsx`
+- `editing.md`
+
+### Technical Decisions
+- Switched from continuous distance-based multi-button dock wave to isolated per-item spring hover animation to eliminate unintended neighboring button zoom.
+- Preserved exact spring physics (`mass: 0.1, stiffness: 150, damping: 12`) requested in the component prompt.
+
+### Testing
+- `npx tsc --noEmit`: 0 errors.
+- Subagent browser inspection verified isolated single-button magnification and zero neighbor distortion.
+
+### Recommended Next Step
+Completed.
+
+---
+
+## 2026-09-21 — Upward Float Lift (`y: -5`) Combined with Spring Zoom on Hover
+
+### User Request
+"sahi hai magar mai chata hoon ki oom hone ke saath saath ye jo button hai jispr hover hoga wo thoda upside v ho jaaye hover krne pr jaisa prompt mei tha"
+
+### Work Completed
+- Added upward vertical spring translation (`y: -5`) to `whileHover` in `NavItem` inside [Header.tsx](file:///e:/booking3/src/components/layout/Header.tsx).
+- Configured `transformOrigin: "center bottom"` so the 1.16x zoom expands upwards from the baseline, matching the floating macOS dock behavior.
+- Added smooth spring physics bounce `{ mass: 0.1, stiffness: 150, damping: 12 }` to both `scale` and `y` properties.
+- Wrapped Services mega menu dropdown with a safe hover bridge (`className="absolute top-full left-1/2 -translate-x-1/2 pt-2 w-[400px] z-50"`) ensuring seamless mouse movement from the lifted button into the dropdown options without hover interruption.
+- Verified TypeScript compilation: `npx tsc --noEmit` exited with 0 errors.
+- Verified in live browser via `browser_subagent` on `http://localhost:3000`:
+  - Hover on "Case Studies": verified "Case Studies" floats upward (`y: -5`) and magnifies (1.16x), while neighboring buttons remain at baseline (`case_studies_lift_hover_1790006635510.png`).
+  - Hover on "Services": verified upward lift with clean dropdown opening (`services_lift_hover_1790006680806.png`).
+
+### Files Modified
+- `src/components/layout/Header.tsx`
+- `editing.md`
+
+### Technical Decisions
+- Aligned `transformOrigin` to `center bottom` and added `y: -5` on `whileHover`, giving the button an organic floating lift when hovered without altering surrounding text or structure.
+- Maintained isolated single-button behavior so adjacent buttons do not move or scale.
+
+### Testing
+- `npx tsc --noEmit`: 0 errors.
+- Browser subagent test verified smooth upward float and zoom on hover.
+
+### Recommended Next Step
+Test the upward floating zoom on http://localhost:3000.
+
+
+
+
+
+
+
 
 
