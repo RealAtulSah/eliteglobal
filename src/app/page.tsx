@@ -12,6 +12,7 @@ import {
 import { Button } from "@/components/ui/Button";
 import { CTASection } from "@/components/layout/CTASection";
 import { ParticleNetwork } from "@/components/ui/ParticleNetwork";
+import { LazyBackgroundVideo } from "@/components/ui/LazyBackgroundVideo";
 import { cn } from "@/lib/utils";
 
 /* ───────── DATA ───────── */
@@ -244,9 +245,9 @@ function TestimonialSlider() {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
         >
-          <h4 className="text-2xl md:text-3xl font-bold text-gray-900 mb-6 leading-snug">
+          <blockquote className="text-2xl md:text-3xl font-bold text-gray-900 mb-6 leading-snug">
             "{t.quote}"
-          </h4>
+          </blockquote>
           <p className="text-gray-800 text-lg font-medium">
             {t.name}, {t.role} at {t.company}
           </p>
@@ -267,10 +268,10 @@ function TestimonialSlider() {
       </div>
 
       {/* Edge Navigation Arrows */}
-      <button onClick={() => go(-1)} className="absolute left-0 top-1/2 -translate-y-1/2 w-10 h-16 bg-[#D95F12]/30 hover:bg-[#D95F12]/50 backdrop-blur-md flex items-center justify-center text-white transition-colors rounded-r-lg z-10" aria-label="Previous">
+      <button onClick={() => go(-1)} className="absolute left-0 top-1/2 -translate-y-1/2 w-10 h-16 bg-[#D95F12]/30 hover:bg-[#D95F12]/50 backdrop-blur-md flex items-center justify-center text-white transition-colors rounded-r-lg z-10" aria-label="Previous testimonial">
         <ChevronLeft className="w-6 h-6" />
       </button>
-      <button onClick={() => go(1)} className="absolute right-0 top-1/2 -translate-y-1/2 w-10 h-16 bg-[#D95F12]/30 hover:bg-[#D95F12]/50 backdrop-blur-md flex items-center justify-center text-white transition-colors rounded-l-lg z-10" aria-label="Next">
+      <button onClick={() => go(1)} className="absolute right-0 top-1/2 -translate-y-1/2 w-10 h-16 bg-[#D95F12]/30 hover:bg-[#D95F12]/50 backdrop-blur-md flex items-center justify-center text-white transition-colors rounded-l-lg z-10" aria-label="Next testimonial">
         <ChevronRight className="w-6 h-6" />
       </button>
       
@@ -419,9 +420,9 @@ function ComparisonSection() {
 
       <div className="container relative z-20 mx-auto px-4 py-24 pb-32">
         <FadeIn className="text-center max-w-5xl mx-auto mb-14">
-          <h3 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] text-gray-900">
+          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] text-gray-900">
             <span className="bg-gradient-to-r from-amber-300 to-orange-500 bg-clip-text text-transparent">Elite Global</span> vs Traditional IT Support
-          </h3>
+          </h2>
           <p className="text-lg md:text-xl text-gray-600">See why hundreds of businesses have replaced their legacy IT support with our proactive, always-on approach.</p>
         </FadeIn>
 
@@ -493,11 +494,13 @@ export default function Home() {
           loop 
           muted 
           playsInline 
-          preload="auto"
+          preload="metadata"
           poster="/posters/Ribbons_forming_glowing_text_1080p_202609091807.webp"
           className="absolute inset-0 w-full h-full object-cover z-[1] opacity-70 scale-[1.3]"
+          aria-hidden="true"
         >
           <source src="/videos/Ribbons_forming_glowing_text_1080p_202609091807.mp4" type="video/mp4" />
+          <track kind="captions" />
         </video>
 
         {/* Dark gradient overlay for readability */}
@@ -506,7 +509,7 @@ export default function Home() {
         <div className="container relative z-10 mx-auto px-6 md:px-12 lg:px-24 pt-24 pb-20 flex flex-col lg:flex-row items-center gap-12">
           {/* Hero text */}
           <div className="flex-1 text-center lg:text-left">
-            <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }}
+            <motion.h1 initial={{ opacity: 1, y: 0 }}
               className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white mb-6 leading-[1.1]"
             >
               <span className="bg-gradient-to-r from-amber-300 to-orange-500 bg-clip-text text-transparent">Complete</span> IT Support <br className="hidden lg:block" />
@@ -541,7 +544,7 @@ export default function Home() {
 
         <div className="container relative z-10 mx-auto px-4">
           <FadeIn className="text-center max-w-full mx-auto mb-14 px-2 lg:px-0">
-            <h3 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] text-gray-900">Full-Spectrum IT Services</h3>
+            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] text-gray-900">Full-Spectrum IT Services</h2>
             <p className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] text-gray-900">Everything You Need, <span className="text-[#E86C14]">Under One Roof</span></p>
           </FadeIn>
 
@@ -568,10 +571,10 @@ export default function Home() {
         {/* Bottom Orange Section */}
         <div className="bg-[#E86C14] relative z-0 pt-28 md:pt-36 pb-20 px-4 text-center">
           <FadeIn delay={0.2} className="max-w-4xl mx-auto flex flex-col items-center">
-            <h3 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] text-white">
+            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] text-white">
               Enterprise-Grade IT. <br className="hidden md:block" />
               <span className="text-white">Human-First Approach.</span>
-            </h3>
+            </h2>
             
             <div className="bg-white text-[#1E3A8A] font-semibold px-6 py-3 rounded-full text-sm md:text-base mb-8 shadow-md">
               Unlike cookie-cutter IT providers, we pair cutting-edge automation with real human engineers.
@@ -619,9 +622,9 @@ export default function Home() {
         
         <div className="container relative z-10 mx-auto px-4 max-w-4xl text-center">
           <FadeIn>
-            <h3 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] text-gray-900">
+            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] text-gray-900">
               <span className="bg-gradient-to-r from-amber-300 to-orange-500 bg-clip-text text-transparent">Multi-Cloud.</span> Managed.<br/>Always Available.
-            </h3>
+            </h2>
             <p className="text-lg md:text-xl text-gray-600 leading-relaxed mb-10 max-w-3xl mx-auto">
               Whether you&apos;re migrating to the cloud, optimizing existing infrastructure, or building a hybrid architecture, our certified cloud engineers manage every layer — from compute and storage to security and compliance.
             </p>
@@ -648,27 +651,21 @@ export default function Home() {
 
       {/* ── CERTIFICATIONS (Video Background) ── */}
       <section className="relative min-h-[100vh] flex flex-col justify-center py-14 z-10 bg-[#0B1120]">
-        {/* Background Video */}
-        <video 
-          autoPlay 
-          loop 
-          muted 
-          playsInline 
-          preload="auto"
+        {/* Background Video (Lazy Loaded to prevent 7.7MB initial download) */}
+        <LazyBackgroundVideo
+          src="/Digital_security_shield_glowing_1080p_20260910230635.mp4"
           poster="/posters/Digital_security_shield_glowing_1080p_20260910230635.webp"
           className="absolute inset-0 w-full h-full object-cover -z-20"
-        >
-          <source src="/Digital_security_shield_glowing_1080p_20260910230635.mp4" type="video/mp4" />
-        </video>
+        />
         {/* Blend video top edge with the solid spacer above it */}
         <div className="absolute inset-0 w-full h-32 bg-gradient-to-b from-[#0B1120] to-transparent z-0 pointer-events-none" />
 
         {/* Text absolutely positioned to overlap the top boundary without affecting flex layout */}
         <div className="absolute top-[-15vh] left-0 right-0 z-20 w-full px-4 pointer-events-none">
           <FadeIn className="text-center">
-            <h3 className="text-4xl md:text-5xl lg:text-7xl font-bold text-white leading-tight">
+            <h2 className="text-4xl md:text-5xl lg:text-7xl font-bold text-white leading-tight">
               Protected by <span className="bg-gradient-to-r from-amber-300 to-orange-500 bg-clip-text text-transparent">Standards</span>.<br />Powered by <span className="bg-gradient-to-r from-amber-300 to-orange-500 bg-clip-text text-transparent">Trust</span>.
-            </h3>
+            </h2>
           </FadeIn>
         </div>
 
@@ -689,7 +686,7 @@ export default function Home() {
 
         <div className="container relative z-10 mx-auto px-4">
           <FadeIn className="text-center max-w-3xl mx-auto mb-14">
-            <h3 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] text-white">What <span className="text-black">Our Clients</span> Say</h3>
+            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] text-white">What <span className="text-black">Our Clients</span> Say</h2>
           </FadeIn>
 
           <FadeIn>

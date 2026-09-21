@@ -30,7 +30,7 @@ export function Footer() {
           
           {/* Company Info */}
           <div>
-            <Link href="/" className="inline-block mb-6">
+            <Link href="/" aria-label="Elite Global Homepage" className="inline-block mb-6">
               <Image
                 src="/images/elite-global-logo.webp"
                 alt="Elite Global"
@@ -39,20 +39,44 @@ export function Footer() {
                 className="h-10 md:h-11 w-auto object-contain hover:opacity-90 transition-opacity"
               />
             </Link>
-            <p className="text-white/60 mb-6 leading-relaxed">
+            <p className="text-gray-300 mb-6 leading-relaxed">
               Global IT Support & Managed Services. Empowering businesses with enterprise-grade technology solutions, 24x7.
             </p>
             <div className="flex gap-4">
-              <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white/70 hover:bg-primary hover:text-white transition-colors">
+              <a 
+                href="https://facebook.com" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                aria-label="Elite Global on Facebook" 
+                className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white/80 hover:bg-primary hover:text-white transition-colors"
+              >
                 <FacebookIcon />
               </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white/70 hover:bg-primary hover:text-white transition-colors">
+              <a 
+                href="https://twitter.com" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                aria-label="Elite Global on Twitter" 
+                className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white/80 hover:bg-primary hover:text-white transition-colors"
+              >
                 <TwitterIcon />
               </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white/70 hover:bg-primary hover:text-white transition-colors">
+              <a 
+                href="https://linkedin.com" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                aria-label="Elite Global on LinkedIn" 
+                className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white/80 hover:bg-primary hover:text-white transition-colors"
+              >
                 <LinkedinIcon />
               </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white/70 hover:bg-primary hover:text-white transition-colors">
+              <a 
+                href="https://instagram.com" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                aria-label="Elite Global on Instagram" 
+                className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white/80 hover:bg-primary hover:text-white transition-colors"
+              >
                 <InstagramIcon />
               </a>
             </div>
@@ -93,10 +117,16 @@ export function Footer() {
           {/* Newsletter */}
           <div>
             <h3 className="text-lg font-semibold text-white mb-6">Newsletter</h3>
-            <p className="text-white/60 mb-4">Subscribe to our newsletter for the latest IT insights and updates.</p>
+            <p className="text-gray-300 mb-4">Subscribe to our newsletter for the latest IT insights and updates.</p>
             <form className="flex flex-col gap-3" onSubmit={(e) => e.preventDefault()}>
-              <Input type="email" placeholder="Your email address" required className="bg-[#0B1220] border-white/10" />
-              <Button type="submit" className="w-full">
+              <Input 
+                type="email" 
+                placeholder="Your email address" 
+                aria-label="Your email address"
+                required 
+                className="bg-[#0B1220] border-white/10 text-white placeholder:text-gray-400" 
+              />
+              <Button type="submit" aria-label="Subscribe to newsletter" className="w-full">
                 Subscribe <ArrowRight className="w-4 h-4 ml-2" />
               </Button>
             </form>
@@ -104,13 +134,13 @@ export function Footer() {
 
         </div>
 
-        <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-white/40 text-sm">
+        <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="text-gray-400 text-sm">
             © {new Date().getFullYear()} Elite Global Technology. All rights reserved.
           </p>
           <div className="flex gap-6">
-            <Link href="/privacy" className="text-white/40 hover:text-white text-sm transition-colors">Privacy Policy</Link>
-            <Link href="/terms" className="text-white/40 hover:text-white text-sm transition-colors">Terms of Service</Link>
+            <Link href="/privacy" className="text-gray-400 hover:text-white text-sm transition-colors">Privacy Policy</Link>
+            <Link href="/terms" className="text-gray-400 hover:text-white text-sm transition-colors">Terms of Service</Link>
           </div>
         </div>
       </div>

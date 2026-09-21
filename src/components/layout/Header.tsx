@@ -64,7 +64,7 @@ export function Header() {
 
       <div className="container mx-auto px-4 md:px-6">
         <div className="bg-black/30 backdrop-blur-xl rounded-[2rem] px-6 py-2.5 flex items-center justify-between shadow-2xl">
-          <Link href="/" className="flex items-center gap-2 z-50">
+          <Link href="/" aria-label="Elite Global Homepage" className="flex items-center gap-2 z-50">
             <Image
               src="/images/elite-global-logo.webp"
               alt="Elite Global"
@@ -90,7 +90,12 @@ export function Header() {
               onMouseLeave={() => setServicesOpen(false)}
             >
               <NavItem>
-                <button className="flex items-center gap-1 px-5 py-2 bg-white text-gray-900 rounded-full text-xs font-bold tracking-wider uppercase hover:bg-gray-100 transition-colors shadow-sm whitespace-nowrap">
+                <button 
+                  aria-expanded={servicesOpen}
+                  aria-haspopup="true"
+                  aria-label="Toggle Services Menu"
+                  className="flex items-center gap-1 px-5 py-2 bg-white text-gray-900 rounded-full text-xs font-bold tracking-wider uppercase hover:bg-gray-100 transition-colors shadow-sm whitespace-nowrap"
+                >
                   Services <ChevronDown className={`w-3 h-3 transition-transform duration-200 ${servicesOpen ? "rotate-180" : ""}`} />
                 </button>
               </NavItem>
@@ -169,8 +174,10 @@ export function Header() {
 
           {/* Mobile Menu Toggle */}
           <button 
-            className="lg:hidden z-50 text-white"
+            className="lg:hidden z-50 text-white p-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#FF7A00]"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
