@@ -303,13 +303,13 @@ function ServicesTabs() {
               <div className="flex items-center gap-6 md:gap-8">
                 <span className={cn(
                   "text-lg md:text-xl font-bold transition-colors",
-                  isActive ? "text-[#FF7A00]" : "text-gray-400"
+                  isActive ? "text-[#FF7A00]" : "text-gray-600"
                 )}>
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <span className={cn(
                   "text-lg md:text-xl font-bold transition-colors",
-                  isActive ? "text-[#1E3A8A]" : "text-gray-500"
+                  isActive ? "text-[#1E3A8A]" : "text-gray-700"
                 )}>
                   {service.title}
                 </span>
@@ -488,7 +488,19 @@ export default function Home() {
         <div className="hero-blob-1" />
         <div className="hero-blob-2" />
 
-        {/* Real Video Background */}
+        {/* Mobile First-Paint Background (35KB Instant Sub-Second LCP) */}
+        <div className="md:hidden absolute inset-0 z-[1] overflow-hidden">
+          <Image
+            src="/posters/Ribbons_forming_glowing_text_1080p_202609091807.webp"
+            alt="Elite Global IT Technology"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover opacity-70 scale-[1.3]"
+          />
+        </div>
+
+        {/* Desktop High-Definition Video Background (1080p 60fps) */}
         <video 
           autoPlay 
           loop 
@@ -496,7 +508,7 @@ export default function Home() {
           playsInline 
           preload="metadata"
           poster="/posters/Ribbons_forming_glowing_text_1080p_202609091807.webp"
-          className="absolute inset-0 w-full h-full object-cover z-[1] opacity-70 scale-[1.3]"
+          className="hidden md:block absolute inset-0 w-full h-full object-cover z-[1] opacity-70 scale-[1.3]"
           aria-hidden="true"
         >
           <source src="/videos/Ribbons_forming_glowing_text_1080p_202609091807.mp4" type="video/mp4" />
@@ -604,7 +616,7 @@ export default function Home() {
           {/* Mobile centered button */}
           <div className="mt-8 sm:hidden">
             <Button asChild className="bg-[#D95F12] hover:bg-[#C2520E] text-white rounded-full px-8 py-6 font-bold shadow-lg transition-all border border-white/20">
-              <Link href="/about">Learn More <ArrowRight className="ml-2 w-4 h-4" /></Link>
+              <Link href="/about">Learn More About Us <ArrowRight className="ml-2 w-4 h-4" /></Link>
             </Button>
           </div>
         </div>
@@ -714,11 +726,10 @@ export default function Home() {
               className="group relative isolate rounded-2xl p-[1px] overflow-hidden shadow-sm hover:shadow-md transition-all duration-300"
             >
               <div 
-                className="absolute inset-0 -z-20 animate-border-spin" 
+                className="absolute -inset-[100%] -z-20 animate-border-spin pointer-events-none" 
                 style={{ 
-                  '--gradient-angle': '0deg',
-                  background: 'conic-gradient(from var(--gradient-angle), transparent 0%, transparent 10%, #ffedd5 25%, #fb923c 45%, #ea580c 50%, transparent 55%, transparent 100%)'
-                } as React.CSSProperties} 
+                  background: 'conic-gradient(from 0deg, transparent 0%, transparent 10%, #ffedd5 25%, #fb923c 45%, #ea580c 50%, transparent 55%, transparent 100%)'
+                }} 
               />
               <div className="absolute inset-[1px] -z-10 rounded-[15px] bg-white" />
               <div className="p-8 h-full bg-transparent relative z-10">
@@ -741,11 +752,10 @@ export default function Home() {
               className="group relative isolate rounded-2xl p-[1px] overflow-hidden shadow-sm hover:shadow-md transition-all duration-300"
             >
               <div 
-                className="absolute inset-0 -z-20 animate-border-spin" 
+                className="absolute -inset-[100%] -z-20 animate-border-spin pointer-events-none" 
                 style={{ 
-                  '--gradient-angle': '0deg',
-                  background: 'conic-gradient(from var(--gradient-angle), transparent 0%, transparent 10%, #ffedd5 25%, #fb923c 45%, #ea580c 50%, transparent 55%, transparent 100%)'
-                } as React.CSSProperties} 
+                  background: 'conic-gradient(from 0deg, transparent 0%, transparent 10%, #ffedd5 25%, #fb923c 45%, #ea580c 50%, transparent 55%, transparent 100%)'
+                }} 
               />
               <div className="absolute inset-[1px] -z-10 rounded-[15px] bg-white" />
               <div className="absolute top-0 right-0 w-32 h-32 bg-orange-500/10 blur-[50px] -z-10" />
@@ -769,11 +779,10 @@ export default function Home() {
               className="group relative isolate rounded-2xl p-[1px] overflow-hidden shadow-sm hover:shadow-md transition-all duration-300"
             >
               <div 
-                className="absolute inset-0 -z-20 animate-border-spin" 
+                className="absolute -inset-[100%] -z-20 animate-border-spin pointer-events-none" 
                 style={{ 
-                  '--gradient-angle': '0deg',
-                  background: 'conic-gradient(from var(--gradient-angle), transparent 0%, transparent 10%, #ffedd5 25%, #fb923c 45%, #ea580c 50%, transparent 55%, transparent 100%)'
-                } as React.CSSProperties} 
+                  background: 'conic-gradient(from 0deg, transparent 0%, transparent 10%, #ffedd5 25%, #fb923c 45%, #ea580c 50%, transparent 55%, transparent 100%)'
+                }} 
               />
               <div className="absolute inset-[1px] -z-10 rounded-[15px] bg-white" />
               <div className="p-8 h-full bg-transparent relative z-10">

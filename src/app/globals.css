@@ -124,19 +124,14 @@ select option:checked {
   100% { opacity: 0.4; transform: scale(1); }
 }
 
-@property --gradient-angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
-
 @keyframes border-spin {
-  0% { --gradient-angle: 0deg; }
-  100% { --gradient-angle: 360deg; }
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }
 
 .animate-border-spin {
-  animation: border-spin 4s linear infinite;
+  animation: border-spin 6s linear infinite;
+  will-change: transform;
 }
 
 .glow-accent {
