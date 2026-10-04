@@ -89,13 +89,13 @@ export default function RootLayout({
         <link
           rel="preload"
           as="image"
-          href="/images/cursor/cyber-arrow.webp"
+          href="/images/cursor/cyber-arrow.webp?v=2"
           media="(hover: hover) and (pointer: fine)"
         />
         <link
           rel="preload"
           as="image"
-          href="/images/cursor/cyber-arrow-hover.webp"
+          href="/images/cursor/cyber-arrow-hover.webp?v=2"
           media="(hover: hover) and (pointer: fine)"
         />
       </head>

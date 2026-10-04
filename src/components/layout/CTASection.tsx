@@ -13,7 +13,7 @@ export function CTASection() {
       <div className="absolute inset-0 bg-[#0a101a]/60 z-0" />
 
       <div className="container relative z-10 mx-auto px-4 text-center">
-        <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] text-white mb-8">
+        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white mb-8">
           Ready to Transform Your IT Experience?
         </h2>
 

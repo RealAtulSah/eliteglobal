@@ -248,7 +248,7 @@ function CaseStudiesTabs() {
   return (
     <div className="flex flex-col lg:flex-row gap-6 md:gap-12 lg:gap-16 items-stretch w-full max-w-[1400px] mx-auto">
       {/* Left Sidebar Menu */}
-      <div className="w-full lg:w-[40%] flex flex-col gap-2">
+      <div className="w-full lg:w-[40%] flex flex-col gap-2.5">
         {caseStudies.map((study, index) => {
           const isActive = index === activeTab;
           return (
@@ -256,30 +256,34 @@ function CaseStudiesTabs() {
               key={study.id}
               onClick={() => setActiveTab(index)}
               className={cn(
-                "flex items-center justify-between w-full text-left py-3 px-5 md:py-4 md:px-6 rounded-r-2xl transition-all duration-300",
+                "group flex items-center justify-between w-full text-left py-3.5 px-5 md:py-4 md:px-6 rounded-2xl transition-all duration-300 relative border",
                 isActive 
-                  ? "bg-white border-l-[4px] border-[#FF7A00] shadow-[0_8px_30px_rgba(0,0,0,0.08)] z-10" 
-                  : "bg-gray-50/50 border-l-[4px] border-transparent hover:bg-gray-100/50 text-gray-500 hover:text-gray-900"
+                  ? "bg-white border-[#FF7A00] border-l-[6px] shadow-[0_12px_32px_-4px_rgba(255,122,0,0.22),0_4px_12px_rgba(0,0,0,0.08)] z-10 ring-1 ring-[#FF7A00]/20 scale-[1.01]" 
+                  : "bg-white/95 backdrop-blur-xl border-white/80 hover:bg-white hover:border-[#FF7A00]/40 hover:shadow-lg hover:translate-x-1 shadow-sm"
               )}
             >
-              <div className="flex items-center gap-4 md:gap-6">
+              <div className="flex items-center gap-4 md:gap-5">
                 <span className={cn(
-                  "text-base md:text-lg font-bold transition-colors",
-                  isActive ? "text-[#FF7A00]" : "text-gray-400"
+                  "text-xs md:text-sm font-black px-2.5 py-1 rounded-lg transition-colors shrink-0",
+                  isActive 
+                    ? "bg-[#FF7A00]/15 text-[#FF7A00]" 
+                    : "bg-slate-100 text-slate-700 group-hover:bg-[#FF7A00]/10 group-hover:text-[#FF7A00]"
                 )}>
                   {study.id}
                 </span>
                 <span className={cn(
-                  "text-sm md:text-base font-bold transition-colors line-clamp-2",
-                  isActive ? "text-[#172554]" : "text-gray-500 group-hover:text-gray-900"
+                  "text-sm md:text-base font-bold transition-colors line-clamp-2 leading-snug",
+                  isActive ? "text-[#172554] font-extrabold" : "text-gray-800 group-hover:text-[#172554]"
                 )}>
                   {study.title}
                 </span>
               </div>
               <ArrowRight 
                 className={cn(
-                  "w-6 h-6 text-[#FF7A00] flex-shrink-0 ml-2 transition-opacity duration-300",
-                  isActive ? "opacity-100" : "opacity-0"
+                  "w-5 h-5 text-[#FF7A00] flex-shrink-0 ml-3 transition-all duration-300",
+                  isActive 
+                    ? "opacity-100 translate-x-0" 
+                    : "opacity-0 -translate-x-2 group-hover:opacity-70 group-hover:translate-x-0"
                 )} 
               />
             </button>
@@ -303,7 +307,7 @@ function CaseStudiesTabs() {
               className="absolute w-full left-0 top-1/2 -translate-y-1/2 flex flex-col"
             >
               
-              <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#172554] mb-4 tracking-tight leading-tight">
+              <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold text-[#172554] mb-4 tracking-tight leading-tight">
                 {caseStudies[activeTab].title}
               </h3>
               
@@ -359,7 +363,7 @@ export default function CaseStudiesPage() {
   return (
     <div className="flex flex-col min-h-screen">
       {/* ═══════════ HERO ═══════════ */}
-      <section className="relative flex items-center justify-center min-h-screen overflow-hidden">
+      <section className="relative flex flex-col items-center justify-start md:justify-center min-h-0 md:min-h-screen pt-16 pb-12 md:pt-0 md:pb-0 overflow-hidden">
         {/* Background Video */}
         <video 
           autoPlay 
@@ -373,19 +377,21 @@ export default function CaseStudiesPage() {
           <source src="/videos/11851036-hd_1920_1080_24fps.mp4" type="video/mp4" />
         </video>
 
+        {/* Cinematic overlays tuned for 70% background brightness */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#040914]/50 via-[#071326]/25 to-[#040914]/50 z-[1] pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#040914]/40 via-transparent to-[#040914]/25 z-[1] pointer-events-none" />
 
         {/* Gradient Orbs */}
-        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#FF7A00]/8 rounded-full blur-[150px] -translate-y-1/2 translate-x-1/4 pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-primary/8 rounded-full blur-[120px] translate-y-1/3 -translate-x-1/4 pointer-events-none" />
+        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#FF7A00]/8 rounded-full blur-[150px] -translate-y-1/2 translate-x-1/4 pointer-events-none z-[1]" />
+        <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-primary/8 rounded-full blur-[120px] translate-y-1/3 -translate-x-1/4 pointer-events-none z-[1]" />
 
         <div className="container relative z-10 mx-auto px-6 md:px-12 lg:px-24 text-left">
-          <div className="max-w-none xl:max-w-7xl">
-            <motion.div
-            initial={{ opacity: 0, y: 30 }}
+          <motion.div
+            initial={{ opacity: 1, y: 0 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           >
-            <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold tracking-tight leading-[1.08] text-white mb-6">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] text-white mb-6">
               Real IT Challenges.{" "}
               <br className="hidden md:block" />
               <span className="bg-gradient-to-r from-[#FFA800] to-[#FF7A00] bg-clip-text text-transparent">
@@ -395,8 +401,6 @@ export default function CaseStudiesPage() {
               <span className="whitespace-nowrap">Better Business Outcomes.</span>
             </h1>
           </motion.div>
-
-          </div>
         </div>
 
         {/* Fade to black to blend with the intro section below */}
@@ -447,12 +451,12 @@ export default function CaseStudiesPage() {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <p className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.12]">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
               How We Help Businesses{" "}
               <span className="bg-gradient-to-r from-[#FFA800] to-[#FF7A00] bg-clip-text text-transparent">
                 Solve Real IT Problems
               </span>
-            </p>
+            </h2>
           </motion.div>
 
           {/* Case Studies Tabs */}
@@ -475,10 +479,10 @@ export default function CaseStudiesPage() {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <p className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-gray-900 leading-[1.12] mb-4">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-gray-900 leading-tight mb-4">
               Understand. Diagnose.{" "}
               <span className="text-[#E86C14]">Solve.</span> Improve.
-            </p>
+            </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto text-justify">
               Every case is different, but our approach remains focused on
               understanding the real problem and delivering a practical
@@ -537,10 +541,10 @@ export default function CaseStudiesPage() {
             
             {/* Left Side: Title & Description */}
             <div className="lg:w-1/3 flex flex-col justify-center sticky top-32">
-              <h3 className="text-5xl sm:text-6xl font-extrabold tracking-tight text-[#172554] leading-[1.1] mb-6">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#172554] leading-tight mb-6">
                 Technology That <br />
                 <span className="text-[#F97316]">Supports the Business</span>
-              </h3>
+              </h2>
               <p className="text-lg text-gray-600 leading-relaxed text-justify">
                 Our work is ultimately about more than fixing individual IT
                 problems. The goal is to create technology environments that are
@@ -604,9 +608,9 @@ export default function CaseStudiesPage() {
                         </div>
                       </div>
                       
-                      <h5 className="text-[1.2rem] font-bold text-[#172554] mb-3 leading-tight relative z-10">
+                      <h3 className="text-lg sm:text-xl font-bold text-[#172554] mb-3 leading-tight relative z-10">
                         {item.title}
-                      </h5>
+                      </h3>
                       <p className="text-[15px] text-gray-500 leading-relaxed font-medium relative z-10">
                         {item.desc}
                       </p>
@@ -636,10 +640,10 @@ export default function CaseStudiesPage() {
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
           >
-            <p className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] text-white mb-6">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white mb-6">
               Let&apos;s Build a More Reliable{" "}
               <span className="text-white/90">IT Environment.</span>
-            </p>
+            </h2>
             <p className="text-xl text-white/85 max-w-3xl mx-auto mb-10 leading-relaxed text-justify">
               Whether you&apos;re dealing with an immediate technical problem or
               planning a larger IT improvement, our team can help you identify

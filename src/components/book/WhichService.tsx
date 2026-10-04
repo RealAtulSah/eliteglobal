@@ -31,7 +31,7 @@ export function WhichService() {
             <div className="w-16 h-16 bg-[#FF7A00]/10 rounded-2xl flex items-center justify-center mb-6">
               <HelpCircle className="w-8 h-8 text-[#FF7A00]" />
             </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#172554] mb-6">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#172554] mb-6">
               Which Service Do You Need?
             </h2>
             <p className="text-xl font-medium text-[#FF7A00] mb-6">Not Sure Which Service You Need?</p>

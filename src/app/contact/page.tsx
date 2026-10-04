@@ -15,7 +15,7 @@ export default function ContactPage() {
   return (
     <div className="flex flex-col min-h-screen">
       {/* ═══════════ HERO SECTION ═══════════ */}
-      <section className="relative flex items-center justify-center min-h-screen pt-20 overflow-hidden bg-black bg-[url('/images/contact-bg.png')] bg-cover bg-center">
+      <section className="relative flex flex-col items-center justify-start md:justify-center min-h-0 md:min-h-screen pt-16 pb-12 md:pt-20 md:pb-0 overflow-hidden bg-black bg-[url('/images/contact-bg.png')] bg-cover bg-center">
         {/* Dark overlay to ensure text readability */}
         <div className="absolute inset-0 bg-black/30 z-0 pointer-events-none" />
         <div className="absolute inset-0 bg-grid-white/[0.02] bg-[length:32px_32px] z-0" />

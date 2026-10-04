@@ -12,7 +12,7 @@ export function PricingCTA() {
       <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-black/20 rounded-full blur-[100px] translate-y-1/2 pointer-events-none" />
       
       <div className="container relative z-10 mx-auto px-6 text-center max-w-4xl">
-        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-6">
+        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white mb-6">
           Not Sure Which Plan Fits Your Business?
         </h2>
         <p className="text-lg text-white/70 max-w-2xl mx-auto mb-10 leading-relaxed text-justify sm:text-center">

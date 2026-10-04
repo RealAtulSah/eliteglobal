@@ -13,16 +13,19 @@ export function BookHero() {
         playsInline
         preload="auto"
         poster="/posters/unified_enterprise_it_ecosystem.webp"
-        className="absolute inset-0 w-full h-full object-cover z-0 opacity-80"
+        className="absolute inset-0 w-full h-full object-cover z-0"
       >
         <source src="/videos/unified_enterprise_it_ecosystem.mp4" type="video/mp4" />
       </video>
-      <div className="absolute inset-0 bg-black/60 z-0" />
+
+      {/* Cinematic overlays tuned for 70% background brightness */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#040914]/50 via-[#071326]/25 to-[#040914]/50 z-0 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#040914]/40 via-transparent to-[#040914]/25 z-0 pointer-events-none" />
       <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#FF7A00]/10 rounded-full blur-[150px] -translate-y-1/2 translate-x-1/4 pointer-events-none z-0" />
 
       <div className="container relative z-10 mx-auto px-6 text-center max-w-4xl">
 
-        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] text-white mb-6">
+        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] text-white mb-6">
           Get the IT Support <br className="hidden sm:block" />
           <span className="bg-gradient-to-r from-[#FFA800] to-[#FF7A00] bg-clip-text text-transparent">
             Your Business Needs

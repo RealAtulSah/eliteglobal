@@ -36,7 +36,7 @@ export function PricingComparison() {
       
       <div className="container relative z-10 mx-auto px-6 max-w-5xl">
         <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#172554] mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0B1220] mb-4">
             More Than Just Technical Support
           </h2>
           <p className="text-lg text-gray-700 max-w-2xl mx-auto">
@@ -49,19 +49,19 @@ export function PricingComparison() {
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="bg-white/30">
-                  <th className="py-6 px-8 font-semibold text-gray-700 uppercase tracking-wider text-sm border-b border-white/30 w-1/3">Service</th>
-                  <th className="py-6 px-8 font-semibold text-[#172554] uppercase tracking-wider text-sm text-center border-b border-white/30">Essential</th>
-                  <th className="py-6 px-8 font-semibold text-[#172554] uppercase tracking-wider text-sm text-center border-b border-white/30">Business</th>
-                  <th className="py-6 px-8 font-bold text-[#FF7A00] uppercase tracking-wider text-sm text-center border-b border-white/30">Managed IT</th>
+                  <th className="py-3 px-1 md:py-6 md:px-8 font-semibold text-gray-700 uppercase tracking-wider text-[10px] md:text-sm border-b border-white/30 w-[28%]">Service</th>
+                  <th className="py-3 px-1 md:py-6 md:px-8 font-semibold text-[#172554] uppercase tracking-wider text-[10px] md:text-sm text-center border-b border-white/30">Essential</th>
+                  <th className="py-3 px-1 md:py-6 md:px-8 font-semibold text-[#172554] uppercase tracking-wider text-[10px] md:text-sm text-center border-b border-white/30">Business</th>
+                  <th className="py-3 px-1 md:py-6 md:px-8 font-bold text-[#FF7A00] uppercase tracking-wider text-[10px] md:text-sm text-center border-b border-white/30">Managed IT</th>
                 </tr>
               </thead>
               <tbody>
                 {features.map((feature, idx) => (
                   <tr key={idx} className={`border-b border-white/30 ${idx % 2 === 0 ? "bg-white/20" : "bg-transparent"} hover:bg-white/40 transition-colors last:border-0`}>
-                    <td className="py-6 px-8 font-medium text-gray-900">{feature.name}</td>
-                    <td className="py-6 px-8 text-center">{renderValue(feature.essential)}</td>
-                    <td className="py-6 px-8 text-center">{renderValue(feature.business)}</td>
-                    <td className="py-6 px-8 text-center">{renderValue(feature.managed)}</td>
+                    <td className="py-3 px-1 md:py-6 md:px-8 font-medium text-gray-900 text-[10px] md:text-base leading-tight">{feature.name}</td>
+                    <td className="py-3 px-1 md:py-6 md:px-8 text-[10px] md:text-base text-center">{renderValue(feature.essential)}</td>
+                    <td className="py-3 px-1 md:py-6 md:px-8 text-[10px] md:text-base text-center">{renderValue(feature.business)}</td>
+                    <td className="py-3 px-1 md:py-6 md:px-8 text-[10px] md:text-base text-center">{renderValue(feature.managed)}</td>
                   </tr>
                 ))}
               </tbody>

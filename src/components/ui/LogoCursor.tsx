@@ -116,12 +116,12 @@ export function LogoCursor() {
       speed: number,
       isExplosion = false
     ) {
-      // Color palette matching the reference image (electric cyan & sky blue)
+      // Color palette matching brand electric & fiery orange
       const colors = [
-        "rgba(0, 240, 255, ALPHA)",
-        "rgba(80, 220, 255, ALPHA)",
-        "rgba(0, 190, 255, ALPHA)",
-        "rgba(140, 245, 255, ALPHA)",
+        "rgba(255, 122, 0, ALPHA)",
+        "rgba(255, 153, 51, ALPHA)",
+        "rgba(255, 90, 0, ALPHA)",
+        "rgba(255, 180, 70, ALPHA)",
         "rgba(255, 255, 255, ALPHA)",
       ];
       const color = colors[Math.floor(Math.random() * colors.length)];
@@ -144,14 +144,14 @@ export function LogoCursor() {
 
       // 72% chance of digital square spark (matching image), 28% glowing micro-dot
       const isSquare = Math.random() < 0.72;
-      const baseSize = isExplosion ? 4 + Math.random() * 4.5 : 3.5 + Math.random() * 4.5;
+      const baseSize = isExplosion ? 3.5 + Math.random() * 3.5 : 2.6 + Math.random() * 3.2;
 
       sparkles.push({
         x,
         y,
         vx,
         vy,
-        size: isSquare ? baseSize : 2 + Math.random() * 2.5,
+        size: isSquare ? baseSize : 1.6 + Math.random() * 2,
         maxLife: isExplosion ? 300 + Math.random() * 250 : 380 + Math.random() * 240,
         life: 0,
         type: isSquare ? "square" : "dot",
@@ -190,7 +190,7 @@ export function LogoCursor() {
       canvasIsDirty = true;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // 2. Draw flowing electric cyan stream ribbons (Dual layer pass: glow + core)
+      // 2. Draw flowing electric orange stream ribbons (Dual layer pass: glow + core)
       if (hasTrails) {
         // Pass A: Outer soft neon stream ribbon
         ctx.beginPath();
@@ -203,14 +203,14 @@ export function LogoCursor() {
             ctx.quadraticCurveTo(prev.x, prev.y, (prev.x + pt.x) / 2, (prev.y + pt.y) / 2);
           }
         }
-        ctx.strokeStyle = "rgba(0, 240, 255, 0.25)";
-        ctx.lineWidth = 3.6;
+        ctx.strokeStyle = "rgba(255, 122, 0, 0.35)";
+        ctx.lineWidth = 2.8;
         ctx.lineCap = "round";
         ctx.stroke();
 
-        // Pass B: Inner electric white-cyan beam
-        ctx.strokeStyle = "rgba(200, 250, 255, 0.85)";
-        ctx.lineWidth = 1.4;
+        // Pass B: Inner electric white-amber beam
+        ctx.strokeStyle = "rgba(255, 235, 180, 0.9)";
+        ctx.lineWidth = 1.2;
         ctx.stroke();
       }
 
@@ -238,11 +238,11 @@ export function LogoCursor() {
           const glowSize = curSize * 2.2;
           const halfGlow = glowSize / 2;
 
-          // Layer 1: Outer cyan neon bloom quad
-          ctx.fillStyle = s.color.replace("ALPHA", (alpha * 0.32).toFixed(2));
+          // Layer 1: Outer orange neon bloom quad
+          ctx.fillStyle = s.color.replace("ALPHA", (alpha * 0.35).toFixed(2));
           ctx.fillRect(s.x - halfGlow, s.y - halfGlow, glowSize, glowSize);
 
-          // Layer 2: Core cyan square
+          // Layer 2: Core orange square
           ctx.fillStyle = s.color.replace("ALPHA", (alpha * 0.95).toFixed(2));
           ctx.fillRect(s.x - halfCur, s.y - halfCur, curSize, curSize);
 
@@ -252,7 +252,7 @@ export function LogoCursor() {
           ctx.fillRect(s.x - core / 2, s.y - core / 2, core, core);
         } else {
           // Glowing micro-dot: outer soft glow + bright core
-          ctx.fillStyle = `rgba(0, 240, 255, ${(alpha * 0.35).toFixed(2)})`;
+          ctx.fillStyle = `rgba(255, 122, 0, ${(alpha * 0.45).toFixed(2)})`;
           ctx.beginPath();
           ctx.arc(s.x, s.y, curSize, 0, Math.PI * 2);
           ctx.fill();
@@ -277,7 +277,7 @@ export function LogoCursor() {
       const dx = Math.abs(currentX - prevRenderX);
       const dy = Math.abs(currentY - prevRenderY);
       if (dx > 0.05 || dy > 0.05) {
-        elCursor.style.transform = `translate3d(${currentX - 4.5}px, ${currentY - 4.5}px, 0)`;
+        elCursor.style.transform = `translate3d(${currentX - 2.8}px, ${currentY - 2.8}px, 0)`;
         prevRenderX = currentX;
         prevRenderY = currentY;
       }
@@ -313,9 +313,9 @@ export function LogoCursor() {
           const dirX = vx / (speed || 1);
           const dirY = vy / (speed || 1);
 
-          // Arrow tail position (behind the pointer tip)
-          const tailX = currentX + 14 - dirX * 4;
-          const tailY = currentY + 16 - dirY * 4;
+          // Arrow tail position (behind the pointer tip for 24px arrow)
+          const tailX = currentX + 8.5 - dirX * 2.5;
+          const tailY = currentY + 10 - dirY * 2.5;
 
           // Add trail point for electric ribbon
           trailPoints.push({ x: tailX, y: tailY, time: Date.now() });
@@ -451,7 +451,7 @@ export function LogoCursor() {
         prevY = mouseY;
         prevRenderX = -999;
         prevRenderY = -999;
-        elCursor.style.transform = `translate3d(${currentX - 4.5}px, ${currentY - 4.5}px, 0)`;
+        elCursor.style.transform = `translate3d(${currentX - 2.8}px, ${currentY - 2.8}px, 0)`;
       }
       trailPoints.length = 0;
       elCursor.classList.remove("is-hidden");

@@ -69,7 +69,7 @@ export function PricingPlans() {
     <section id="pricing-plans" className="py-24 bg-[#F8FAFC]">
       <div className="container mx-auto px-6 max-w-7xl">
         <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#172554] mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0B1220] mb-4">
             Choose the Right Level of IT Support
           </h2>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
@@ -92,7 +92,7 @@ export function PricingPlans() {
               )}
               
               <div className="mb-6">
-                <h3 className="text-2xl font-bold text-[#172554] mb-2">{plan.name}</h3>
+                <h3 className="text-2xl font-bold text-[#0B1220] mb-2">{plan.name}</h3>
                 <p className="text-[#FF7A00] font-medium mb-4">{plan.description}</p>
                 <p className="text-gray-600 text-sm">{plan.bestFor}</p>
               </div>

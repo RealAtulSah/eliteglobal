@@ -11,7 +11,7 @@ export function BookCTA() {
       <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-white/10 rounded-full blur-[100px] -translate-y-1/2 pointer-events-none" />
       
       <div className="container relative z-10 mx-auto px-6 text-center max-w-4xl">
-        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-6">
+        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white mb-6">
           Ready to Get Started?
         </h2>
         <p className="text-lg text-white/90 max-w-2xl mx-auto mb-10 leading-relaxed text-justify sm:text-center">

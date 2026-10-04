@@ -53,7 +53,7 @@ export function ServiceSelection() {
     <section className="py-20 md:py-28 relative bg-white border-t border-gray-100">
       <div className="mx-auto px-2 md:px-4 max-w-[1400px]">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#172554] mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#172554] mb-4">
             Tell Us What You Need
           </h2>
           <p className="text-lg text-gray-600 leading-relaxed text-justify md:text-center">

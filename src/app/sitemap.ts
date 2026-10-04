@@ -19,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/services/on-site-support",
     "/services/remote-support",
     "/services/software-support",
+    "/services/web-design-and-development",
   ];
 
   return routes.map((route) => ({

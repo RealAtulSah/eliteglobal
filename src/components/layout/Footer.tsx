@@ -135,12 +135,17 @@ export function Footer() {
         </div>
 
         <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-gray-400 text-sm">
+          <p className="text-gray-400 text-sm text-center md:text-left">
             © {new Date().getFullYear()} Elite Global Technology. All rights reserved.
           </p>
-          <div className="flex gap-6">
-            <Link href="/privacy" className="text-gray-400 hover:text-white text-sm transition-colors">Privacy Policy</Link>
-            <Link href="/terms" className="text-gray-400 hover:text-white text-sm transition-colors">Terms of Service</Link>
+          <div className="flex flex-col items-center md:items-end gap-3">
+            <div className="flex gap-6">
+              <Link href="/privacy" className="text-gray-400 hover:text-white text-sm transition-colors">Privacy Policy</Link>
+              <Link href="/terms" className="text-gray-400 hover:text-white text-sm transition-colors">Terms of Service</Link>
+            </div>
+            <p className="text-gray-400 text-sm">
+              Developed by <a href="https://atulsah.in/" target="_blank" rel="noopener noreferrer" className="text-orange-500 hover:text-orange-400 font-medium transition-colors">Atul Sah</a>
+            </p>
           </div>
         </div>
       </div>

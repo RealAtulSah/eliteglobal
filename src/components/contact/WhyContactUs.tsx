@@ -7,7 +7,7 @@ export function WhyContactUs() {
     <section className="py-20 md:py-28 relative bg-white border-t border-gray-100">
       <div className="container mx-auto px-6 max-w-7xl">
         <div className="text-center max-w-4xl mx-auto mb-16">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#172554] mb-6">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#172554] mb-6">
             Here When Your Business <br className="hidden md:block" />
             <span className="text-[#FF7A00]">Needs IT Support</span>
           </h2>

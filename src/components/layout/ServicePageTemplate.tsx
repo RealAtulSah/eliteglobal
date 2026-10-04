@@ -55,17 +55,20 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
     <>
       
       {/* ── HERO SECTION ── */}
-      <section className="relative pt-40 pb-32 md:pt-48 md:pb-40 min-h-screen flex flex-col items-center justify-center overflow-hidden bg-white text-gray-900">
+      <section className="relative pt-20 pb-12 md:pt-48 md:pb-40 min-h-0 md:min-h-screen flex flex-col items-center justify-start md:justify-center overflow-hidden bg-white text-gray-900">
         {videoSrc ? (
-          <video autoPlay loop muted playsInline preload="auto" className="absolute inset-0 w-full h-full object-cover z-0">
-            <source src={videoSrc} type="video/mp4" />
-          </video>
+          <>
+            {/* Desktop Video only - removed mobile fallback image to eliminate black space */}
+            <video autoPlay loop muted playsInline preload="auto" className="hidden md:block absolute inset-0 w-full h-full object-cover z-0">
+              <source src={videoSrc} type="video/mp4" />
+            </video>
+          </>
         ) : (
-          <div className="absolute inset-0 bg-gray-50 z-0" />
+          <div className="hidden md:block absolute inset-0 bg-gray-50 z-0" />
         )}
         
         {/* Smooth full-width bottom gradient, made taller and more solid to hide video artifacts */}
-        <div className="absolute bottom-0 left-0 w-full h-[60%] bg-gradient-to-t from-white via-white/80 to-transparent z-0 pointer-events-none" />
+        <div className="hidden md:block absolute bottom-0 left-0 w-full h-[60%] bg-gradient-to-t from-white via-white/80 to-transparent z-0 pointer-events-none" />
 
         <div className="container relative z-10 mx-auto px-6 md:px-12 lg:px-24">
           <motion.div 
@@ -74,7 +77,7 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
             transition={{ duration: 0.6 }}
             className="max-w-4xl text-center lg:text-left"
           >
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] text-gray-900">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] text-gray-900 mb-6 md:mb-8">
               {data.heroHeading.start}
               <span className="bg-gradient-to-r from-orange-500 to-orange-700 bg-clip-text text-transparent">
                 {data.heroHeading.highlight}
@@ -91,7 +94,7 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
                 </span>
               )}
             </h1>
-            <p className="text-lg md:text-xl text-black max-w-2xl leading-relaxed mx-auto lg:mx-0 mb-10 font-medium">
+            <p className="text-lg md:text-xl text-black max-w-2xl leading-relaxed mx-auto lg:mx-0 mb-10 font-medium text-justify">
               {data.heroDescription}
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">

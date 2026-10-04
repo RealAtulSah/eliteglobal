@@ -61,7 +61,7 @@ export function FAQSection() {
           <div className="w-16 h-16 bg-[#FF7A00]/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
             <MessageCircleQuestion className="w-8 h-8 text-[#FF7A00]" />
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#172554] mb-6">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#172554] mb-6">
             Frequently Asked Questions
           </h2>
           <p className="text-lg text-gray-600 leading-relaxed text-justify md:text-center max-w-2xl mx-auto">

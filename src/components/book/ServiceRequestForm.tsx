@@ -63,7 +63,7 @@ export function ServiceRequestForm() {
             <div className="w-20 h-20 bg-green-500/10 text-green-500 rounded-full flex items-center justify-center mx-auto mb-6">
               <CheckCircle2 className="w-10 h-10" />
             </div>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#172554] mb-4">Request Submitted</h2>
+            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#172554] mb-4">Request Submitted</h2>
             <p className="text-gray-600 mb-8 text-lg">
               Thank you for reaching out. Your service request has been securely submitted, and our team will get in touch with you shortly.
             </p>
@@ -81,7 +81,7 @@ export function ServiceRequestForm() {
       <div className="mx-auto px-2 md:px-4 max-w-7xl">
         <div className="bg-white rounded-3xl p-8 md:p-12 shadow-[0_8px_30px_rgba(0,0,0,0.04)] border border-gray-100">
           <div className="mb-10 border-b border-gray-100 pb-6">
-            <h2 className="text-3xl font-bold text-[#172554]">Request Your Service</h2>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#172554] tracking-tight">Request Your Service</h2>
           </div>
           
           <form onSubmit={handleSubmit} autoComplete="off" className="space-y-10">

@@ -15,8 +15,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <div className="flex flex-col min-h-screen">
-      {/* Hero Section */}
-      <section className="relative flex items-center justify-center min-h-screen overflow-hidden">
+      <section className="relative flex flex-col items-center justify-start md:justify-center min-h-0 md:min-h-screen pt-16 pb-12 md:pt-0 md:pb-0 overflow-hidden">
         <video 
           autoPlay 
           loop 
@@ -51,7 +50,7 @@ export default function AboutPage() {
       </section>
 
       {/* ── WHO WE ARE SECTION (Digital SWARAJ Theme) ── */}
-      <section className="relative overflow-hidden bg-white pt-24 mt-0 z-20">
+      <section className="relative overflow-hidden bg-white pt-16 mt-0 z-20">
         {/* Top White Section for the Image */}
         <div className="container relative z-10 mx-auto px-4 flex justify-center mb-[-80px] md:mb-[-120px]">
           <div className="w-full max-w-4xl">

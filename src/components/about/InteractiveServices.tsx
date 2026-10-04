@@ -60,9 +60,9 @@ export function InteractiveServices() {
       <div className="container mx-auto px-4 max-w-7xl">
         <div className="text-center mb-16">
 
-          <p className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] text-gray-900">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-gray-900">
             Comprehensive IT Support <br className="hidden md:block"/> for Your Business
-          </p>
+          </h2>
         </div>
 
         <div className="flex flex-col lg:flex-row gap-8 lg:gap-16 items-start relative">

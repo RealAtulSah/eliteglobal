@@ -281,7 +281,7 @@ function TestimonialSlider() {
 
 /* ───────── SERVICES TABS ───────── */
 function ServicesTabs() {
-  const [activeTab, setActiveTab] = useState(1); // Set to 1 (Software Support) to match screenshot exactly, but user can change it.
+  const [activeTab, setActiveTab] = useState<number | null>(1); // Set to 1 (Software Support) to match screenshot exactly, but user can change it.
 
   return (
     <div className="flex flex-col lg:flex-row gap-6 md:gap-12 lg:gap-16 items-stretch w-full">
@@ -290,40 +290,71 @@ function ServicesTabs() {
         {services.map((service, index) => {
           const isActive = index === activeTab;
           return (
-            <button
-              key={index}
-              onClick={() => setActiveTab(index)}
-              className={cn(
-                "flex items-center justify-between w-full text-left py-5 px-8 md:py-6 md:px-10 rounded-r-3xl transition-all duration-300",
-                isActive 
-                  ? "bg-white border-l-[4px] border-[#FF7A00] shadow-[0_4px_30px_rgba(0,0,0,0.06)] z-10" 
-                  : "bg-[#FCFAF7] border-l-[4px] border-transparent hover:bg-[#F5F2EA]"
-              )}
-            >
-              <div className="flex items-center gap-6 md:gap-8">
-                <span className={cn(
-                  "text-lg md:text-xl font-bold transition-colors",
-                  isActive ? "text-[#FF7A00]" : "text-gray-600"
-                )}>
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <span className={cn(
-                  "text-lg md:text-xl font-bold transition-colors",
-                  isActive ? "text-[#1E3A8A]" : "text-gray-700"
-                )}>
-                  {service.title}
-                </span>
-              </div>
-              {isActive && (
-                <ArrowRight className="w-6 h-6 text-[#FF7A00]" />
-              )}
-            </button>
+            <div key={index} className="flex flex-col">
+              <button
+                onClick={() => setActiveTab(isActive ? null : index)}
+                className={cn(
+                  "flex items-center justify-between w-full text-left py-5 px-8 md:py-6 md:px-10 rounded-r-3xl transition-all duration-300 relative z-10",
+                  isActive 
+                    ? "bg-white border-l-[4px] border-[#FF7A00] shadow-[0_4px_30px_rgba(0,0,0,0.06)]" 
+                    : "bg-[#FCFAF7] border-l-[4px] border-transparent hover:bg-[#F5F2EA]"
+                )}
+              >
+                <div className="flex items-center gap-6 md:gap-8">
+                  <span className={cn(
+                    "text-lg md:text-xl font-bold transition-colors",
+                    isActive ? "text-[#FF7A00]" : "text-gray-600"
+                  )}>
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className={cn(
+                    "text-lg md:text-xl font-bold transition-colors",
+                    isActive ? "text-[#1E3A8A]" : "text-gray-700"
+                  )}>
+                    {service.title}
+                  </span>
+                </div>
+                {isActive && (
+                  <ArrowRight className="w-6 h-6 text-[#FF7A00]" />
+                )}
+              </button>
+
+              <AnimatePresence>
+                {isActive && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    className="overflow-hidden lg:hidden"
+                  >
+                    <div className="p-6 bg-white/60 rounded-br-3xl border-l-[4px] border-[#FF7A00] mb-2 shadow-sm">
+                      <ul className="space-y-4 mb-6">
+                        {service.bullets?.map((bullet, i) => (
+                          <li key={i} className="flex items-start gap-4">
+                            <div className="flex-shrink-0 mt-1.5 w-2.5 h-2.5 bg-[#FF7A00] rotate-45 rounded-[2px]" />
+                            <span className="text-gray-700 text-base leading-relaxed">
+                              {bullet}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                      <Link 
+                        href={service.href}
+                        className="inline-flex items-center justify-center bg-[#FF7A00] hover:bg-[#E66A00] text-white font-bold text-base py-3 px-6 rounded-full transition-all duration-300 w-full shadow-md"
+                      >
+                        {service.ctaText || `Explore ${service.title}`}
+                      </Link>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
           );
         })}
       </div>
 
-      {/* Right Content Area */}
-      <div className="w-full lg:w-[60%] bg-[#FCFAF7] rounded-[2.5rem] p-8 md:p-14 lg:p-20 relative overflow-hidden flex flex-col min-h-[550px]">
+      {/* Right Content Area (Desktop Only) */}
+      <div className="hidden lg:flex w-full lg:w-[60%] bg-[#FCFAF7] rounded-[2.5rem] p-8 md:p-14 lg:p-20 relative overflow-hidden flex-col min-h-[550px]">
         {/* Decorative background blur (bottom right) */}
         <div className="absolute -bottom-32 -right-32 w-[400px] h-[400px] bg-black/[0.03] rounded-full blur-3xl pointer-events-none" />
 
@@ -336,7 +367,7 @@ function ServicesTabs() {
                 index === activeTab ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none invisible"
               )}
             >
-              <h3 className="text-4xl sm:text-5xl lg:text-[4.5rem] font-extrabold text-[#111827] mb-12 tracking-tight leading-none">
+              <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#111827] mb-8 tracking-tight leading-tight">
                 {service.title}
               </h3>
               
@@ -418,22 +449,22 @@ function ComparisonSection() {
         </div>
       </div>
 
-      <div className="container relative z-20 mx-auto px-4 py-24 pb-32">
+      <div className="container relative z-20 mx-auto px-4 pt-24 pb-8 md:pb-32">
         <FadeIn className="text-center max-w-5xl mx-auto mb-14">
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] text-gray-900">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-gray-900 mb-4">
             <span className="bg-gradient-to-r from-amber-300 to-orange-500 bg-clip-text text-transparent">Elite Global</span> vs Traditional IT Support
           </h2>
           <p className="text-lg md:text-xl text-gray-600">See why hundreds of businesses have replaced their legacy IT support with our proactive, always-on approach.</p>
         </FadeIn>
 
         <FadeIn>
-          <div className="max-w-5xl mx-auto overflow-hidden rounded-2xl border border-gray-200/60 bg-white shadow-[0_8px_32px_rgba(0,0,0,0.08)]">
-            <table className="w-full text-left">
+          <div className="max-w-5xl mx-auto overflow-x-auto rounded-2xl border border-gray-200/60 bg-white shadow-[0_8px_32px_rgba(0,0,0,0.08)]">
+            <table className="w-full text-left min-w-0">
               <thead>
                 <tr className="bg-[#f0f4f8]">
-                  <th className="pt-6 pb-10 px-8 text-base font-semibold text-gray-500 uppercase tracking-wider">Feature</th>
-                  <th className="pt-6 pb-10 px-8 text-base font-semibold text-primary uppercase tracking-wider">Elite Global</th>
-                  <th className="pt-6 pb-10 px-8 text-base font-semibold text-gray-400 uppercase tracking-wider">Traditional IT</th>
+                  <th className="py-3 px-2 md:pt-6 md:pb-10 md:px-8 text-[10px] md:text-base font-semibold text-gray-500 uppercase tracking-wider">Feature</th>
+                  <th className="py-3 px-2 md:pt-6 md:pb-10 md:px-8 text-[10px] md:text-base font-semibold text-primary uppercase tracking-wider text-center md:text-left">Elite Global</th>
+                  <th className="py-3 px-2 md:pt-6 md:pb-10 md:px-8 text-[10px] md:text-base font-semibold text-gray-400 uppercase tracking-wider text-center md:text-left">Traditional IT</th>
                 </tr>
               </thead>
               <tbody>
@@ -443,15 +474,15 @@ function ComparisonSection() {
                     viewport={{ once: true }} transition={{ delay: i * 0.08, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                     className={`border-t border-gray-100 ${i % 2 === 0 ? "bg-white/40" : "bg-white/20"}`}
                   >
-                    <td className="pt-6 pb-10 px-8 text-base text-gray-700 font-medium">{row.feature}</td>
-                    <td className="pt-6 pb-10 px-8 text-base">
+                    <td className="py-3 px-2 md:pt-6 md:pb-10 md:px-8 text-[11px] md:text-base text-gray-700 font-medium leading-tight">{row.feature}</td>
+                    <td className="py-3 px-2 md:pt-6 md:pb-10 md:px-8 text-[11px] md:text-base text-center md:text-left">
                       {typeof row.us === "boolean"
-                        ? <Check className="w-6 h-6 text-green-500" />
+                        ? <Check className="w-4 h-4 md:w-6 md:h-6 text-green-500 mx-auto md:mx-0" />
                         : <span className="text-[#0B1120] font-semibold">{row.us}</span>}
                     </td>
-                    <td className="pt-6 pb-10 px-8 text-base">
+                    <td className="py-3 px-2 md:pt-6 md:pb-10 md:px-8 text-[11px] md:text-base text-center md:text-left">
                       {typeof row.them === "boolean"
-                        ? <XIcon className="w-6 h-6 text-red-400" />
+                        ? <XIcon className="w-4 h-4 md:w-6 md:h-6 text-red-400 mx-auto md:mx-0" />
                         : <span className="text-gray-400">{row.them}</span>}
                     </td>
                   </motion.tr>
@@ -496,7 +527,7 @@ export default function Home() {
             fill
             priority
             sizes="100vw"
-            className="object-cover opacity-70 scale-[1.3]"
+            className="object-cover scale-[1.3]"
           />
         </div>
 
@@ -508,21 +539,22 @@ export default function Home() {
           playsInline 
           preload="metadata"
           poster="/posters/Ribbons_forming_glowing_text_1080p_202609091807.webp"
-          className="hidden md:block absolute inset-0 w-full h-full object-cover z-[1] opacity-70 scale-[1.3]"
+          className="hidden md:block absolute inset-0 w-full h-full object-cover z-[1] scale-[1.3]"
           aria-hidden="true"
         >
           <source src="/videos/Ribbons_forming_glowing_text_1080p_202609091807.mp4" type="video/mp4" />
           <track kind="captions" />
         </video>
 
-        {/* Dark gradient overlay for readability */}
-        <div className="absolute inset-0 z-[3] bg-gradient-to-b from-[#060B14]/70 via-transparent to-[#0B1220]" />
+        {/* Cinematic overlays tuned for 70% background brightness */}
+        <div className="absolute inset-0 z-[3] bg-gradient-to-b from-[#040914]/50 via-[#071326]/25 to-[#040914]/50 pointer-events-none" />
+        <div className="absolute inset-0 z-[3] bg-gradient-to-r from-[#040914]/40 via-transparent to-[#040914]/25 pointer-events-none" />
 
         <div className="container relative z-10 mx-auto px-6 md:px-12 lg:px-24 pt-24 pb-20 flex flex-col lg:flex-row items-center gap-12">
           {/* Hero text */}
           <div className="flex-1 text-center lg:text-left">
             <motion.h1 initial={{ opacity: 1, y: 0 }}
-              className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white mb-6 leading-[1.1]"
+              className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-6 leading-[1.1]"
             >
               <span className="bg-gradient-to-r from-amber-300 to-orange-500 bg-clip-text text-transparent">Complete</span> IT Support <br className="hidden lg:block" />
               <span className="bg-gradient-to-r from-amber-300 to-orange-500 bg-clip-text text-transparent">Hardware</span> to <span className="bg-gradient-to-r from-amber-300 to-orange-500 bg-clip-text text-transparent">Cloud</span>, <br />
@@ -556,8 +588,12 @@ export default function Home() {
 
         <div className="container relative z-10 mx-auto px-4">
           <FadeIn className="text-center max-w-full mx-auto mb-14 px-2 lg:px-0">
-            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] text-gray-900">Full-Spectrum IT Services</h2>
-            <p className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] text-gray-900">Everything You Need, <span className="text-[#E86C14]">Under One Roof</span></p>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-gray-900 mb-3">
+              Full-Spectrum IT Services
+            </h2>
+            <p className="text-xl sm:text-2xl font-bold text-[#FF7A00]">
+              Everything You Need, Under One Roof
+            </p>
           </FadeIn>
 
           <ServicesTabs />
@@ -583,7 +619,7 @@ export default function Home() {
         {/* Bottom Orange Section */}
         <div className="bg-[#E86C14] relative z-0 pt-28 md:pt-36 pb-20 px-4 text-center">
           <FadeIn delay={0.2} className="max-w-4xl mx-auto flex flex-col items-center">
-            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] text-white">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white mb-6">
               Enterprise-Grade IT. <br className="hidden md:block" />
               <span className="text-white">Human-First Approach.</span>
             </h2>
@@ -634,7 +670,7 @@ export default function Home() {
         
         <div className="container relative z-10 mx-auto px-4 max-w-4xl text-center">
           <FadeIn>
-            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] text-gray-900">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-gray-900 mb-6">
               <span className="bg-gradient-to-r from-amber-300 to-orange-500 bg-clip-text text-transparent">Multi-Cloud.</span> Managed.<br/>Always Available.
             </h2>
             <p className="text-lg md:text-xl text-gray-600 leading-relaxed mb-10 max-w-3xl mx-auto">
@@ -673,9 +709,9 @@ export default function Home() {
         <div className="absolute inset-0 w-full h-32 bg-gradient-to-b from-[#0B1120] to-transparent z-0 pointer-events-none" />
 
         {/* Text absolutely positioned to overlap the top boundary without affecting flex layout */}
-        <div className="absolute top-[-15vh] left-0 right-0 z-20 w-full px-4 pointer-events-none">
+        <div className="absolute top-[0vh] md:top-[-15vh] left-0 right-0 z-20 w-full px-4 pointer-events-none pt-4 md:pt-0">
           <FadeIn className="text-center">
-            <h2 className="text-4xl md:text-5xl lg:text-7xl font-bold text-white leading-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight">
               Protected by <span className="bg-gradient-to-r from-amber-300 to-orange-500 bg-clip-text text-transparent">Standards</span>.<br />Powered by <span className="bg-gradient-to-r from-amber-300 to-orange-500 bg-clip-text text-transparent">Trust</span>.
             </h2>
           </FadeIn>
@@ -698,7 +734,7 @@ export default function Home() {
 
         <div className="container relative z-10 mx-auto px-4">
           <FadeIn className="text-center max-w-3xl mx-auto mb-14">
-            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] text-white">What <span className="text-black">Our Clients</span> Say</h2>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white">What <span className="text-black">Our Clients</span> Say</h2>
           </FadeIn>
 
           <FadeIn>
@@ -711,7 +747,7 @@ export default function Home() {
       <section className="py-24 bg-white text-gray-900 relative z-20">
         <div className="container mx-auto px-6 md:px-12 lg:px-24">
           <div className="text-center max-w-4xl mx-auto mb-16">
-            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] text-gray-900">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-gray-900">
               <span className="bg-gradient-to-r from-amber-400 to-orange-500 bg-clip-text text-transparent">IT Solutions</span> Designed Around Your <span className="bg-gradient-to-r from-amber-400 to-orange-500 bg-clip-text text-transparent">Business Needs</span>
             </h2>
           </div>

@@ -39,7 +39,7 @@ export function WhatHappensNextBook() {
       <div className="container mx-auto px-6 max-w-7xl">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <p className="text-[#FF7A00] font-bold tracking-widest uppercase text-sm mb-4">What Happens After You Submit?</p>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#172554] mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#172554] mb-4">
             What Happens Next?
           </h2>
         </div>

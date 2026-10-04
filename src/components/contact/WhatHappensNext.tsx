@@ -62,7 +62,7 @@ export function WhatHappensNext() {
     <section className="py-20 md:py-28 relative bg-[#F8FAFC]">
       <div className="container mx-auto px-6 max-w-7xl">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#172554] mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#172554] mb-4">
             What Happens Next?
           </h2>
           <p className="text-xl font-medium text-[#FF7A00] mb-6">A Simple Way to Get Started</p>

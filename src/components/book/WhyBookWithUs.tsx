@@ -47,7 +47,7 @@ export function WhyBookWithUs() {
         <div className="flex flex-col lg:flex-row gap-12 lg:gap-20 items-center">
           
           <div className="w-full lg:w-1/3 text-center lg:text-left">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-6">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white mb-6">
               Why Book With Us?
             </h2>
             <p className="text-xl font-medium text-[#FF7A00] mb-6">IT Support Built Around Your Business</p>

@@ -6,7 +6,7 @@ export function SupportOptions() {
     <section className="py-20 md:py-28 relative bg-white border-b border-gray-100">
       <div className="container mx-auto px-6 max-w-7xl">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#172554] mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#172554] mb-4">
             Choose the Right Support Option
           </h2>
           <p className="text-lg text-gray-600 leading-relaxed">
