@@ -543,7 +543,7 @@ export function WebDesignDevelopmentClient() {
   ];
 
   return (
-    <div className="overflow-x-hidden w-full">
+    <div className="w-full max-w-[100vw] overflow-x-clip">
       {/* ──────────────────────────────────────────────────────────
           1. HERO SECTION (Aligned with ServicePageTemplate)
           Full-bleed video background + 70% brightness scrim + left-aligned text
@@ -957,7 +957,7 @@ export function WebDesignDevelopmentClient() {
                   key={idx}
                   id={`process-step-${idx}`}
                   onViewportEnter={() => setActiveStep(idx)}
-                  viewport={{ margin: "-20% 0px -30% 0px" }}
+                  viewport={{ margin: "-40% 0px -40% 0px" }}
                   className="flex flex-col pb-24"
                 >
                   {idx > 0 && <hr className="w-full border-gray-200 mb-16" />}
