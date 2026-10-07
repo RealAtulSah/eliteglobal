@@ -43,7 +43,7 @@ next-env.d.ts
 .vercel
 
 # root-level loose media and temporary files
-/*.mp4
+/# *.mp4
 /*.mov
 /*.avi
 /*.png
@@ -56,4 +56,4 @@ next-env.d.ts
 .env*
 
 # Ignore large media files for Vercel/Git
-**/*.mp4
+**/# *.mp4
