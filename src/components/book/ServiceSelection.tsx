@@ -1,90 +1,157 @@
-import Image from "next/image";
+"use client";
+
+import {
+  Headphones,
+  Network,
+  Server,
+  Cloud,
+  ShieldCheck,
+  Building2,
+  Monitor,
+  Laptop,
+  Keyboard,
+  Printer,
+  Globe,
+  Briefcase,
+  Layers,
+  ArrowRight,
+  HelpCircle,
+} from "lucide-react";
+import { servicesCatalog } from "@/data/servicesCatalog";
+import { Button } from "@/components/ui/Button";
+
+const categoryIconMap: Record<string, React.ComponentType<{ className?: string }>> = {
+  "managed-it-services": Headphones,
+  "network-management": Network,
+  "server-and-storage": Server,
+  "cloud-services": Cloud,
+  cybersecurity: ShieldCheck,
+  "it-infrastructure-projects": Building2,
+  "hardware-solutions": Monitor,
+  "it-equipment-rental": Laptop,
+  "peripherals-and-accessories": Keyboard,
+  "printer-solution": Printer,
+  "web-design-and-development": Globe,
+  "business-consulting": Briefcase,
+};
+
+function selectAndScroll(categorySlug: string, subServiceSlug = "") {
+  window.dispatchEvent(
+    new CustomEvent("book:select-service", {
+      detail: { categorySlug, subServiceSlug },
+    })
+  );
+  const el = document.getElementById("service-form");
+  if (el) {
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
 
 export function ServiceSelection() {
-  const services = [
-    {
-      title: "Hardware Support",
-      description: "Desktops, laptops, servers, printers, and other business hardware.",
-      image: "/images/services/hardware_support.jpg"
-    },
-    {
-      title: "Software Support",
-      description: "Operating systems, applications, updates, configuration, and software issues.",
-      image: "/images/services/software_support.jpg"
-    },
-    {
-      title: "Network Management",
-      description: "Network setup, connectivity, monitoring, and performance management.",
-      image: "/images/services/network_management.jpg"
-    },
-    {
-      title: "Cloud Services",
-      description: "Cloud setup, migration, management, and ongoing support.",
-      image: "/images/services/cloud_services.jpg"
-    },
-    {
-      title: "Cybersecurity",
-      description: "Security monitoring, protection, threat management, and security support.",
-      image: "/images/services/cybersecurity.jpg"
-    },
-    {
-      title: "Managed IT Services",
-      description: "Proactive monitoring, maintenance, management, and ongoing IT support.",
-      image: "/images/services/managed_it_services.jpg"
-    },
-    {
-      title: "Remote Support",
-      description: "Remote troubleshooting and technical assistance for suitable IT issues.",
-      image: "/images/services/remote_support.jpg"
-    },
-    {
-      title: "On-site Support",
-      description: "Hands-on technical support at your business location.",
-      image: "/images/services/on_site_support.jpg"
-    },
-    {
-      title: "Not Sure",
-      description: "Tell us about your requirement and we'll help identify the appropriate service.",
-      image: "/images/services/not_sure.jpg"
-    }
-  ];
-
   return (
-    <section className="py-20 md:py-28 relative bg-white border-t border-gray-100">
-      <div className="mx-auto px-2 md:px-4 max-w-[1400px]">
+    <section className="py-20 md:py-28 relative bg-white">
+      <div className="mx-auto px-6 max-w-7xl">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#172554] mb-4">
+          <p className="text-xs font-bold uppercase tracking-widest text-[#0768C7] mb-3">
+            12 Specialized Service Categories
+          </p>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#0D2547] mb-4">
             Tell Us What You Need
           </h2>
-          <p className="text-lg text-gray-600 leading-relaxed text-justify md:text-center">
-            Choose the service that best matches your requirement. If you're not sure, select "Not Sure" and describe your requirement below.
+          <p className="text-lg text-slate-600 leading-relaxed">
+            Click any category or nested service below to pre-fill your request, or select &quot;Not Sure&quot; if you want our team to recommend the right fit.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {services.map((service, idx) => {
+          {servicesCatalog.map((category) => {
+            const Icon = categoryIconMap[category.slug] || Layers;
             return (
-              <div 
-                key={idx} 
-                className="bg-[#FFF5EB] rounded-2xl hover:shadow-lg transition-all duration-300 group cursor-default flex flex-col overflow-hidden"
+              <div
+                key={category.id}
+                className="bg-[#F4F7FB] rounded-2xl border border-slate-200 hover:border-[#0768C7]/60 hover:shadow-lg hover:shadow-[#0768C7]/10 transition-all duration-300 flex flex-col p-6 group"
               >
-                <div className="relative h-48 w-full bg-gray-200 overflow-hidden">
-                  <Image 
-                    src={service.image} 
-                    alt={service.title} 
-                    fill 
-                    className="object-cover group-hover:scale-105 transition-transform duration-500" 
-                  />
+                <div className="flex items-start justify-between gap-3 mb-4">
+                  <div className="flex items-center gap-3">
+                    <div className="w-11 h-11 rounded-xl bg-[#E8F2FC] border border-[#0768C7]/20 text-[#0768C7] flex items-center justify-center shrink-0 group-hover:bg-[#0768C7] group-hover:text-white transition-colors">
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#0768C7] block">
+                        Category {category.categoryNumber}
+                      </span>
+                      <h3 className="text-lg font-bold text-[#0D2547] leading-snug">
+                        {category.title}
+                      </h3>
+                    </div>
+                  </div>
+                  {category.comingSoon && (
+                    <span className="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#E8F2FC] text-[#0768C7] border border-[#0768C7]/30">
+                      Coming Soon
+                    </span>
+                  )}
                 </div>
-                <div className="p-6 flex-1 flex flex-col">
-                  <h3 className="text-xl font-bold text-[#172554] mb-3">{service.title}</h3>
-                  <p className="text-gray-600 text-sm leading-relaxed mb-4 flex-1">
-                    {service.description}
-                  </p>
-                </div>
+
+                <p className="text-slate-600 text-sm leading-relaxed mb-4">
+                  {category.summary || category.tagline}
+                </p>
+
+                {category.subServices.length > 0 && (
+                  <div className="mb-5 flex-1">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">
+                      Included Services ({category.subServices.length})
+                    </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {category.subServices.map((sub) => (
+                        <button
+                          key={sub.id}
+                          type="button"
+                          onClick={() => selectAndScroll(category.slug, sub.slug)}
+                          className="text-left px-2.5 py-1 rounded-lg text-xs font-medium bg-white border border-slate-200 text-[#0D2547] hover:border-[#0768C7] hover:bg-[#E8F2FC] hover:text-[#0768C7] transition-colors cursor-pointer"
+                        >
+                          {sub.title}
+                          {sub.comingSoon ? " (Coming Soon)" : ""}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => selectAndScroll(category.slug)}
+                  className="mt-auto pt-3 border-t border-slate-200/80 w-full flex items-center justify-between text-sm font-bold text-[#0768C7] hover:text-[#0553A1] transition-colors cursor-pointer"
+                >
+                  <span>Select {category.title}</span>
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                </button>
               </div>
             );
           })}
+        </div>
+
+        {/* Not Sure Option Card */}
+        <div className="mt-8 bg-[#E8F2FC] rounded-2xl p-6 sm:p-8 border border-[#0768C7]/25 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="flex items-start sm:items-center gap-4">
+            <div className="w-12 h-12 rounded-2xl bg-white border border-[#0768C7]/20 text-[#0768C7] flex items-center justify-center shrink-0">
+              <HelpCircle className="w-6 h-6" />
+            </div>
+            <div>
+              <h3 className="text-xl font-bold text-[#0D2547] mb-1">
+                Not Sure Which Service Fits Best?
+              </h3>
+              <p className="text-slate-600 text-sm sm:text-base">
+                Tell us about your requirement and our team will identify the appropriate IT services for your business.
+              </p>
+            </div>
+          </div>
+          <Button
+            type="button"
+            onClick={() => selectAndScroll("not-sure")}
+            className="shrink-0 rounded-full font-bold px-7 py-5 bg-[#0768C7] hover:bg-[#0553A1] text-white shadow-md shadow-[#0768C7]/20 cursor-pointer"
+          >
+            Select &quot;Not Sure&quot; <ArrowRight className="ml-2 w-4 h-4" />
+          </Button>
         </div>
       </div>
     </section>

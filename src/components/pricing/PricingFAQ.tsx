@@ -11,7 +11,7 @@ export function PricingFAQ() {
     },
     {
       question: "Can I create a custom package?",
-      answer: "Yes. Businesses with specific requirements can discuss a customized combination of IT services."
+      answer: "Yes. Businesses with specific requirements can discuss a customized combination of IT services across any of our 12 service categories."
     },
     {
       question: "Can I change my plan later?",
@@ -42,13 +42,13 @@ export function PricingFAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section className="py-20 md:py-28 bg-[#F8FAFC]">
+    <section className="py-20 md:py-28 bg-white">
       <div className="container mx-auto px-6 max-w-4xl">
         <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0B1220] mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0D2547] mb-4">
             Frequently Asked Questions
           </h2>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+          <p className="text-lg text-slate-600 max-w-2xl mx-auto">
             Find answers to common questions about our IT support pricing.
           </p>
         </div>
@@ -59,17 +59,19 @@ export function PricingFAQ() {
               key={index}
               className={`bg-white rounded-2xl border transition-all duration-300 overflow-hidden ${
                 openIndex === index 
-                  ? 'border-[#FF7A00] shadow-md' 
-                  : 'border-gray-200 hover:border-[#FF7A00]/50'
+                  ? "border-[#0768C7] shadow-md shadow-[#0768C7]/10" 
+                  : "border-slate-200 hover:border-[#0768C7]/50"
               }`}
             >
               <button
+                type="button"
+                aria-expanded={openIndex === index}
                 onClick={() => setOpenIndex(openIndex === index ? null : index)}
-                className="w-full flex items-center justify-between p-6 text-left"
+                className="w-full flex items-center justify-between p-6 text-left cursor-pointer"
               >
-                <span className="text-lg font-bold text-[#172554] pr-8">{faq.question}</span>
+                <span className="text-lg font-bold text-[#0D2547] pr-8">{faq.question}</span>
                 <span className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-colors ${
-                  openIndex === index ? 'bg-[#FF7A00] text-white' : 'bg-gray-100 text-gray-500'
+                  openIndex === index ? "bg-[#0768C7] text-white" : "bg-[#F4F7FB] text-[#0D2547]"
                 }`}>
                   {openIndex === index ? <Minus className="w-5 h-5" /> : <Plus className="w-5 h-5" />}
                 </span>
@@ -78,11 +80,11 @@ export function PricingFAQ() {
               <div 
                 className={`transition-all duration-300 ease-in-out ${
                   openIndex === index 
-                    ? 'max-h-96 opacity-100 pb-6 px-6' 
-                    : 'max-h-0 opacity-0 px-6'
+                    ? "max-h-96 opacity-100 pb-6 px-6" 
+                    : "max-h-0 opacity-0 px-6 overflow-hidden"
                 }`}
               >
-                <p className="text-gray-600 leading-relaxed pt-2 border-t border-gray-100">
+                <p className="text-slate-600 leading-relaxed pt-3 border-t border-slate-100">
                   {faq.answer}
                 </p>
               </div>
