@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { WebDesignDevelopmentClient } from "@/components/services/WebDesignDevelopmentClient";
 
 export const metadata: Metadata = {
-  title: "Web & App Services | Elite Global Technology",
+  title: "Web & App Services",
   description:
     "Create a professional digital presence with custom websites, Online Shopping and E-Commerce platforms, custom web app development, and mobile & progressive web apps built around your business goals.",
   keywords: [
