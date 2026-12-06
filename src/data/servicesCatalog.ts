@@ -1760,10 +1760,10 @@ export const servicesCatalog: ServiceCategory[] = [
     id: "web-design-and-development",
     slug: "web-design-and-development",
     categoryNumber: "11",
-    title: "Website",
-    tagline: "Corporate websites, online shopping platforms, and conversion-focused web engineering.",
+    title: "Web & App Services",
+    tagline: "Custom websites, online shopping platforms, web applications, and mobile app experiences.",
     summary:
-      "Establish an authoritative digital presence with fast, responsive websites, full-featured Online Shopping and E-Commerce storefronts, clean UI/UX design, and dependable post-launch care.",
+      "Establish an authoritative digital presence with fast, responsive corporate websites, full-featured Online Shopping and E-Commerce storefronts, custom web applications and portals, and cross-platform mobile and progressive web apps backed by clean UI/UX design and reliable post-launch care.",
     iconName: "Globe",
     subServices: [
       {
@@ -1859,6 +1859,44 @@ export const servicesCatalog: ServiceCategory[] = [
           "Organizations with slow, non-responsive, or outdated websites",
           "Teams without an in-house web developer for routine changes",
           "Businesses wanting reliable post-launch technical stewardship",
+        ],
+      },
+      {
+        id: "web-custom-web-applications",
+        slug: "custom-web-applications",
+        title: "Custom Web Applications",
+        shortDesc: "Tailored client portals, operational dashboards, booking workflows, and API integrations.",
+        detailedOverview:
+          "Build purpose-built web applications around your internal workflows and customer journeys, from role-based portals and interactive analytics dashboards to automated booking systems and third-party API integrations.",
+        keyDeliverables: [
+          "Role-based customer, partner, and internal staff portals",
+          "Interactive operational dashboards and real-time reporting views",
+          "Custom booking, ticketing, approval, and workflow automation apps",
+          "REST and GraphQL API integrations with ERP, CRM, and payment systems",
+        ],
+        idealFor: [
+          "Businesses replacing manual spreadsheets with dedicated web tools",
+          "Service companies offering self-service portals to clients",
+          "Operations teams connecting multiple SaaS and database platforms",
+        ],
+      },
+      {
+        id: "web-mobile-progressive-web-apps",
+        slug: "mobile-progressive-web-apps",
+        title: "Mobile & Progressive Web Apps",
+        shortDesc: "Cross-platform responsive apps, offline-ready PWAs, and mobile-first app UI/UX.",
+        detailedOverview:
+          "Deliver app-like speed and convenience across iOS, Android, and desktop browsers with cross-platform mobile applications and installable Progressive Web Apps (PWAs) engineered for offline resilience, push alerts, and intuitive touch UI/UX.",
+        keyDeliverables: [
+          "Cross-platform mobile app development and responsive app shells",
+          "Installable Progressive Web Apps (PWAs) with service-worker caching",
+          "Offline-ready data synchronization and mobile push notifications",
+          "Thumb-friendly app UI/UX design, navigation gestures, and store readiness",
+        ],
+        idealFor: [
+          "Businesses launching customer-facing booking, loyalty, or shopping apps",
+          "Field teams needing reliable mobile access in low-connectivity areas",
+          "Brands seeking cross-platform mobile reach without duplicated codebases",
         ],
       },
     ],

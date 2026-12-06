@@ -33,6 +33,10 @@ import {
   Globe,
   CreditCard,
   PackageCheck,
+  Layers,
+  Database,
+  Lock,
+  Wifi,
 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 
@@ -42,7 +46,7 @@ export function WebDesignDevelopmentClient() {
   const whatWeProvide = [
     {
       title: "Online Shopping & E-Commerce Platforms",
-      featured: true,
+      featuredTag: "Online Shopping",
       icon: ShoppingCart,
       description:
         "Launch a high-converting online shopping store where customers browse products, select variants, manage carts, and complete secure checkout effortlessly.",
@@ -51,6 +55,32 @@ export function WebDesignDevelopmentClient() {
         "Seamless cart & mobile checkout flows",
         "Secure payment gateway & tax integration",
         "Order notifications & inventory tracking",
+      ],
+    },
+    {
+      title: "Custom Web Applications",
+      featuredTag: "Web Apps",
+      icon: Code2,
+      description:
+        "Build purpose-built web applications around your business operations, from role-based client portals and live dashboards to automated booking and workflow tools.",
+      bullets: [
+        "Client, partner & internal staff portals",
+        "Operational dashboards & reporting views",
+        "Booking, ticketing & approval workflows",
+        "REST/GraphQL API & ERP/CRM integrations",
+      ],
+    },
+    {
+      title: "Mobile & Progressive Web Apps",
+      featuredTag: "Mobile & PWA",
+      icon: Smartphone,
+      description:
+        "Deliver app-like speed and mobile convenience across phones, tablets, and desktops with cross-platform responsive apps and installable offline-ready PWAs.",
+      bullets: [
+        "Cross-platform responsive app interfaces",
+        "Installable offline-ready PWAs",
+        "Mobile-first app UI/UX & gesture navigation",
+        "Push alerts & background data sync",
       ],
     },
     {
@@ -66,55 +96,27 @@ export function WebDesignDevelopmentClient() {
       ],
     },
     {
-      title: "Custom UI/UX & Brand Design",
+      title: "Responsive UI/UX & Landing Pages",
       icon: Palette,
       description:
-        "Create a website that reflects your business identity and goals with clean typography, intuitive navigation, and purposeful visual hierarchy.",
+        "Create intuitive user journeys and targeted campaign landing pages with clean typography, fluid breakpoints, and clear calls to action across every screen.",
       bullets: [
-        "Modern UI/UX",
-        "Custom layouts",
-        "Brand-focused design",
-        "Clear navigation",
-        "Engaging visual elements",
-        "Conversion-focused sections",
+        "Modern UI/UX & brand-focused layouts",
+        "Conversion-focused landing funnels",
+        "Touch-optimized mobile navigation",
+        "Universal browser & device compatibility",
       ],
     },
     {
-      title: "Responsive Web Development",
-      icon: Smartphone,
-      description:
-        "Deliver a consistent experience across desktops, laptops, tablets, and smartphones with fluid breakpoints and touch-friendly menus.",
-      extraText:
-        "Every site adapts smoothly across screen sizes and modern browsers without horizontal overflow or layout shifts.",
-      bullets: [
-        "Fluid responsive breakpoints",
-        "Touch-optimized navigation",
-        "Universal device compatibility",
-        "Consistent cross-browser performance",
-      ],
-    },
-    {
-      title: "Landing Pages & Conversion Funnels",
-      icon: Rocket,
-      description:
-        "Create focused landing pages for specific services, campaigns, products, or marketing initiatives with clear messaging and calls to action.",
-      bullets: [
-        "Targeted conversion funnels",
-        "Clear call-to-action placement",
-        "Marketing campaign alignment",
-        "Fast-loading structure",
-      ],
-    },
-    {
-      title: "Website Redesign & Maintenance",
+      title: "Website & App Redesign & Maintenance",
       icon: RefreshCw,
       description:
-        "Modernize an outdated website with refreshed design, mobile responsiveness, faster performance, and ongoing post-launch technical care.",
+        "Modernize an outdated website, storefront, or legacy portal with refreshed design, mobile responsiveness, faster performance, and ongoing technical care.",
       bullets: [
         "Modern visual refresh & speed gains",
-        "Content & security updates",
-        "Bug fixes & backup support",
-        "Ongoing technical assistance",
+        "Content, security & dependency updates",
+        "Bug fixes & automated backup support",
+        "Ongoing feature & integration care",
       ],
     },
   ];
@@ -122,65 +124,65 @@ export function WebDesignDevelopmentClient() {
   const websiteFeatures = [
     {
       number: "01",
-      title: "Modern User Experience",
+      title: "Modern Web & App User Experience",
       description:
-        "We create clean and intuitive interfaces that make it easy for visitors to navigate your website and find the information they need. From page layouts to menus and interactive elements, every part of the experience is designed with usability in mind.",
+        "We design clean, intuitive interfaces that make it effortless for visitors and app users to navigate pages, browse products, and complete workflows without friction.",
       icon: Layout,
     },
     {
       number: "02",
-      title: "Mobile Responsive",
+      title: "Mobile Responsive & PWA-Ready",
       description:
-        "Your website should work just as well on a smartphone as it does on a desktop. We build responsive layouts that automatically adapt to different screen sizes, providing a consistent and easy-to-use experience across phones, tablets, laptops, and desktops.",
+        "Your website and web app should feel native on every screen. We build responsive layouts and progressive web capabilities that adapt smoothly across phones, tablets, laptops, and desktops.",
       icon: Smartphone,
     },
     {
       number: "03",
-      title: "Fast & Efficient",
+      title: "Fast & Efficient Performance",
       description:
-        "A smooth website starts with efficient development. We focus on optimized images and assets, clean implementation, and efficient page structures to help improve loading performance and provide visitors with a faster browsing experience.",
+        "Smooth digital experiences start with disciplined engineering. We optimize assets, code splitting, API calls, and caching strategies so pages and app views load rapidly.",
       icon: Zap,
     },
     {
       number: "04",
-      title: "SEO-Ready Foundation",
+      title: "SEO & Discoverability Foundation",
       description:
-        "We build websites with a clean and structured technical foundation that supports search engine visibility. This includes proper page structure, semantic HTML, metadata implementation, responsive design, and performance considerations.",
+        "We build public websites and storefronts with semantic HTML, structured metadata, clean URL architecture, and strong Core Web Vitals to support organic search visibility.",
       icon: Search,
     },
     {
       number: "05",
-      title: "Clear Calls to Action",
+      title: "Clear Calls to Action & Checkout Flows",
       description:
-        "Your website should make it clear what visitors can do next. We strategically place buttons, forms, contact sections, and service actions to help guide visitors toward meaningful actions such as contacting your business, requesting a service, or completing a purchase.",
+        "Whether capturing a B2B lead, booking an appointment, or completing an online purchase, we structure buttons, forms, and checkout steps to guide users toward action.",
       icon: MousePointerClick,
     },
     {
       number: "06",
-      title: "Scalable",
+      title: "Scalable Architecture & API Integrations",
       description:
-        "Your website should be able to grow alongside your business. We structure websites so that new pages, services, product catalogs, integrations, and other functionality can be added as your requirements evolve.",
+        "Your digital platform should grow alongside your operations. We architect modular frontends, databases, and API integrations so new catalogs, portals, and mobile features can be added cleanly.",
       icon: TrendingUp,
     },
     {
       number: "07",
-      title: "Secure & Reliable",
+      title: "Secure, Authenticated & Reliable",
       description:
-        "We follow reliable development practices and consider security throughout the website development process. Depending on the project, this includes secure configurations, form protection, software updates, backups, and ongoing technical maintenance.",
+        "We apply secure coding practices across websites and applications, including role-based authentication, protected forms, HTTPS/SSL configurations, dependency hygiene, and reliable backups.",
       icon: ShieldCheck,
     },
     {
       number: "08",
-      title: "Cross-Browser Compatible",
+      title: "Cross-Browser & Cross-Device Tested",
       description:
-        "Your website should provide a consistent experience across commonly used browsers. We test key website functionality and layouts to help ensure pages, navigation, forms, and interactive elements work as expected.",
+        "Your website, store, and application interfaces should perform consistently everywhere. We verify layouts, interactive states, forms, and checkout flows across major browsers and viewports.",
       icon: Globe,
     },
     {
       number: "09",
-      title: "Easy to Maintain",
+      title: "Easy to Maintain & Extend",
       description:
-        "We aim to build websites that are easier to update and maintain over time. Whether you need new content, additional pages, product updates, or new functionality, the website is engineered with future changes in mind.",
+        "We engineer clean, well-structured codebases so updating content, expanding product lines, refining app workflows, or shipping new releases stays predictable over time.",
       icon: Wrench,
     },
   ];
@@ -195,39 +197,40 @@ export function WebDesignDevelopmentClient() {
       image: "/images/services/web_design_ecommerce.webp",
     },
     {
+      title: "Custom Web & Mobile App Solutions",
+      badge: "Web & Mobile",
+      description:
+        "Interactive client portals, operational dashboards, booking workflows, API integrations, and cross-platform progressive web apps.",
+      icon: Code2,
+      image: "/images/services/web_design_webapp.webp",
+    },
+    {
       title: "Corporate Websites",
       description:
-        "Professional websites for companies looking to establish a strong digital presence.",
+        "Professional websites for companies looking to establish a strong, authoritative digital presence.",
       icon: Building2,
       image: "/images/services/web_design_corporate.webp",
     },
     {
-      title: "Service-Based Websites",
+      title: "Service-Based Platforms",
       description:
-        "Showcase your services, expertise, solutions, and business information clearly.",
+        "Showcase your services, expertise, booking flows, and business information clearly.",
       icon: Briefcase,
       image: "/images/services/web_design_service.webp",
     },
     {
       title: "Portfolio Websites",
       description:
-        "Present your work, projects, skills, and professional experience.",
+        "Present your work, projects, case studies, and professional experience.",
       icon: FolderGit2,
       image: "/images/services/web_design_portfolio.webp",
     },
     {
-      title: "Landing Pages",
+      title: "Landing Pages & Funnels",
       description:
-        "Focused pages designed around a particular service, product, campaign, or business objective.",
+        "Focused pages designed around a particular service, product launch, campaign, or business objective.",
       icon: Rocket,
       image: "/images/services/web_design_landing.webp",
-    },
-    {
-      title: "Custom Web Applications",
-      description:
-        "Interactive web solutions developed around specific business processes and requirements.",
-      icon: Code2,
-      image: "/images/services/web_design_webapp.webp",
     },
   ];
 
@@ -656,20 +659,21 @@ export function WebDesignDevelopmentClient() {
             className="max-w-4xl text-left"
           >
             <p className="text-xs font-bold uppercase tracking-widest text-[#0768C7] mb-5">
-              Category 11 | Website &amp; Online Shopping
+              Category 11 | Web &amp; App Services
             </p>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] text-[#0D2547] mb-6">
               Everything Your Business Needs to{" "}
               <span className="text-[#0768C7]">
-                Build a Better Website &amp; Online Store
+                Build Websites, Online Stores &amp; Custom Apps
               </span>
             </h1>
 
             <p className="text-lg md:text-xl text-slate-700 max-w-2xl leading-relaxed mb-10 font-normal">
-              Create an authoritative digital presence with corporate websites,
-              full-featured Online Shopping and E-Commerce storefronts, responsive
-              UI/UX design, and reliable post-launch engineering.
+              Create an authoritative digital presence with custom business
+              websites, full-featured Online Shopping and E-Commerce storefronts,
+              custom web applications and portals, and cross-platform mobile and
+              progressive web apps.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-start gap-4">
@@ -704,7 +708,7 @@ export function WebDesignDevelopmentClient() {
             <div className="relative w-full h-[260px] md:h-[440px]">
               <Image
                 src="/images/web_design_overview.webp"
-                alt="Website Design & Development Overview"
+                alt="Web & App Services Overview"
                 fill
                 className="object-contain object-bottom"
                 priority
@@ -716,31 +720,30 @@ export function WebDesignDevelopmentClient() {
         <div className="bg-[#F4F7FB] border-y border-slate-200 relative z-0 pt-24 md:pt-36 pb-20 px-6 text-center">
           <div className="max-w-4xl mx-auto flex flex-col items-center">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#0D2547]">
-              A Website Built Around{" "}
+              Websites &amp; Custom Apps Built Around{" "}
               <span className="text-[#0768C7]">Your Business &amp; Customers</span>
             </h2>
 
             <div className="space-y-5 text-slate-700 text-lg leading-relaxed mt-8 max-w-3xl mx-auto text-left md:text-center">
               <p>
-                Your website is more than an online brochure. It is where
-                customers learn about your company, browse your products or
-                services, and decide whether to inquire or complete an online
-                purchase.
+                Your digital presence is more than an online brochure. It is
+                where customers discover your company, shop your catalog, book
+                services, and interact with your portals and mobile experiences.
               </p>
               <p>
                 At Elite Global IT Services, we combine clean UI/UX design with
-                dependable web engineering to deliver fast, mobile-ready
-                business websites, Online Shopping platforms, and conversion-focused
-                landing pages tailored to your requirements.
+                full-stack web and app engineering to deliver corporate websites,
+                Online Shopping platforms, custom web applications, and
+                mobile-ready progressive web apps tailored to your workflows.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2B. ONLINE SHOPPING & E-COMMERCE SPOTLIGHT */}
+      {/* 2B. ONLINE SHOPPING & CUSTOM WEB / MOBILE APPS SPOTLIGHT */}
       <section className="py-16 bg-white border-b border-slate-200">
-        <div className="container mx-auto px-6 md:px-12 lg:px-24">
+        <div className="container mx-auto px-6 md:px-12 lg:px-24 space-y-8">
           <div className="rounded-3xl bg-[#F4F7FB] border border-slate-200 p-8 md:p-12">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-7 space-y-4">
@@ -822,6 +825,88 @@ export function WebDesignDevelopmentClient() {
               </div>
             </div>
           </div>
+
+          <div className="rounded-3xl bg-[#F4F7FB] border border-slate-200 p-8 md:p-12">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div className="lg:col-span-7 space-y-4">
+                <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#0768C7]">
+                  <Code2 className="w-3.5 h-3.5" /> Custom Web &amp; Mobile Apps
+                </p>
+                <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0D2547] leading-tight">
+                  Custom Web Applications &amp;{" "}
+                  <span className="text-[#0768C7]">Mobile / PWA Solutions</span>
+                </h2>
+                <p className="text-slate-700 text-base md:text-lg leading-relaxed">
+                  Replace manual spreadsheets and fragmented tools with bespoke
+                  client portals, operational dashboards, booking and workflow
+                  apps, API integrations, and offline-ready mobile experiences.
+                </p>
+                <div className="flex flex-wrap gap-3 pt-2">
+                  <Button
+                    className="rounded-full bg-[#0768C7] hover:bg-[#0553A1] text-white"
+                    asChild
+                  >
+                    <Link
+                      href="/book?category=web-design-and-development&service=custom-web-applications"
+                      className="inline-flex items-center gap-2"
+                    >
+                      Scope a Web or Mobile App <ArrowRight className="w-4 h-4" />
+                    </Link>
+                  </Button>
+                  <Button
+                    variant="outline"
+                    className="rounded-full border-slate-300 bg-white text-[#0D2547] hover:border-[#0768C7]"
+                    asChild
+                  >
+                    <Link href="/contact">Discuss App Architecture</Link>
+                  </Button>
+                </div>
+              </div>
+
+              <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {[
+                  {
+                    icon: Layers,
+                    title: "Portals & Dashboards",
+                    text: "Role-based client, partner, and staff portals with live views.",
+                  },
+                  {
+                    icon: Database,
+                    title: "Workflow & API Sync",
+                    text: "Booking flows, approvals, and ERP, CRM, or payment APIs.",
+                  },
+                  {
+                    icon: Wifi,
+                    title: "Offline-Ready PWAs",
+                    text: "Installable progressive web apps with service-worker caching.",
+                  },
+                  {
+                    icon: Lock,
+                    title: "Secure Auth & Access",
+                    text: "Encrypted sessions, access roles, and reliable data handling.",
+                  },
+                ].map((item, idx) => {
+                  const IconItem = item.icon;
+                  return (
+                    <div
+                      key={idx}
+                      className="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs"
+                    >
+                      <div className="w-9 h-9 rounded-xl bg-[#E8F2FC] flex items-center justify-center mb-3">
+                        <IconItem className="w-4 h-4 text-[#0768C7]" />
+                      </div>
+                      <h3 className="text-sm font-bold text-[#0D2547] mb-1">
+                        {item.title}
+                      </h3>
+                      <p className="text-xs text-slate-600 leading-relaxed">
+                        {item.text}
+                      </p>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -830,7 +915,7 @@ export function WebDesignDevelopmentClient() {
         <div className="container mx-auto px-6 md:px-12 lg:px-24">
           <div className="text-center max-w-4xl mx-auto mb-16">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#0D2547]">
-              Complete Website Solutions,{" "}
+              Complete Web &amp; App Solutions,{" "}
               <span className="text-[#0768C7]">All in One Place</span>
             </h2>
           </div>
@@ -848,9 +933,9 @@ export function WebDesignDevelopmentClient() {
                       <div className="w-12 h-12 rounded-xl bg-[#E8F2FC] border border-[#0768C7]/20 flex items-center justify-center">
                         <IconComp className="w-6 h-6 text-[#0768C7]" />
                       </div>
-                      {feature.featured && (
+                      {feature.featuredTag && (
                         <span className="px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wide bg-[#E8F2FC] text-[#0768C7] border border-[#0768C7]/25">
-                          Online Shopping
+                          {feature.featuredTag}
                         </span>
                       )}
                     </div>
@@ -861,11 +946,6 @@ export function WebDesignDevelopmentClient() {
                     <p className="text-sm text-slate-600 mb-6 leading-relaxed">
                       {feature.description}
                     </p>
-                    {feature.extraText && (
-                      <p className="text-xs text-slate-600 mb-4 bg-white p-3 rounded-lg border border-slate-200 leading-relaxed">
-                        {feature.extraText}
-                      </p>
-                    )}
                     {feature.bullets && feature.bullets.length > 0 && (
                       <ul className="space-y-2.5 pt-4 border-t border-slate-200">
                         {feature.bullets.map((item, i) => (
@@ -887,7 +967,7 @@ export function WebDesignDevelopmentClient() {
         </div>
       </section>
 
-      {/* 4. WEBSITE FEATURES SECTION */}
+      {/* 4. WEBSITE & APP FEATURES SECTION */}
       <section className="py-24 bg-white text-[#0D2547] border-t border-slate-200 relative z-20">
         <div className="container mx-auto px-6 md:px-12 lg:px-24">
           <div className="text-center mb-16 max-w-4xl mx-auto">
@@ -898,9 +978,9 @@ export function WebDesignDevelopmentClient() {
               </span>
             </h2>
             <p className="text-lg md:text-xl text-slate-600 leading-relaxed font-normal">
-              We combine clean design, reliable engineering, and practical
-              functionality to create websites and online stores that perform
-              smoothly for both businesses and their customers.
+              We combine clean UI/UX design, reliable full-stack engineering,
+              and practical functionality to create websites, online stores,
+              custom web applications, and mobile apps that perform smoothly.
             </p>
           </div>
 
@@ -943,7 +1023,7 @@ export function WebDesignDevelopmentClient() {
         <div className="container mx-auto px-6 md:px-12 lg:px-24">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#0D2547]">
-              Web Solutions for{" "}
+              Web &amp; App Solutions for{" "}
               <span className="text-[#0768C7]">Every Business Need</span>
             </h2>
           </div>
@@ -994,16 +1074,17 @@ export function WebDesignDevelopmentClient() {
         <div className="container mx-auto px-6 md:px-12 lg:px-24">
           <div className="mb-16 md:mb-24 text-center flex flex-col items-center">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#0D2547]">
-              Our Website Development Process
+              Our Web &amp; App Development Process
               <br />
               <span className="text-[#0768C7]">From Idea to Launch</span>
             </h2>
             <p className="mt-6 text-lg text-slate-600 max-w-4xl leading-relaxed text-center mx-auto">
-              A successful website starts with a clear understanding of your
-              business and ends with a reliable digital experience for your
-              customers. Our development process takes your project through
-              structured stages, from initial discovery and planning to design,
-              development, testing, launch, and ongoing support.
+              A successful website or application starts with a clear
+              understanding of your business and ends with a reliable digital
+              experience for your users. Our development process takes your
+              project through structured stages, from discovery and architecture
+              to UI/UX design, full-stack engineering, QA testing, launch, and
+              ongoing support.
             </p>
           </div>
 
@@ -1143,12 +1224,13 @@ export function WebDesignDevelopmentClient() {
         <div className="container mx-auto px-6 md:px-12 lg:px-24">
           <div className="rounded-3xl bg-[#F4F7FB] border border-slate-200 p-10 md:p-16 text-center">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#0D2547]">
-              Ready to Build Your Digital Presence?
+              Ready to Build Your Website, Store, or Custom App?
             </h2>
             <p className="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto mb-9 leading-relaxed mt-4">
               Whether you are launching a corporate website, opening an Online
-              Shopping storefront, or upgrading an existing site, our team is
-              ready to scope and deliver your project.
+              Shopping storefront, building a custom web portal, or shipping a
+              mobile and progressive web app, our team is ready to scope and
+              deliver your project.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <Button

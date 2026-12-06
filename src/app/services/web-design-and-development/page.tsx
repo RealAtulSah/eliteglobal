@@ -2,23 +2,28 @@ import type { Metadata } from "next";
 import { WebDesignDevelopmentClient } from "@/components/services/WebDesignDevelopmentClient";
 
 export const metadata: Metadata = {
-  title: "Website Design & Development | Elite Global Technology",
+  title: "Web & App Services | Elite Global Technology",
   description:
-    "Create a professional digital presence with modern website design, responsive development, and reliable technical solutions built around your business goals.",
+    "Create a professional digital presence with custom websites, Online Shopping and E-Commerce platforms, custom web app development, and mobile & progressive web apps built around your business goals.",
   keywords: [
-    "Website Design",
-    "Web Development",
-    "Responsive Websites",
+    "Web & App Services",
+    "Web App Development",
+    "Mobile Apps",
+    "Progressive Web Apps",
+    "Custom Websites",
+    "Online Shopping",
     "E-Commerce Websites",
+    "Website Design",
+    "Responsive UI/UX",
     "Website Redesign",
     "Business Websites",
     "Landing Pages",
     "Elite Global",
   ],
   openGraph: {
-    title: "Website Design & Development | Elite Global Technology",
+    title: "Web & App Services | Elite Global Technology",
     description:
-      "Create a professional digital presence with modern website design, responsive development, and reliable technical solutions built around your business goals.",
+      "Create a professional digital presence with custom websites, Online Shopping and E-Commerce platforms, custom web app development, and mobile & progressive web apps built around your business goals.",
     url: "https://eliteglobal-flax.vercel.app/services/web-design-and-development",
     siteName: "Elite Global Technology",
     type: "website",
