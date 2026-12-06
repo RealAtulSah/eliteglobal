@@ -635,7 +635,7 @@ export function WebDesignDevelopmentClient() {
   return (
     <div className="w-full max-w-[100vw] overflow-x-clip bg-white text-[#0D2547]">
       {/* 1. HERO SECTION (White Light Theme) */}
-      <section className="relative pt-28 pb-16 md:pt-40 md:pb-24 flex flex-col items-center justify-center overflow-hidden bg-[#F4F7FB] border-b border-slate-200 text-[#0D2547]">
+      <section className="relative pt-24 pb-12 md:pt-36 md:pb-24 flex flex-col items-center justify-center overflow-hidden bg-[#F4F7FB] border-b border-slate-200 text-[#0D2547]">
         <video
           autoPlay
           loop
@@ -651,49 +651,49 @@ export function WebDesignDevelopmentClient() {
           />
         </video>
 
-        <div className="container relative z-10 mx-auto px-6 md:px-12 lg:px-24">
+        <div className="container relative z-10 mx-auto px-4 sm:px-6 md:px-12 lg:px-24">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
             className="max-w-4xl text-left"
           >
-            <p className="text-xs font-bold uppercase tracking-widest text-[#0768C7] mb-5">
+            <p className="text-xs font-bold uppercase tracking-widest text-[#0768C7] mb-4 sm:mb-5">
               Category 11 | Web &amp; App Services
             </p>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] text-[#0D2547] mb-6">
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] text-[#0D2547] mb-5 sm:mb-6">
               Everything Your Business Needs to{" "}
               <span className="text-[#0768C7]">
                 Build Websites, Online Stores &amp; Custom Apps
               </span>
             </h1>
 
-            <p className="text-lg md:text-xl text-slate-700 max-w-2xl leading-relaxed mb-10 font-normal">
+            <p className="text-base sm:text-lg md:text-xl text-slate-700 max-w-2xl leading-relaxed mb-8 sm:mb-10 font-normal text-left">
               Create an authoritative digital presence with custom business
               websites, full-featured Online Shopping and E-Commerce storefronts,
               custom web applications and portals, and cross-platform mobile and
               progressive web apps.
             </p>
 
-            <div className="flex flex-col sm:flex-row items-center justify-start gap-4">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-start gap-3 sm:gap-4">
               <Button
                 size="lg"
-                className="rounded-full font-semibold px-8 bg-[#0768C7] hover:bg-[#0553A1] text-white"
+                className="w-full sm:w-auto min-h-[48px] h-auto py-3 px-6 sm:px-8 rounded-full font-semibold bg-[#0768C7] hover:bg-[#0553A1] text-white whitespace-normal text-center"
                 asChild
               >
-                <Link href="/book?category=web-design-and-development" className="flex items-center gap-2">
-                  Start Your Project <ArrowRight className="w-4 h-4" />
+                <Link href="/book?category=web-design-and-development" className="inline-flex items-center justify-center gap-2">
+                  Start Your Project <ArrowRight className="w-4 h-4 shrink-0" />
                 </Link>
               </Button>
               <Button
                 size="lg"
                 variant="outline"
-                className="rounded-full font-semibold px-8 border-slate-300 bg-white text-[#0D2547] hover:bg-[#F4F7FB]"
+                className="w-full sm:w-auto min-h-[48px] h-auto py-3 px-6 sm:px-8 rounded-full font-semibold border-slate-300 bg-white text-[#0D2547] hover:bg-[#F4F7FB] whitespace-normal text-center"
                 asChild
               >
-                <Link href="/contact" className="flex items-center gap-2">
-                  Talk to an Expert <ArrowRight className="w-4 h-4" />
+                <Link href="/contact" className="inline-flex items-center justify-center gap-2">
+                  Talk to an Expert <ArrowRight className="w-4 h-4 shrink-0" />
                 </Link>
               </Button>
             </div>
@@ -702,10 +702,10 @@ export function WebDesignDevelopmentClient() {
       </section>
 
       {/* 2. OVERVIEW SECTION */}
-      <section className="relative overflow-hidden bg-white pt-10 mt-0 z-20">
-        <div className="container relative z-10 mx-auto px-4 flex justify-center mb-[-72px] md:mb-[-110px]">
+      <section className="relative overflow-hidden bg-white pt-6 sm:pt-10 mt-0 z-20">
+        <div className="container relative z-10 mx-auto px-4 flex justify-center mb-[-48px] sm:mb-[-72px] md:mb-[-110px]">
           <div className="w-full max-w-4xl">
-            <div className="relative w-full h-[260px] md:h-[440px]">
+            <div className="relative w-full h-[200px] sm:h-[260px] md:h-[440px]">
               <Image
                 src="/images/web_design_overview.webp"
                 alt="Web & App Services Overview"
@@ -717,14 +717,14 @@ export function WebDesignDevelopmentClient() {
           </div>
         </div>
 
-        <div className="bg-[#F4F7FB] border-y border-slate-200 relative z-0 pt-24 md:pt-36 pb-20 px-6 text-center">
-          <div className="max-w-4xl mx-auto flex flex-col items-center">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#0D2547]">
+        <div className="bg-[#F4F7FB] border-y border-slate-200 relative z-0 pt-16 sm:pt-24 md:pt-36 pb-12 md:pb-20 px-4 sm:px-6 text-left md:text-center">
+          <div className="max-w-4xl mx-auto flex flex-col md:items-center">
+            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#0D2547]">
               Websites &amp; Custom Apps Built Around{" "}
               <span className="text-[#0768C7]">Your Business &amp; Customers</span>
             </h2>
 
-            <div className="space-y-5 text-slate-700 text-lg leading-relaxed mt-8 max-w-3xl mx-auto text-left md:text-center">
+            <div className="space-y-4 sm:space-y-5 text-slate-700 text-base sm:text-lg leading-relaxed mt-6 sm:mt-8 max-w-3xl mx-auto text-left md:text-center">
               <p>
                 Your digital presence is more than an online brochure. It is
                 where customers discover your company, shop your catalog, book
@@ -742,15 +742,15 @@ export function WebDesignDevelopmentClient() {
       </section>
 
       {/* 2B. ONLINE SHOPPING & CUSTOM WEB / MOBILE APPS SPOTLIGHT */}
-      <section className="py-16 bg-white border-b border-slate-200">
-        <div className="container mx-auto px-6 md:px-12 lg:px-24 space-y-8">
-          <div className="rounded-3xl bg-[#F4F7FB] border border-slate-200 p-8 md:p-12">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <section className="py-12 md:py-20 bg-white border-b border-slate-200">
+        <div className="container mx-auto px-4 sm:px-6 md:px-12 lg:px-24 space-y-6 md:space-y-8">
+          <div className="rounded-2xl sm:rounded-3xl bg-[#F4F7FB] border border-slate-200 p-5 sm:p-8 md:p-12">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
               <div className="lg:col-span-7 space-y-4">
                 <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#0768C7]">
-                  <ShoppingBag className="w-3.5 h-3.5" /> Online Shopping &amp; E-Commerce
+                  <ShoppingBag className="w-3.5 h-3.5 shrink-0" /> Online Shopping &amp; E-Commerce
                 </p>
-                <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0D2547] leading-tight">
+                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#0D2547] leading-tight">
                   Online Shopping &amp;{" "}
                   <span className="text-[#0768C7]">E-Commerce Storefronts</span>
                 </h2>
@@ -759,24 +759,26 @@ export function WebDesignDevelopmentClient() {
                   built for effortless browsing, fast mobile shopping, secure
                   online payments, and dependable order management.
                 </p>
-                <div className="flex flex-wrap gap-3 pt-2">
+                <div className="flex flex-col sm:flex-row flex-wrap gap-3 pt-2">
                   <Button
-                    className="rounded-full bg-[#0768C7] hover:bg-[#0553A1] text-white"
+                    className="w-full sm:w-auto min-h-[48px] h-auto py-3 px-6 rounded-full bg-[#0768C7] hover:bg-[#0553A1] text-white whitespace-normal text-center"
                     asChild
                   >
                     <Link
                       href="/book?category=web-design-and-development&service=online-shopping-ecommerce-platforms"
-                      className="inline-flex items-center gap-2"
+                      className="inline-flex items-center justify-center gap-2"
                     >
-                      Launch an Online Store <ArrowRight className="w-4 h-4" />
+                      Launch an Online Store <ArrowRight className="w-4 h-4 shrink-0" />
                     </Link>
                   </Button>
                   <Button
                     variant="outline"
-                    className="rounded-full border-slate-300 bg-white text-[#0D2547] hover:border-[#0768C7]"
+                    className="w-full sm:w-auto min-h-[48px] h-auto py-3 px-6 rounded-full border-slate-300 bg-white text-[#0D2547] hover:border-[#0768C7] whitespace-normal text-center"
                     asChild
                   >
-                    <Link href="/contact">Discuss Store Requirements</Link>
+                    <Link href="/contact" className="inline-flex items-center justify-center">
+                      Discuss Store Requirements
+                    </Link>
                   </Button>
                 </div>
               </div>
@@ -826,13 +828,13 @@ export function WebDesignDevelopmentClient() {
             </div>
           </div>
 
-          <div className="rounded-3xl bg-[#F4F7FB] border border-slate-200 p-8 md:p-12">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="rounded-2xl sm:rounded-3xl bg-[#F4F7FB] border border-slate-200 p-5 sm:p-8 md:p-12">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
               <div className="lg:col-span-7 space-y-4">
                 <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#0768C7]">
-                  <Code2 className="w-3.5 h-3.5" /> Custom Web &amp; Mobile Apps
+                  <Code2 className="w-3.5 h-3.5 shrink-0" /> Custom Web &amp; Mobile Apps
                 </p>
-                <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0D2547] leading-tight">
+                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#0D2547] leading-tight">
                   Custom Web Applications &amp;{" "}
                   <span className="text-[#0768C7]">Mobile / PWA Solutions</span>
                 </h2>
@@ -841,24 +843,26 @@ export function WebDesignDevelopmentClient() {
                   client portals, operational dashboards, booking and workflow
                   apps, API integrations, and offline-ready mobile experiences.
                 </p>
-                <div className="flex flex-wrap gap-3 pt-2">
+                <div className="flex flex-col sm:flex-row flex-wrap gap-3 pt-2">
                   <Button
-                    className="rounded-full bg-[#0768C7] hover:bg-[#0553A1] text-white"
+                    className="w-full sm:w-auto min-h-[48px] h-auto py-3 px-6 rounded-full bg-[#0768C7] hover:bg-[#0553A1] text-white whitespace-normal text-center"
                     asChild
                   >
                     <Link
                       href="/book?category=web-design-and-development&service=custom-web-applications"
-                      className="inline-flex items-center gap-2"
+                      className="inline-flex items-center justify-center gap-2"
                     >
-                      Scope a Web or Mobile App <ArrowRight className="w-4 h-4" />
+                      Scope a Web or Mobile App <ArrowRight className="w-4 h-4 shrink-0" />
                     </Link>
                   </Button>
                   <Button
                     variant="outline"
-                    className="rounded-full border-slate-300 bg-white text-[#0D2547] hover:border-[#0768C7]"
+                    className="w-full sm:w-auto min-h-[48px] h-auto py-3 px-6 rounded-full border-slate-300 bg-white text-[#0D2547] hover:border-[#0768C7] whitespace-normal text-center"
                     asChild
                   >
-                    <Link href="/contact">Discuss App Architecture</Link>
+                    <Link href="/contact" className="inline-flex items-center justify-center">
+                      Discuss App Architecture
+                    </Link>
                   </Button>
                 </div>
               </div>
@@ -911,25 +915,25 @@ export function WebDesignDevelopmentClient() {
       </section>
 
       {/* 3. WHAT WE PROVIDE SECTION */}
-      <section className="py-24 bg-white text-[#0D2547] relative z-20">
-        <div className="container mx-auto px-6 md:px-12 lg:px-24">
-          <div className="text-center max-w-4xl mx-auto mb-16">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#0D2547]">
+      <section className="py-12 md:py-20 bg-white text-[#0D2547] relative z-20">
+        <div className="container mx-auto px-4 sm:px-6 md:px-12 lg:px-24">
+          <div className="text-left md:text-center max-w-4xl mx-auto mb-10 md:mb-16">
+            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#0D2547]">
               Complete Web &amp; App Solutions,{" "}
               <span className="text-[#0768C7]">All in One Place</span>
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8">
             {whatWeProvide.map((feature, idx) => {
               const IconComp = feature.icon;
               return (
                 <div
                   key={idx}
-                  className="group rounded-2xl border border-slate-200 bg-[#F4F7FB] hover:border-[#0768C7]/40 transition-colors duration-200 p-8 flex flex-col justify-between"
+                  className="group rounded-2xl border border-slate-200 bg-[#F4F7FB] hover:border-[#0768C7]/40 transition-colors duration-200 p-5 sm:p-8 flex flex-col justify-between"
                 >
                   <div>
-                    <div className="flex items-start justify-between gap-3 mb-6">
+                    <div className="flex items-start justify-between gap-3 mb-5 sm:mb-6">
                       <div className="w-12 h-12 rounded-xl bg-[#E8F2FC] border border-[#0768C7]/20 flex items-center justify-center">
                         <IconComp className="w-6 h-6 text-[#0768C7]" />
                       </div>
@@ -940,10 +944,10 @@ export function WebDesignDevelopmentClient() {
                       )}
                     </div>
 
-                    <h3 className="text-xl font-bold text-[#0D2547] mb-3">
+                    <h3 className="text-lg sm:text-xl font-bold text-[#0D2547] mb-3">
                       {feature.title}
                     </h3>
-                    <p className="text-sm text-slate-600 mb-6 leading-relaxed">
+                    <p className="text-sm text-slate-600 mb-5 sm:mb-6 leading-relaxed">
                       {feature.description}
                     </p>
                     {feature.bullets && feature.bullets.length > 0 && (
@@ -968,16 +972,16 @@ export function WebDesignDevelopmentClient() {
       </section>
 
       {/* 4. WEBSITE & APP FEATURES SECTION */}
-      <section className="py-24 bg-white text-[#0D2547] border-t border-slate-200 relative z-20">
-        <div className="container mx-auto px-6 md:px-12 lg:px-24">
-          <div className="text-center mb-16 max-w-4xl mx-auto">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#0D2547] mb-6">
+      <section className="py-12 md:py-20 bg-white text-[#0D2547] border-t border-slate-200 relative z-20">
+        <div className="container mx-auto px-4 sm:px-6 md:px-12 lg:px-24">
+          <div className="text-left md:text-center mb-10 md:mb-16 max-w-4xl mx-auto">
+            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#0D2547] mb-4 sm:mb-6">
               Designed to Look Better.{" "}
-              <span className="text-[#0768C7] inline-block">
+              <span className="text-[#0768C7]">
                 Built to Work Better.
               </span>
             </h2>
-            <p className="text-lg md:text-xl text-slate-600 leading-relaxed font-normal">
+            <p className="text-base sm:text-lg md:text-xl text-slate-600 leading-relaxed font-normal">
               We combine clean UI/UX design, reliable full-stack engineering,
               and practical functionality to create websites, online stores,
               custom web applications, and mobile apps that perform smoothly.
@@ -991,10 +995,10 @@ export function WebDesignDevelopmentClient() {
               return (
                 <div
                   key={idx}
-                  className="flex flex-col md:flex-row items-start md:items-center py-9 border-b border-slate-200 gap-6 md:gap-12"
+                  className="flex flex-col md:flex-row items-start md:items-center py-7 md:py-9 border-b border-slate-200 gap-4 md:gap-12"
                 >
-                  <div className="shrink-0 w-20 flex justify-start md:justify-center">
-                    <span className="text-4xl md:text-5xl font-extrabold text-[#0768C7]/25 select-none">
+                  <div className="shrink-0 w-16 md:w-20 flex justify-start md:justify-center">
+                    <span className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#0768C7]/25 select-none">
                       {feature.number}
                     </span>
                   </div>
@@ -1019,16 +1023,16 @@ export function WebDesignDevelopmentClient() {
       </section>
 
       {/* 5. WHAT WE CAN BUILD SECTION */}
-      <section className="py-24 bg-[#F4F7FB] text-[#0D2547] border-t border-slate-200 relative z-20">
-        <div className="container mx-auto px-6 md:px-12 lg:px-24">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#0D2547]">
+      <section className="py-12 md:py-20 bg-[#F4F7FB] text-[#0D2547] border-t border-slate-200 relative z-20">
+        <div className="container mx-auto px-4 sm:px-6 md:px-12 lg:px-24">
+          <div className="text-left md:text-center max-w-3xl mx-auto mb-10 md:mb-16">
+            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#0D2547]">
               Web &amp; App Solutions for{" "}
               <span className="text-[#0768C7]">Every Business Need</span>
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8">
             {whatWeCanBuild.map((item, idx) => {
               const IconComp = item.icon;
               return (
@@ -1049,12 +1053,12 @@ export function WebDesignDevelopmentClient() {
                       </span>
                     )}
                   </div>
-                  <div className="p-7 flex-1 flex flex-col justify-between">
+                  <div className="p-5 sm:p-7 flex-1 flex flex-col justify-between">
                     <div>
-                      <div className="w-11 h-11 rounded-xl bg-[#E8F2FC] text-[#0768C7] border border-[#0768C7]/20 flex items-center justify-center mb-5">
+                      <div className="w-11 h-11 rounded-xl bg-[#E8F2FC] text-[#0768C7] border border-[#0768C7]/20 flex items-center justify-center mb-4 sm:mb-5">
                         <IconComp className="w-5 h-5" />
                       </div>
-                      <h3 className="text-xl font-bold text-[#0D2547] mb-3">
+                      <h3 className="text-lg sm:text-xl font-bold text-[#0D2547] mb-2.5 sm:mb-3">
                         {item.title}
                       </h3>
                       <p className="text-slate-600 leading-relaxed text-sm md:text-base">
@@ -1070,15 +1074,15 @@ export function WebDesignDevelopmentClient() {
       </section>
 
       {/* 6. OUR WEBSITE DEVELOPMENT PROCESS */}
-      <section className="relative w-full bg-white text-[#0D2547] z-10 py-24 border-t border-slate-200">
-        <div className="container mx-auto px-6 md:px-12 lg:px-24">
-          <div className="mb-16 md:mb-24 text-center flex flex-col items-center">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#0D2547]">
+      <section className="relative w-full bg-white text-[#0D2547] z-10 py-12 md:py-20 border-t border-slate-200">
+        <div className="container mx-auto px-4 sm:px-6 md:px-12 lg:px-24">
+          <div className="mb-10 md:mb-20 text-left md:text-center flex flex-col md:items-center">
+            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#0D2547]">
               Our Web &amp; App Development Process
               <br />
               <span className="text-[#0768C7]">From Idea to Launch</span>
             </h2>
-            <p className="mt-6 text-lg text-slate-600 max-w-4xl leading-relaxed text-center mx-auto">
+            <p className="mt-4 sm:mt-6 text-base sm:text-lg text-slate-600 max-w-4xl leading-relaxed text-left md:text-center mx-auto">
               A successful website or application starts with a clear
               understanding of your business and ends with a reliable digital
               experience for your users. Our development process takes your
@@ -1088,15 +1092,15 @@ export function WebDesignDevelopmentClient() {
             </p>
           </div>
 
-          <div className="flex flex-col lg:flex-row gap-12 lg:gap-20 relative">
+          <div className="flex flex-col lg:flex-row gap-10 lg:gap-20 relative">
             <div className="lg:w-1/3 hidden lg:block">
-              <div className="sticky top-32">
+              <div className="lg:sticky lg:top-28">
                 <div className="space-y-4 relative ml-4">
                   {developmentProcess.map((step, idx) => (
                     <button
                       key={idx}
                       type="button"
-                      className="w-full flex items-center gap-4 cursor-pointer group py-2 relative text-left"
+                      className="w-full min-h-[44px] flex items-center gap-4 cursor-pointer group py-2 relative text-left"
                       onClick={() => {
                         const el = document.getElementById(
                           `process-step-${idx}`
@@ -1145,24 +1149,24 @@ export function WebDesignDevelopmentClient() {
                   id={`process-step-${idx}`}
                   onViewportEnter={() => setActiveStep(idx)}
                   viewport={{ margin: "-40% 0px -40% 0px" }}
-                  className="flex flex-col pb-16"
+                  className="flex flex-col pb-10 md:pb-16"
                 >
-                  {idx > 0 && <hr className="w-full border-slate-200 mb-14" />}
+                  {idx > 0 && <hr className="w-full border-slate-200 mb-8 md:mb-14" />}
 
-                  <div className="flex-1 flex gap-6 items-start">
-                    <span className="text-4xl md:text-5xl font-extrabold text-[#0768C7]/25 leading-none shrink-0 select-none pt-1">
+                  <div className="flex-1 flex gap-4 sm:gap-6 items-start">
+                    <span className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#0768C7]/25 leading-none shrink-0 select-none pt-1">
                       {step.number}
                     </span>
-                    <div className="flex flex-col gap-2">
-                      <h3 className="text-2xl font-bold text-[#0D2547] mb-1 leading-snug">
+                    <div className="flex flex-col gap-2 min-w-0">
+                      <h3 className="text-xl sm:text-2xl font-bold text-[#0D2547] mb-1 leading-snug">
                         {step.title}
                       </h3>
                       {step.subtitle && (
-                        <h4 className="text-lg font-semibold text-[#0768C7] mb-3">
+                        <h4 className="text-base sm:text-lg font-semibold text-[#0768C7] mb-2 sm:mb-3">
                           {step.subtitle}
                         </h4>
                       )}
-                      <div className="text-base text-slate-600 leading-relaxed">
+                      <div className="text-sm sm:text-base text-slate-600 leading-relaxed">
                         {step.content}
                       </div>
                     </div>
@@ -1175,29 +1179,29 @@ export function WebDesignDevelopmentClient() {
       </section>
 
       {/* 7. WEBSITE REDESIGN SECTION */}
-      <section className="relative w-full bg-[#F4F7FB] text-[#0D2547] border-t border-slate-200 py-20">
-        <div className="container mx-auto px-6 md:px-12 lg:px-24">
-          <div className="max-w-5xl mx-auto bg-white rounded-3xl border border-slate-200 shadow-xs p-8 sm:p-12 lg:p-14">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#0D2547] mb-5">
+      <section className="relative w-full bg-[#F4F7FB] text-[#0D2547] border-t border-slate-200 py-12 md:py-20">
+        <div className="container mx-auto px-4 sm:px-6 md:px-12 lg:px-24">
+          <div className="max-w-5xl mx-auto bg-white rounded-2xl sm:rounded-3xl border border-slate-200 shadow-xs p-5 sm:p-10 lg:p-14">
+            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#0D2547] mb-4 sm:mb-5">
               Already Have a Website?{" "}
               <span className="text-[#0768C7]">Let&apos;s Make It Better.</span>
             </h2>
 
-            <p className="text-lg text-slate-600 leading-relaxed mb-6">
+            <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-5 sm:mb-6">
               An outdated website can make it difficult for customers to
               understand your business, shop your products, or navigate your
               services.
             </p>
 
-            <p className="text-base text-[#0D2547] mb-6 font-bold">
+            <p className="text-base text-[#0D2547] mb-5 sm:mb-6 font-bold">
               We can help modernize your existing website with:
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 mb-8 sm:mb-10">
               {redesignPoints.map((point, pIdx) => (
                 <div key={pIdx} className="flex items-center gap-3">
                   <CheckCircle2 className="w-5 h-5 text-[#0768C7] shrink-0" />
-                  <span className="text-base font-medium text-slate-700">
+                  <span className="text-sm sm:text-base font-medium text-slate-700">
                     {point}
                   </span>
                 </div>
@@ -1207,11 +1211,11 @@ export function WebDesignDevelopmentClient() {
             <div>
               <Button
                 size="lg"
-                className="rounded-full font-semibold px-8 bg-[#0768C7] hover:bg-[#0553A1] text-white"
+                className="w-full sm:w-auto min-h-[48px] h-auto py-3 px-8 rounded-full font-semibold bg-[#0768C7] hover:bg-[#0553A1] text-white whitespace-normal text-center"
                 asChild
               >
-                <Link href="/contact" className="flex items-center gap-2">
-                  Redesign My Website <ArrowRight className="w-4 h-4" />
+                <Link href="/contact" className="inline-flex items-center justify-center gap-2">
+                  Redesign My Website <ArrowRight className="w-4 h-4 shrink-0" />
                 </Link>
               </Button>
             </div>
@@ -1220,36 +1224,36 @@ export function WebDesignDevelopmentClient() {
       </section>
 
       {/* 8. FINAL CTA SECTION (White Light Theme) */}
-      <section className="py-20 bg-white border-t border-slate-200">
-        <div className="container mx-auto px-6 md:px-12 lg:px-24">
-          <div className="rounded-3xl bg-[#F4F7FB] border border-slate-200 p-10 md:p-16 text-center">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#0D2547]">
+      <section className="py-12 md:py-20 bg-white border-t border-slate-200">
+        <div className="container mx-auto px-4 sm:px-6 md:px-12 lg:px-24">
+          <div className="rounded-2xl sm:rounded-3xl bg-[#F4F7FB] border border-slate-200 p-6 sm:p-10 md:p-16 text-left sm:text-center">
+            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#0D2547]">
               Ready to Build Your Website, Store, or Custom App?
             </h2>
-            <p className="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto mb-9 leading-relaxed mt-4">
+            <p className="text-base sm:text-lg md:text-xl text-slate-600 max-w-2xl mx-auto mb-7 sm:mb-9 leading-relaxed mt-4">
               Whether you are launching a corporate website, opening an Online
               Shopping storefront, building a custom web portal, or shipping a
               mobile and progressive web app, our team is ready to scope and
               deliver your project.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-stretch sm:items-center">
               <Button
                 size="lg"
-                className="rounded-full font-semibold px-8 bg-[#0768C7] hover:bg-[#0553A1] text-white"
+                className="w-full sm:w-auto min-h-[48px] h-auto py-3 px-6 sm:px-8 rounded-full font-semibold bg-[#0768C7] hover:bg-[#0553A1] text-white whitespace-normal text-center"
                 asChild
               >
-                <Link href="/book?category=web-design-and-development" className="flex items-center gap-2">
-                  Start Your Project <ArrowRight className="w-4 h-4" />
+                <Link href="/book?category=web-design-and-development" className="inline-flex items-center justify-center gap-2">
+                  Start Your Project <ArrowRight className="w-4 h-4 shrink-0" />
                 </Link>
               </Button>
               <Button
                 size="lg"
                 variant="outline"
-                className="rounded-full font-semibold px-8 border-slate-300 bg-white text-[#0D2547] hover:bg-slate-50"
+                className="w-full sm:w-auto min-h-[48px] h-auto py-3 px-6 sm:px-8 rounded-full font-semibold border-slate-300 bg-white text-[#0D2547] hover:bg-slate-50 whitespace-normal text-center"
                 asChild
               >
-                <Link href="/contact" className="flex items-center gap-2">
-                  Talk to an Expert <ArrowRight className="w-4 h-4" />
+                <Link href="/contact" className="inline-flex items-center justify-center gap-2">
+                  Talk to an Expert <ArrowRight className="w-4 h-4 shrink-0" />
                 </Link>
               </Button>
             </div>

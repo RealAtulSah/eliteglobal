@@ -112,11 +112,11 @@ export function ServiceDetailDialog({
       ref={dialogRef}
       closedby="any"
       aria-labelledby="service-dialog-title"
-      className="service-detail-dialog m-auto w-[min(680px,calc(100vw-2rem))] max-h-[85dvh] rounded-2xl border border-slate-200 bg-white p-0 text-[#0D2547] shadow-2xl overflow-hidden"
+      className="service-detail-dialog m-auto w-[calc(100vw-1rem)] sm:w-[min(680px,calc(100vw-2rem))] max-h-[90dvh] rounded-2xl border border-slate-200 bg-white p-0 text-[#0D2547] shadow-2xl overflow-hidden"
     >
-      <div className="flex flex-col max-h-[85dvh]">
+      <div className="flex flex-col max-h-[90dvh]">
         {/* Header */}
-        <div className="flex items-start justify-between gap-4 px-6 py-5 border-b border-slate-200 bg-[#F4F7FB]">
+        <div className="sticky top-0 z-10 shrink-0 flex items-start justify-between gap-3 sm:gap-4 p-4 sm:p-6 border-b border-slate-200 bg-[#F4F7FB]">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2 mb-1.5">
               <span className="text-xs font-bold uppercase tracking-wider text-[#0768C7]">
@@ -131,7 +131,7 @@ export function ServiceDetailDialog({
             </div>
             <h1
               id="service-dialog-title"
-              className="text-xl sm:text-2xl font-bold text-[#0D2547] leading-snug"
+              className="text-lg sm:text-2xl font-bold text-[#0D2547] leading-snug"
             >
               {activeService.title}
             </h1>
@@ -142,14 +142,14 @@ export function ServiceDetailDialog({
             type="button"
             onClick={() => dialogRef.current?.close()}
             aria-label="Close service details"
-            className="w-9 h-9 rounded-lg border border-slate-200 bg-white text-slate-600 hover:text-[#0D2547] hover:border-slate-300 flex items-center justify-center shrink-0 transition-colors"
+            className="min-w-[44px] min-h-[44px] w-11 h-11 rounded-lg border border-slate-200 bg-white text-slate-600 hover:text-[#0D2547] hover:border-slate-300 flex items-center justify-center shrink-0 transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Scrollable Body */}
-        <div className="p-6 overflow-y-auto space-y-6">
+        <div className="flex-1 min-h-0 p-4 sm:p-6 overflow-y-auto space-y-5 sm:space-y-6">
           <div>
             <p className="text-sm sm:text-base font-medium text-[#0768C7] mb-2">
               {activeService.shortDesc}
@@ -194,46 +194,46 @@ export function ServiceDetailDialog({
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-4 border-t border-slate-200 bg-[#F4F7FB] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="sticky bottom-0 z-10 shrink-0 p-4 sm:px-6 sm:py-4 border-t border-slate-200 bg-[#F4F7FB] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
           {hasMultiple ? (
-            <div className="flex items-center gap-2">
+            <div className="flex items-center justify-between sm:justify-start gap-2 w-full sm:w-auto">
               <button
                 type="button"
                 onClick={() => onSelectIndex(prevIndex)}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-[#0D2547] hover:border-[#0768C7] hover:text-[#0768C7] transition-colors"
+                className="min-h-[44px] flex-1 sm:flex-initial inline-flex items-center justify-center gap-1 px-3.5 py-2 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-[#0D2547] hover:border-[#0768C7] hover:text-[#0768C7] transition-colors cursor-pointer"
               >
-                <ChevronLeft className="w-3.5 h-3.5" />
+                <ChevronLeft className="w-4 h-4" />
                 Previous
               </button>
-              <span className="text-xs font-medium text-slate-500 px-1 tabular-nums">
+              <span className="text-xs font-medium text-slate-500 px-1.5 tabular-nums shrink-0">
                 {activeIndex + 1} / {services.length}
               </span>
               <button
                 type="button"
                 onClick={() => onSelectIndex(nextIndex)}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-[#0D2547] hover:border-[#0768C7] hover:text-[#0768C7] transition-colors"
+                className="min-h-[44px] flex-1 sm:flex-initial inline-flex items-center justify-center gap-1 px-3.5 py-2 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-[#0D2547] hover:border-[#0768C7] hover:text-[#0768C7] transition-colors cursor-pointer"
               >
                 Next
-                <ChevronRight className="w-3.5 h-3.5" />
+                <ChevronRight className="w-4 h-4" />
               </button>
             </div>
           ) : (
-            <div />
+            <div className="hidden sm:block" />
           )}
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2.5 w-full sm:w-auto">
             <Button
               type="button"
               size="sm"
               variant="outline"
               onClick={() => dialogRef.current?.close()}
-              className="rounded-full border-slate-300 bg-white text-[#0D2547] hover:bg-slate-50"
+              className="min-h-[44px] h-auto py-2 px-4 shrink-0 rounded-full border-slate-300 bg-white text-[#0D2547] hover:bg-slate-50"
             >
               Close
             </Button>
             <Button
               size="sm"
-              className="rounded-full bg-[#0768C7] hover:bg-[#0553A1] text-white"
+              className="min-h-[44px] h-auto py-2 px-4 sm:px-5 flex-1 sm:flex-initial rounded-full bg-[#0768C7] hover:bg-[#0553A1] text-white whitespace-normal text-center"
               asChild
             >
               <Link
@@ -243,12 +243,12 @@ export function ServiceDetailDialog({
                     : `/book?category=${categorySlug}&service=${activeService.slug}`
                 }
                 onClick={() => dialogRef.current?.close()}
-                className="inline-flex items-center gap-1.5"
+                className="inline-flex items-center justify-center gap-1.5"
               >
                 {activeService.comingSoon
                   ? "Register Interest"
                   : "Request This Service"}
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-3.5 h-3.5 shrink-0" />
               </Link>
             </Button>
           </div>
