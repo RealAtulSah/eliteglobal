@@ -42,18 +42,18 @@ export function PricingFAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section className="py-20 md:py-28 bg-white">
-      <div className="container mx-auto px-6 max-w-4xl">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0D2547] mb-4">
+    <section className="py-12 md:py-20 lg:py-28 bg-white">
+      <div className="container mx-auto px-4 sm:px-6 max-w-4xl">
+        <div className="text-left sm:text-center mb-10 md:mb-16">
+          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0D2547] mb-3 sm:mb-4">
             Frequently Asked Questions
           </h2>
-          <p className="text-lg text-slate-600 max-w-2xl mx-auto">
+          <p className="text-base sm:text-lg text-slate-600 max-w-2xl sm:mx-auto">
             Find answers to common questions about our IT support pricing.
           </p>
         </div>
 
-        <div className="space-y-4">
+        <div className="space-y-3 sm:space-y-4">
           {faqs.map((faq, index) => (
             <div 
               key={index}
@@ -67,9 +67,9 @@ export function PricingFAQ() {
                 type="button"
                 aria-expanded={openIndex === index}
                 onClick={() => setOpenIndex(openIndex === index ? null : index)}
-                className="w-full flex items-center justify-between p-6 text-left cursor-pointer"
+                className="w-full min-h-[48px] flex items-center justify-between p-4 sm:p-6 text-left cursor-pointer gap-3"
               >
-                <span className="text-lg font-bold text-[#0D2547] pr-8">{faq.question}</span>
+                <span className="text-base sm:text-lg font-bold text-[#0D2547] pr-2 sm:pr-6">{faq.question}</span>
                 <span className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-colors ${
                   openIndex === index ? "bg-[#0768C7] text-white" : "bg-[#F4F7FB] text-[#0D2547]"
                 }`}>
@@ -80,11 +80,11 @@ export function PricingFAQ() {
               <div 
                 className={`transition-all duration-300 ease-in-out ${
                   openIndex === index 
-                    ? "max-h-96 opacity-100 pb-6 px-6" 
-                    : "max-h-0 opacity-0 px-6 overflow-hidden"
+                    ? "max-h-96 opacity-100 pb-5 sm:pb-6 px-4 sm:px-6" 
+                    : "max-h-0 opacity-0 px-4 sm:px-6 overflow-hidden"
                 }`}
               >
-                <p className="text-slate-600 leading-relaxed pt-3 border-t border-slate-100">
+                <p className="text-sm sm:text-base text-slate-600 leading-relaxed pt-3 border-t border-slate-100">
                   {faq.answer}
                 </p>
               </div>
