@@ -113,10 +113,10 @@ export function InteractiveServices() {
   };
 
   return (
-    <div className="relative w-full bg-[#F4F7FB] text-[#0D2547] z-20 py-20 md:py-28">
+    <div className="relative w-full bg-[#F4F7FB] text-[#0D2547] z-20 py-12 md:py-20 lg:py-28">
       <div className="container mx-auto px-4 max-w-7xl">
-        <div className="text-center mb-14 max-w-2xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#0D2547] mb-3">
+        <div className="text-left sm:text-center mb-10 md:mb-14 max-w-2xl sm:mx-auto">
+          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#0D2547] mb-3">
             Comprehensive IT Support{" "}
             <span className="text-[#0768C7]">for Your Business</span>
           </h2>
@@ -126,8 +126,8 @@ export function InteractiveServices() {
         </div>
 
         <div className="flex flex-col lg:flex-row gap-8 lg:gap-16 items-start relative">
-          {/* Left Side: Services List (Sticky) */}
-          <div className="w-full lg:w-[30%] flex flex-col space-y-2 sticky top-24 z-30 bg-[#F4F7FB]/95 backdrop-blur-sm py-4 lg:py-0 lg:bg-transparent lg:backdrop-blur-none">
+          {/* Left Side: Services List (Sticky on desktop only) */}
+          <div className="w-full lg:w-[30%] grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-col gap-2 lg:gap-0 lg:space-y-2 lg:sticky lg:top-24 z-30">
             {services.map((service, index) => {
               const isActive = index === activeIndex;
               const Icon = service.icon;
@@ -137,7 +137,7 @@ export function InteractiveServices() {
                   type="button"
                   onClick={() => scrollToService(index)}
                   className={cn(
-                    "w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left transition-colors duration-200 border",
+                    "w-full min-h-[44px] flex items-center gap-3 px-4 py-2.5 rounded-xl text-left transition-colors duration-200 border cursor-pointer",
                     isActive
                       ? "bg-[#0768C7] border-[#0768C7] text-white"
                       : "bg-white border-slate-200 text-[#0D2547] hover:border-[#0768C7]/40"
@@ -145,7 +145,7 @@ export function InteractiveServices() {
                 >
                   <div
                     className={cn(
-                      "p-1.5 rounded-lg",
+                      "p-1.5 rounded-lg shrink-0",
                       isActive ? "bg-white/20" : "bg-[#E8F2FC]"
                     )}
                   >
@@ -156,23 +156,23 @@ export function InteractiveServices() {
                       )}
                     />
                   </div>
-                  <span className="font-semibold text-base">{service.title}</span>
+                  <span className="font-semibold text-sm sm:text-base">{service.title}</span>
                 </button>
               );
             })}
           </div>
 
           {/* Right Side: Scrollable Content List */}
-          <div className="w-full lg:w-[70%] flex flex-col gap-16 lg:gap-28">
+          <div className="w-full lg:w-[70%] flex flex-col gap-8 sm:gap-12 lg:gap-24">
             {services.map((service, index) => (
               <div
                 key={service.id}
                 ref={(el) => {
                   itemRefs.current[index] = el;
                 }}
-                className="flex flex-col bg-white rounded-2xl p-5 sm:p-7 border border-slate-200"
+                className="flex flex-col bg-white rounded-2xl p-4 sm:p-6 lg:p-7 border border-slate-200"
               >
-                <div className="relative w-full h-[250px] lg:h-[420px] bg-[#F4F7FB] rounded-2xl overflow-hidden border border-slate-200/70">
+                <div className="relative w-full h-[210px] sm:h-[280px] lg:h-[420px] bg-[#F4F7FB] rounded-2xl overflow-hidden border border-slate-200/70">
                   <div className="absolute inset-0 flex flex-col items-center justify-center text-slate-400 font-medium">
                     <span className="mb-2">{service.title}</span>
                   </div>

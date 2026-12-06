@@ -240,65 +240,141 @@ const demonstrateItems = [
 
 /* --------- CASE STUDIES TABS --------- */
 
+function CaseStudyDetails({ study }: { study: (typeof caseStudies)[number] }) {
+  const StudyIcon = study.icon;
+  return (
+    <div className="w-full flex flex-col">
+      <div className="flex items-center gap-2 mb-3">
+        <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-[#E8F2FC] text-[#0768C7]">
+          <StudyIcon className="w-3.5 h-3.5" />
+          {study.category}
+        </span>
+      </div>
+
+      <h3 className="text-lg sm:text-2xl lg:text-3xl font-extrabold text-[#0D2547] mb-5 tracking-tight leading-tight">
+        {study.title}
+      </h3>
+
+      <div className="space-y-4 mb-6">
+        <div>
+          <h4 className="text-xs font-bold uppercase tracking-[0.15em] text-[#0D2547] mb-2">
+            The Challenge
+          </h4>
+          <p className="text-slate-600 text-sm md:text-base leading-relaxed bg-[#F4F7FB] p-4 rounded-xl border border-slate-200">
+            {study.challenge}
+          </p>
+        </div>
+
+        <div>
+          <h4 className="text-xs font-bold uppercase tracking-[0.15em] text-[#0768C7] mb-2 flex items-center gap-2">
+            <Search className="w-3.5 h-3.5" />
+            Our Approach
+          </h4>
+          <p className="text-slate-600 text-sm md:text-base leading-relaxed bg-[#F4F7FB] p-4 rounded-xl border border-slate-200">
+            {study.approach.split("\n\n")[0]}
+          </p>
+        </div>
+
+        <div>
+          <h4 className="text-xs font-bold uppercase tracking-[0.15em] text-[#0768C7] mb-2 flex items-center gap-2">
+            <TrendingUp className="w-3.5 h-3.5" />
+            The Outcome
+          </h4>
+          <ul className="space-y-2.5 mt-3">
+            {study.outcomes.map((outcome, i) => (
+              <li key={i} className="flex items-start gap-2.5">
+                <Check className="w-4 h-4 text-[#0768C7] shrink-0 mt-1" />
+                <span className="text-[#0D2547] font-medium text-sm md:text-base leading-relaxed">
+                  {outcome}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div className="flex flex-wrap gap-2 pt-4 border-t border-slate-100">
+        {study.services.map((srv) => (
+          <span
+            key={srv}
+            className="text-xs font-semibold px-3 py-1 rounded-md bg-[#F4F7FB] text-[#0D2547] border border-slate-200"
+          >
+            {srv}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function CaseStudiesTabs() {
   const [activeTab, setActiveTab] = useState(0);
-  const currentStudy = caseStudies[activeTab];
+  const currentStudy = caseStudies[activeTab >= 0 ? activeTab : 0];
 
   return (
     <div className="flex flex-col lg:flex-row gap-6 md:gap-10 lg:gap-12 items-start w-full max-w-[1400px] mx-auto">
-      {/* Left Sidebar Menu */}
+      {/* Left Sidebar Menu (acts as accordion on mobile/tablet) */}
       <div className="w-full lg:w-[40%] flex flex-col gap-2.5">
         {caseStudies.map((study, index) => {
           const isActive = index === activeTab;
           return (
-            <button
-              key={study.id}
-              type="button"
-              onClick={() => setActiveTab(index)}
-              className={cn(
-                "group flex items-center justify-between w-full text-left py-3.5 px-5 md:py-4 md:px-6 rounded-xl transition-colors duration-200 border",
-                isActive
-                  ? "bg-white border-[#0768C7] ring-1 ring-[#0768C7]/20 shadow-xs"
-                  : "bg-white/90 border-slate-200 hover:bg-white hover:border-[#0768C7]/40"
-              )}
-            >
-              <div className="flex items-center gap-4 min-w-0">
-                <span
-                  className={cn(
-                    "text-xs md:text-sm font-black px-2.5 py-1 rounded-lg transition-colors shrink-0",
-                    isActive
-                      ? "bg-[#0768C7] text-white"
-                      : "bg-[#E8F2FC] text-[#0768C7] group-hover:bg-[#0768C7]/15"
-                  )}
-                >
-                  {study.id}
-                </span>
-                <span
-                  className={cn(
-                    "text-sm md:text-base font-bold transition-colors line-clamp-2 leading-snug",
-                    isActive
-                      ? "text-[#0D2547] font-extrabold"
-                      : "text-[#0D2547]/80 group-hover:text-[#0D2547]"
-                  )}
-                >
-                  {study.title}
-                </span>
-              </div>
-              <ArrowRight
+            <div key={study.id} className="flex flex-col">
+              <button
+                type="button"
+                aria-expanded={isActive}
+                onClick={() => setActiveTab((prev) => (prev === index ? -1 : index))}
                 className={cn(
-                  "w-5 h-5 text-[#0768C7] flex-shrink-0 ml-3 transition-all duration-300",
+                  "group flex items-center justify-between w-full min-h-[44px] text-left py-3.5 px-4 sm:px-5 md:py-4 md:px-6 rounded-xl transition-colors duration-200 border cursor-pointer",
                   isActive
-                    ? "opacity-100 translate-x-0"
-                    : "opacity-0 -translate-x-2 group-hover:opacity-70 group-hover:translate-x-0"
+                    ? "bg-white border-[#0768C7] ring-1 ring-[#0768C7]/20 shadow-xs"
+                    : "bg-white/90 border-slate-200 hover:bg-white hover:border-[#0768C7]/40"
                 )}
-              />
-            </button>
+              >
+                <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+                  <span
+                    className={cn(
+                      "text-xs md:text-sm font-black px-2.5 py-1 rounded-lg transition-colors shrink-0",
+                      isActive
+                        ? "bg-[#0768C7] text-white"
+                        : "bg-[#E8F2FC] text-[#0768C7] group-hover:bg-[#0768C7]/15"
+                    )}
+                  >
+                    {study.id}
+                  </span>
+                  <span
+                    className={cn(
+                      "text-sm md:text-base font-bold transition-colors line-clamp-2 leading-snug",
+                      isActive
+                        ? "text-[#0D2547] font-extrabold"
+                        : "text-[#0D2547]/80 group-hover:text-[#0D2547]"
+                    )}
+                  >
+                    {study.title}
+                  </span>
+                </div>
+                <ArrowRight
+                  className={cn(
+                    "w-5 h-5 text-[#0768C7] flex-shrink-0 ml-3 transition-all duration-300",
+                    isActive
+                      ? "rotate-90 lg:rotate-0 opacity-100 translate-x-0"
+                      : "opacity-40 lg:opacity-0 lg:-translate-x-2 group-hover:opacity-70 group-hover:translate-x-0"
+                  )}
+                />
+              </button>
+
+              {/* Mobile Accordion Content (< lg) */}
+              {isActive && (
+                <div className="lg:hidden mt-2 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200">
+                  <CaseStudyDetails study={study} />
+                </div>
+              )}
+            </div>
           );
         })}
       </div>
 
-      {/* Right Content Area */}
-      <div className="w-full lg:w-[60%] bg-white rounded-2xl p-6 md:p-8 lg:p-10 relative flex flex-col border border-slate-200">
+      {/* Right Content Area (Desktop >= lg) */}
+      <div className="hidden lg:flex w-full lg:w-[60%] lg:min-h-[540px] bg-white rounded-2xl p-8 lg:p-10 relative flex-col border border-slate-200">
         <div className="relative flex-grow flex flex-col w-full">
           <AnimatePresence mode="wait">
             <motion.div
@@ -309,65 +385,7 @@ function CaseStudiesTabs() {
               transition={{ duration: 0.22 }}
               className="w-full flex flex-col"
             >
-              <div className="flex items-center gap-2 mb-3">
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-[#E8F2FC] text-[#0768C7]">
-                  <currentStudy.icon className="w-3.5 h-3.5" />
-                  {currentStudy.category}
-                </span>
-              </div>
-
-              <h3 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-[#0D2547] mb-5 tracking-tight leading-tight">
-                {currentStudy.title}
-              </h3>
-
-              <div className="space-y-4 mb-6">
-                <div>
-                  <h4 className="text-xs font-bold uppercase tracking-[0.15em] text-[#0D2547] mb-2">
-                    The Challenge
-                  </h4>
-                  <p className="text-slate-600 text-sm md:text-base leading-relaxed bg-[#F4F7FB] p-4 rounded-xl border border-slate-200">
-                    {currentStudy.challenge}
-                  </p>
-                </div>
-
-                <div>
-                  <h4 className="text-xs font-bold uppercase tracking-[0.15em] text-[#0768C7] mb-2 flex items-center gap-2">
-                    <Search className="w-3.5 h-3.5" />
-                    Our Approach
-                  </h4>
-                  <p className="text-slate-600 text-sm md:text-base leading-relaxed bg-[#F4F7FB] p-4 rounded-xl border border-slate-200">
-                    {currentStudy.approach.split("\n\n")[0]}
-                  </p>
-                </div>
-
-                <div>
-                  <h4 className="text-xs font-bold uppercase tracking-[0.15em] text-[#0768C7] mb-2 flex items-center gap-2">
-                    <TrendingUp className="w-3.5 h-3.5" />
-                    The Outcome
-                  </h4>
-                  <ul className="space-y-2.5 mt-3">
-                    {currentStudy.outcomes.map((outcome, i) => (
-                      <li key={i} className="flex items-start gap-2.5">
-                        <Check className="w-4 h-4 text-[#0768C7] shrink-0 mt-1" />
-                        <span className="text-[#0D2547] font-medium text-sm md:text-base leading-relaxed">
-                          {outcome}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap gap-2 pt-4 border-t border-slate-100">
-                {currentStudy.services.map((srv) => (
-                  <span
-                    key={srv}
-                    className="text-xs font-semibold px-3 py-1 rounded-md bg-[#F4F7FB] text-[#0D2547] border border-slate-200"
-                  >
-                    {srv}
-                  </span>
-                ))}
-              </div>
+              <CaseStudyDetails study={currentStudy} />
             </motion.div>
           </AnimatePresence>
         </div>
@@ -382,9 +400,9 @@ export default function CaseStudiesPage() {
   return (
     <div className="flex flex-col min-h-screen bg-white">
       {/* =========== HERO (WHITE LIGHT THEME) =========== */}
-      <section className="bg-gradient-to-b from-[#FFFFFF] to-[#F4F7FB] pt-28 pb-20 lg:pt-36 lg:pb-24 border-b border-slate-200">
-        <div className="container mx-auto px-6 md:px-12 lg:px-16 text-center max-w-4xl">
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] text-[#0D2547] mb-6">
+      <section className="bg-gradient-to-b from-[#FFFFFF] to-[#F4F7FB] pt-24 pb-12 sm:pt-28 sm:pb-16 lg:pt-36 lg:pb-24 border-b border-slate-200">
+        <div className="container mx-auto px-4 sm:px-6 md:px-12 lg:px-16 text-left sm:text-center max-w-4xl">
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] text-[#0D2547] mb-5 sm:mb-6">
             Real IT Challenges.{" "}
             <br className="hidden md:block" />
             <span className="text-[#0768C7]">Practical Solutions.</span>{" "}
@@ -392,15 +410,15 @@ export default function CaseStudiesPage() {
             Better Business Outcomes.
           </h1>
 
-          <p className="text-base sm:text-lg md:text-xl text-slate-600 leading-relaxed max-w-3xl mx-auto mb-9">
+          <p className="text-base sm:text-lg md:text-xl text-slate-600 leading-relaxed max-w-3xl sm:mx-auto mb-8 sm:mb-9">
             See how structured diagnostics, proactive management, and hands-on engineering turn recurring IT disruptions into dependable operations.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
             <Button
               size="lg"
               asChild
-              className="text-base px-8 py-6 bg-[#0768C7] hover:bg-[#0553A1] text-white border-0 shadow-xs"
+              className="w-full sm:w-auto min-h-[48px] text-base px-8 py-3.5 bg-[#0768C7] hover:bg-[#0553A1] text-white border-0 shadow-xs"
             >
               <Link href="/book">
                 Discuss Your IT Challenge <ArrowRight className="ml-2 w-5 h-5" />
@@ -410,7 +428,7 @@ export default function CaseStudiesPage() {
               size="lg"
               variant="outline"
               asChild
-              className="text-base px-8 py-6 bg-white border-slate-300 text-[#0D2547] hover:bg-[#F4F7FB] hover:border-[#0768C7] hover:text-[#0768C7]"
+              className="w-full sm:w-auto min-h-[48px] text-base px-8 py-3.5 bg-white border-slate-300 text-[#0D2547] hover:bg-[#F4F7FB] hover:border-[#0768C7] hover:text-[#0768C7]"
             >
               <Link href="/services">Explore Our Services</Link>
             </Button>
@@ -419,16 +437,16 @@ export default function CaseStudiesPage() {
       </section>
 
       {/* =========== INTRO SECTION (WHITE LIGHT THEME) =========== */}
-      <section className="bg-white py-16 md:py-20 border-b border-slate-200">
-        <div className="container mx-auto px-6 max-w-4xl">
+      <section className="bg-white py-12 md:py-20 border-b border-slate-200">
+        <div className="container mx-auto px-4 sm:px-6 max-w-4xl">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="bg-[#F4F7FB] border border-slate-200 rounded-2xl p-8 md:p-10 text-center"
+            className="bg-[#F4F7FB] border border-slate-200 rounded-2xl p-6 sm:p-8 md:p-10 text-left sm:text-center"
           >
-            <p className="text-lg md:text-xl text-[#0D2547] font-medium leading-relaxed mb-5">
+            <p className="text-base sm:text-lg md:text-xl text-[#0D2547] font-medium leading-relaxed mb-4 sm:mb-5">
               Every business depends on technology differently. From unreliable hardware and network interruptions to cloud challenges and security risks, the right IT solution starts with understanding the actual problem.
             </p>
             <p className="text-base md:text-lg text-slate-600 leading-relaxed">
@@ -439,16 +457,16 @@ export default function CaseStudiesPage() {
       </section>
 
       {/* =========== FEATURED CASE STUDIES =========== */}
-      <section className="py-20 md:py-24 bg-[#F4F7FB] border-b border-slate-200">
+      <section className="py-12 md:py-24 bg-[#F4F7FB] border-b border-slate-200">
         <div className="container mx-auto px-4 md:px-6 max-w-[1400px]">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="text-center mb-14 max-w-3xl mx-auto"
+            className="text-left sm:text-center mb-10 md:mb-14 max-w-3xl sm:mx-auto"
           >
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0D2547] leading-tight mb-3">
+            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0D2547] leading-tight mb-3">
               How We Help Businesses{" "}
               <span className="text-[#0768C7]">Solve Real IT Problems</span>
             </h2>
@@ -462,20 +480,20 @@ export default function CaseStudiesPage() {
       </section>
 
       {/* =========== OUR APPROACH TO EVERY CHALLENGE =========== */}
-      <section className="py-20 md:py-24 bg-white">
+      <section className="py-12 md:py-24 bg-white">
         <div className="container mx-auto px-4 md:px-6 max-w-6xl">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="text-center mb-14"
+            className="text-left sm:text-center mb-10 md:mb-14"
           >
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0D2547] leading-tight mb-4">
+            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0D2547] leading-tight mb-4">
               Understand. Diagnose.{" "}
               <span className="text-[#0768C7]">Solve.</span> Improve.
             </h2>
-            <p className="text-lg text-slate-600 max-w-2xl mx-auto">
+            <p className="text-base sm:text-lg text-slate-600 max-w-2xl sm:mx-auto">
               Every case is different, but our approach remains focused on understanding the real problem and delivering a practical solution.
             </p>
           </motion.div>
@@ -522,23 +540,23 @@ export default function CaseStudiesPage() {
       </section>
 
       {/* =========== WHAT OUR CASE STUDIES DEMONSTRATE (LIGHT THEME) =========== */}
-      <section className="py-20 md:py-24 bg-[#F4F7FB] border-t border-slate-200">
+      <section className="py-12 md:py-24 bg-[#F4F7FB] border-t border-slate-200">
         <div className="container mx-auto px-4 md:px-6 max-w-[1400px]">
-          <div className="flex flex-col lg:flex-row gap-12 xl:gap-16 items-start">
+          <div className="flex flex-col lg:flex-row gap-8 sm:gap-12 xl:gap-16 items-start">
             {/* Left Side: Title & Description */}
             <div className="lg:w-1/3 flex flex-col justify-center lg:sticky lg:top-32">
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0D2547] leading-tight mb-6">
-                Technology That <br />
+              <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0D2547] leading-tight mb-4 sm:mb-6">
+                Technology That <br className="hidden sm:block" />
                 <span className="text-[#0768C7]">Supports the Business</span>
               </h2>
-              <p className="text-lg text-slate-600 leading-relaxed">
+              <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
                 Our work is ultimately about more than fixing individual IT problems. The goal is to create technology environments that are reliable, secure, manageable, and ready to support business growth.
               </p>
             </div>
 
             {/* Right Side: Cards Container */}
-            <div className="lg:w-2/3 bg-white rounded-2xl p-6 sm:p-8 md:p-10 border border-slate-200 w-full">
-              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+            <div className="lg:w-2/3 bg-white rounded-2xl p-5 sm:p-8 md:p-10 border border-slate-200 w-full">
+              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5">
                 {demonstrateItems.map((item, idx) => {
                   const DemoIcon = item.icon;
                   const numStr = String(idx + 1).padStart(2, "0");
@@ -550,9 +568,9 @@ export default function CaseStudiesPage() {
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={{ duration: 0.4, delay: idx * 0.06 }}
-                      className="bg-[#F4F7FB] hover:bg-white rounded-xl p-6 border border-slate-200 hover:border-[#0768C7]/40 transition-colors flex flex-col h-full"
+                      className="bg-[#F4F7FB] hover:bg-white rounded-xl p-5 sm:p-6 border border-slate-200 hover:border-[#0768C7]/40 transition-colors flex flex-col h-full"
                     >
-                      <div className="flex justify-between items-center mb-5">
+                      <div className="flex justify-between items-center mb-4 sm:mb-5">
                         <span className="text-xs font-bold tabular-nums text-[#0768C7] bg-white border border-slate-200 px-2.5 py-1 rounded-md">
                           {numStr}
                         </span>
@@ -577,38 +595,38 @@ export default function CaseStudiesPage() {
       </section>
 
       {/* =========== FINAL CTA (WHITE LIGHT THEME) =========== */}
-      <section className="py-20 bg-white border-t border-slate-200">
-        <div className="container mx-auto px-6 md:px-12 lg:px-16 max-w-5xl">
-          <div className="rounded-2xl bg-[#F4F7FB] border border-slate-200 p-10 md:p-14 text-center">
+      <section className="py-12 md:py-20 bg-white border-t border-slate-200">
+        <div className="container mx-auto px-4 sm:px-6 md:px-12 lg:px-16 max-w-5xl">
+          <div className="rounded-2xl bg-[#F4F7FB] border border-slate-200 p-6 sm:p-10 md:p-14 text-center">
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
             >
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#0D2547] mb-6">
+              <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#0D2547] mb-5 sm:mb-6">
                 Let&apos;s Build a More Reliable{" "}
                 <span className="text-[#0768C7]">IT Environment.</span>
               </h2>
-              <p className="text-lg sm:text-xl text-slate-600 max-w-3xl mx-auto mb-10 leading-relaxed">
+              <p className="text-base sm:text-xl text-slate-600 max-w-3xl mx-auto mb-8 sm:mb-10 leading-relaxed">
                 Whether you are dealing with an immediate technical problem or planning a larger IT improvement, our team can help you identify the right approach.
               </p>
             </motion.div>
 
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-stretch sm:items-center">
               <Button
                 size="lg"
-                className="rounded-full font-bold px-8 py-6 bg-[#0768C7] hover:bg-[#0553A1] text-white border-0 shadow-xs"
+                className="w-full sm:w-auto min-h-[48px] rounded-full font-bold px-8 py-3.5 bg-[#0768C7] hover:bg-[#0553A1] text-white border-0 shadow-xs"
                 asChild
               >
-                <Link href="/book" className="flex items-center gap-2">
+                <Link href="/book" className="flex items-center justify-center gap-2">
                   Get Support Now <ArrowRight className="w-4 h-4" />
                 </Link>
               </Button>
               <Button
                 size="lg"
                 variant="outline"
-                className="rounded-full font-bold px-8 py-6 bg-white border-slate-300 text-[#0D2547] hover:border-[#0768C7] hover:text-[#0768C7] hover:bg-white"
+                className="w-full sm:w-auto min-h-[48px] rounded-full font-bold px-8 py-3.5 bg-white border-slate-300 text-[#0D2547] hover:border-[#0768C7] hover:text-[#0768C7] hover:bg-white"
                 asChild
               >
                 <Link href="/services">Explore Our Services</Link>

@@ -43,15 +43,15 @@ export function BookFAQ() {
   };
 
   return (
-    <section className="py-20 md:py-28 relative bg-white">
-      <div className="container mx-auto px-6 max-w-4xl">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#0D2547] mb-6">
+    <section className="py-12 md:py-20 lg:py-28 relative bg-white">
+      <div className="container mx-auto px-4 sm:px-6 max-w-4xl">
+        <div className="text-left sm:text-center mb-10 md:mb-16">
+          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#0D2547] mb-4 sm:mb-6">
             Frequently Asked Questions
           </h2>
         </div>
 
-        <div className="space-y-4">
+        <div className="space-y-3 sm:space-y-4">
           {faqs.map((faq, index) => {
             const isOpen = openIndex === index;
             return (
@@ -67,9 +67,9 @@ export function BookFAQ() {
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => toggleFAQ(index)}
-                  className="w-full text-left px-6 py-5 flex items-center justify-between gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0768C7] rounded-2xl cursor-pointer"
+                  className="w-full min-h-[48px] text-left px-4 py-4 sm:px-6 sm:py-5 flex items-center justify-between gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0768C7] rounded-2xl cursor-pointer"
                 >
-                  <span className={`text-lg font-bold transition-colors ${isOpen ? "text-[#0768C7]" : "text-[#0D2547]"}`}>
+                  <span className={`text-base sm:text-lg font-bold transition-colors ${isOpen ? "text-[#0768C7]" : "text-[#0D2547]"}`}>
                     {faq.question}
                   </span>
                   <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-colors ${isOpen ? "bg-[#0768C7] text-white" : "bg-white border border-slate-200 text-[#0D2547]"}`}>
@@ -85,7 +85,7 @@ export function BookFAQ() {
                       transition={{ duration: 0.3, ease: "easeInOut" }}
                       className="overflow-hidden"
                     >
-                      <div className="px-6 pb-6 pt-3 border-t border-slate-100">
+                      <div className="px-4 sm:px-6 pb-5 sm:pb-6 pt-3 border-t border-slate-100">
                         <div className="text-slate-600 leading-relaxed whitespace-pre-wrap text-sm md:text-base">
                           {faq.answer}
                         </div>

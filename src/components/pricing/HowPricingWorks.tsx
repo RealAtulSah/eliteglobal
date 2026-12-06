@@ -33,23 +33,23 @@ export function HowPricingWorks() {
   ];
 
   return (
-    <section className="py-20 md:py-28 bg-[#F4F7FB] border-b border-slate-200">
-      <div className="container mx-auto px-6 max-w-7xl">
-        <div className="text-center max-w-3xl mx-auto mb-16 md:mb-20">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0D2547] mb-4">
+    <section className="py-12 md:py-20 lg:py-28 bg-[#F4F7FB] border-b border-slate-200">
+      <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
+        <div className="text-left sm:text-center max-w-3xl sm:mx-auto mb-10 md:mb-16 lg:mb-20">
+          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0D2547] mb-3 sm:mb-4">
             How Pricing Works
           </h2>
-          <p className="text-lg sm:text-xl font-medium text-slate-600">
+          <p className="text-base sm:text-xl font-medium text-slate-600">
             A simple, transparent 4-step approach designed to eliminate uncertainty and deliver predictable value.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
           {steps.map((step, idx) => {
             const IconComponent = step.icon;
             return (
               <div key={idx} className="group">
-                <div className="bg-white rounded-3xl p-7 sm:p-8 h-full border border-slate-200 hover:border-[#0768C7]/40 transition-colors duration-200 flex flex-col justify-between">
+                <div className="bg-white rounded-3xl p-6 sm:p-8 h-full border border-slate-200 hover:border-[#0768C7]/40 transition-colors duration-200 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between mb-6">
                       <div className="w-12 h-12 rounded-2xl flex items-center justify-center border border-[#0768C7]/20 bg-[#E8F2FC] text-[#0768C7] transition-colors duration-200 group-hover:bg-[#0768C7] group-hover:text-white">

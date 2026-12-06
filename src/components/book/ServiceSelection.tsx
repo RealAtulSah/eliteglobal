@@ -49,27 +49,27 @@ function selectAndScroll(categorySlug: string, subServiceSlug = "") {
 
 export function ServiceSelection() {
   return (
-    <section className="py-20 md:py-28 relative bg-white">
-      <div className="mx-auto px-6 max-w-7xl">
-        <div className="text-center max-w-3xl mx-auto mb-16">
+    <section className="py-12 md:py-20 lg:py-28 relative bg-white">
+      <div className="mx-auto px-4 sm:px-6 max-w-7xl">
+        <div className="text-left sm:text-center max-w-3xl sm:mx-auto mb-10 md:mb-16">
           <p className="text-xs font-bold uppercase tracking-widest text-[#0768C7] mb-3">
             12 Specialized Service Categories
           </p>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#0D2547] mb-4">
+          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#0D2547] mb-3 sm:mb-4">
             Tell Us What You Need
           </h2>
-          <p className="text-lg text-slate-600 leading-relaxed">
+          <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
             Click any category or nested service below to pre-fill your request, or select &quot;Not Sure&quot; if you want our team to recommend the right fit.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {servicesCatalog.map((category) => {
             const Icon = categoryIconMap[category.slug] || Layers;
             return (
               <div
                 key={category.id}
-                className="bg-[#F4F7FB] rounded-2xl border border-slate-200 hover:border-[#0768C7]/40 transition-colors duration-200 flex flex-col p-6 group"
+                className="bg-[#F4F7FB] rounded-2xl border border-slate-200 hover:border-[#0768C7]/40 transition-colors duration-200 flex flex-col p-5 sm:p-6 group"
               >
                 <div className="flex items-start justify-between gap-3 mb-4">
                   <div className="flex items-center gap-3">
@@ -101,13 +101,13 @@ export function ServiceSelection() {
                     <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">
                       Included Services ({category.subServices.length})
                     </p>
-                    <div className="flex flex-wrap gap-1.5">
+                    <div className="flex flex-wrap gap-2">
                       {category.subServices.map((sub) => (
                         <button
                           key={sub.id}
                           type="button"
                           onClick={() => selectAndScroll(category.slug, sub.slug)}
-                          className="text-left px-2.5 py-1 rounded-lg text-xs font-medium bg-white border border-slate-200 text-[#0D2547] hover:border-[#0768C7] hover:bg-[#E8F2FC] hover:text-[#0768C7] transition-colors cursor-pointer"
+                          className="min-h-[40px] text-left px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-[#0D2547] hover:border-[#0768C7] hover:bg-[#E8F2FC] hover:text-[#0768C7] transition-colors cursor-pointer"
                         >
                           {sub.title}
                           {sub.comingSoon ? " (Coming Soon)" : ""}
@@ -120,7 +120,7 @@ export function ServiceSelection() {
                 <button
                   type="button"
                   onClick={() => selectAndScroll(category.slug)}
-                  className="mt-auto pt-3 border-t border-slate-200/80 w-full flex items-center justify-between text-sm font-bold text-[#0768C7] hover:text-[#0553A1] transition-colors cursor-pointer"
+                  className="mt-auto min-h-[48px] pt-3 border-t border-slate-200/80 w-full flex items-center justify-between text-sm font-bold text-[#0768C7] hover:text-[#0553A1] transition-colors cursor-pointer"
                 >
                   <span>Select {category.title}</span>
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -131,13 +131,13 @@ export function ServiceSelection() {
         </div>
 
         {/* Not Sure Option Card */}
-        <div className="mt-8 bg-[#E8F2FC] rounded-2xl p-6 sm:p-8 border border-[#0768C7]/25 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="mt-8 bg-[#E8F2FC] rounded-2xl p-5 sm:p-8 border border-[#0768C7]/25 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-5 sm:gap-6">
           <div className="flex items-start sm:items-center gap-4">
             <div className="w-12 h-12 rounded-2xl bg-white border border-[#0768C7]/20 text-[#0768C7] flex items-center justify-center shrink-0">
               <HelpCircle className="w-6 h-6" />
             </div>
             <div>
-              <h3 className="text-xl font-bold text-[#0D2547] mb-1">
+              <h3 className="text-lg sm:text-xl font-bold text-[#0D2547] mb-1">
                 Not Sure Which Service Fits Best?
               </h3>
               <p className="text-slate-600 text-sm sm:text-base">
@@ -148,7 +148,7 @@ export function ServiceSelection() {
           <Button
             type="button"
             onClick={() => selectAndScroll("not-sure")}
-            className="shrink-0 rounded-full font-bold px-7 py-5 bg-[#0768C7] hover:bg-[#0553A1] text-white cursor-pointer"
+            className="w-full md:w-auto min-h-[48px] shrink-0 rounded-full font-bold px-7 py-3.5 bg-[#0768C7] hover:bg-[#0553A1] text-white cursor-pointer"
           >
             Select &quot;Not Sure&quot; <ArrowRight className="ml-2 w-4 h-4" />
           </Button>

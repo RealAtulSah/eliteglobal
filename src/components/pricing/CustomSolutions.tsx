@@ -72,17 +72,17 @@ export function CustomSolutions() {
   ];
 
   return (
-    <section className="py-20 md:py-28 bg-white border-b border-slate-200">
-      <div className="container mx-auto px-6 max-w-7xl">
-        <div className="bg-white rounded-3xl p-8 sm:p-10 lg:p-14 border border-slate-200 flex flex-col lg:flex-row gap-12 lg:gap-14 items-center">
+    <section className="py-12 md:py-20 lg:py-28 bg-white border-b border-slate-200">
+      <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
+        <div className="bg-white rounded-3xl p-5 sm:p-8 lg:p-14 border border-slate-200 flex flex-col lg:flex-row gap-8 sm:gap-12 lg:gap-14 items-center">
 
           {/* Left Column: Headline & Value Proposition */}
           <div className="w-full lg:w-5/12 flex flex-col justify-center">
-            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-[#0D2547] mb-3 leading-tight">
+            <h2 className="text-2xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-[#0D2547] mb-3 leading-tight">
               Custom IT Solutions
             </h2>
             
-            <p className="text-xl font-bold text-[#0768C7] mb-5">
+            <p className="text-lg sm:text-xl font-bold text-[#0768C7] mb-4 sm:mb-5">
               Need Something More Specific?
             </p>
 
@@ -90,12 +90,12 @@ export function CustomSolutions() {
               Not every business fits neatly into a standardized support plan. Your infrastructure may require specialized compliance, branch interconnects, or custom escalation protocols.
             </p>
 
-            <p className="text-slate-600 mb-8 leading-relaxed font-normal text-base">
+            <p className="text-slate-600 mb-6 sm:mb-8 leading-relaxed font-normal text-base">
               If you have larger deployments, multi-region offices, or a hybrid cloud setup, our architects engineer a personalized SLA arrangement tailored precisely to your operational needs.
             </p>
 
             {/* Feature highlights */}
-            <div className="flex flex-wrap gap-x-6 gap-y-2.5 mb-8 text-xs font-semibold text-[#0D2547]">
+            <div className="flex flex-wrap gap-x-6 gap-y-2.5 mb-6 sm:mb-8 text-xs font-semibold text-[#0D2547]">
               <div className="inline-flex items-center gap-1.5">
                 <Zap className="w-4 h-4 text-[#0768C7] shrink-0" />
                 Guaranteed 15-Min Response
@@ -111,21 +111,21 @@ export function CustomSolutions() {
             </div>
 
             {/* Action CTA Button */}
-            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-              <Button size="lg" asChild className="rounded-full font-bold px-8 py-6 text-base bg-[#0768C7] hover:bg-[#0553A1] text-white transition-colors duration-200">
-                <Link href="/contact" className="inline-flex items-center gap-2">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
+              <Button size="lg" asChild className="w-full sm:w-auto min-h-[48px] rounded-full font-bold px-8 py-3.5 text-base bg-[#0768C7] hover:bg-[#0553A1] text-white transition-colors duration-200">
+                <Link href="/contact" className="inline-flex items-center justify-center gap-2">
                   Talk to an Expert 
                   <ArrowRight className="w-5 h-5" />
                 </Link>
               </Button>
-              <span className="text-xs text-slate-500 font-medium">
+              <span className="text-xs text-slate-500 font-medium text-center sm:text-left">
                 Free 30-min architectural audit
               </span>
             </div>
           </div>
 
           {/* Right Column: Capability Grid */}
-          <div className="w-full lg:w-7/12 bg-[#F4F7FB] rounded-3xl p-6 sm:p-8 border border-slate-200/80">
+          <div className="w-full lg:w-7/12 bg-[#F4F7FB] rounded-3xl p-4 sm:p-8 border border-slate-200/80">
             <div className="mb-5 pb-3 border-b border-slate-200">
               <h3 className="text-base sm:text-lg font-bold text-[#0D2547]">
                 Custom Solutions Can Include

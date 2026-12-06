@@ -25,17 +25,17 @@ export function WhyFlexiblePricing() {
   ];
 
   return (
-    <section className="py-20 md:py-28 bg-[#F4F7FB] border-b border-slate-200">
-      <div className="container mx-auto px-6 max-w-7xl">
-        <div className="flex flex-col lg:flex-row gap-12 lg:gap-16 items-center">
+    <section className="py-12 md:py-20 lg:py-28 bg-[#F4F7FB] border-b border-slate-200">
+      <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
+        <div className="flex flex-col lg:flex-row gap-8 sm:gap-12 lg:gap-16 items-center">
           
           {/* Left Column */}
-          <div className="w-full lg:w-5/12 text-center lg:text-left">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0D2547] mb-4 leading-tight">
+          <div className="w-full lg:w-5/12 text-left sm:text-center lg:text-left">
+            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0D2547] mb-3 sm:mb-4 leading-tight">
               Why Choose Flexible IT Pricing?
             </h2>
 
-            <p className="text-xl font-bold text-[#0768C7] mb-5">
+            <p className="text-lg sm:text-xl font-bold text-[#0768C7] mb-4 sm:mb-5">
               Your IT Requirements Aren&apos;t One-Size-Fits-All
             </p>
 
@@ -49,13 +49,13 @@ export function WhyFlexiblePricing() {
           </div>
 
           {/* Right Column: 4 White Light Theme Cards */}
-          <div className="w-full lg:w-7/12 grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div className="w-full lg:w-7/12 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
             {benefits.map((benefit, idx) => {
               const Icon = benefit.icon;
               return (
                 <div 
                   key={idx} 
-                  className="group bg-white p-7 rounded-3xl border border-slate-200 hover:border-[#0768C7]/40 transition-colors duration-200 flex flex-col justify-between"
+                  className="group bg-white p-6 sm:p-7 rounded-3xl border border-slate-200 hover:border-[#0768C7]/40 transition-colors duration-200 flex flex-col justify-between"
                 >
                   <div>
                     <div className="w-12 h-12 rounded-2xl flex items-center justify-center bg-[#E8F2FC] text-[#0768C7] border border-[#0768C7]/20 mb-5 transition-colors duration-200 group-hover:bg-[#0768C7] group-hover:text-white">
