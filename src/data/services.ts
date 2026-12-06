@@ -194,7 +194,7 @@ export const servicesData: Record<string, ServiceData> = {
     bottomSectionContent: {
       enabled: true,
       title: "Our *Hardware Support* Process",
-      subtitle: "From Hardware Problems to Reliable Solutions\n\nHardware issues can range from a simple peripheral failure to a critical workstation or server problem. Our structured support process helps us understand the issue, identify the actual cause, apply the right solution, and make sure the equipment is ready for continued use.\n\nWe focus on practical solutions—whether that means repairing the existing equipment, replacing a faulty component, upgrading the system, or recommending replacement when the hardware is no longer suitable.",
+      subtitle: "From Hardware Problems to Reliable Solutions\n\nHardware issues can range from a simple peripheral failure to a critical workstation or server problem. Our structured support process helps us understand the issue, identify the actual cause, apply the right solution, and make sure the equipment is ready for continued use.\n\nWe focus on practical solutions, whether that means repairing the existing equipment, replacing a faulty component, upgrading the system, or recommending replacement when the hardware is no longer suitable.",
       steps: [
         {
           number: "01",
@@ -300,7 +300,7 @@ export const servicesData: Record<string, ServiceData> = {
     ],
     featureListSection: {
       title: "How *Software Support* Helps Your Business",
-      subtitle: "Keep Your Team Productive and Your Applications Running Smoothly\n\nSoftware problems can quickly affect employee productivity, customer service, and day-to-day operations. From application errors and compatibility issues to updates, configuration problems, and performance slowdowns, even a small software issue can create unnecessary disruption.\n\nOur software support helps keep your applications, operating systems, and business tools stable, updated, and ready for everyday use — while addressing problems before they turn into recurring interruptions.",
+      subtitle: "Keep Your Team Productive and Your Applications Running Smoothly\n\nSoftware problems can quickly affect employee productivity, customer service, and day-to-day operations. From application errors and compatibility issues to updates, configuration problems, and performance slowdowns, even a small software issue can create unnecessary disruption.\n\nOur software support helps keep your applications, operating systems, and business tools stable, updated, and ready for everyday use, while addressing problems before they turn into recurring interruptions.",
       features: [
         {
           number: "01",
@@ -390,7 +390,7 @@ export const servicesData: Record<string, ServiceData> = {
     },
     whoWeServeHeading: "*Software Services* Built for Your *Organization*",
     ctaTitle: "Let’s Keep Your Software Working for Your Business",
-    ctaText: "Your software should help your team work faster—not become another obstacle to getting work done. From troubleshooting everyday application issues to supporting your broader software environment, we're here to keep your technology reliable.",
+    ctaText: "Your software should help your team work faster, not become another obstacle to getting work done. From troubleshooting everyday application issues to supporting your broader software environment, we're here to keep your technology reliable.",
     ctaButton: "Get Software Support",
     ctaButton2: "Talk to an IT Expert",
     ctaSupportingText: "Reliable software support. Faster solutions. Smoother business operations."
@@ -562,7 +562,7 @@ export const servicesData: Record<string, ServiceData> = {
     heroVideo: "/videos/cloud_services_hero.mp4",
     heroDescription: "Move beyond traditional infrastructure with cloud solutions designed around your business needs. We help organizations adopt, manage, secure, and optimize cloud environments while improving scalability, accessibility, and operational efficiency.",
     overviewImage: "/images/cloud_services_overview.png",
-    overviewHeading: "Your Technology Should Support Your Business — *Not Slow It Down.*",
+    overviewHeading: "Your Technology Should Support Your Business, *Not Slow It Down.*",
     overviewSubtitle: "Flexible cloud solutions built for reliable, secure, and scalable business operations.",
     overviewText: [
       "Cloud technology gives businesses the ability to access applications, data, and IT resources from virtually anywhere. But without the right strategy, moving to the cloud can also introduce challenges around security, performance, cost, scalability, and ongoing management.",
@@ -663,7 +663,7 @@ export const servicesData: Record<string, ServiceData> = {
     bottomSectionContent: {
       enabled: true,
       title: "A *Smarter Way* to Move, Manage & Optimize Your *Cloud*",
-      subtitle: "Moving to the cloud is more than simply transferring applications and data. A successful cloud environment needs the right planning, security, architecture, and ongoing management.\n\nOur structured approach helps businesses move to the cloud with greater clarity and control — from understanding your current environment to continuously improving performance, security, and efficiency.",
+      subtitle: "Moving to the cloud is more than simply transferring applications and data. A successful cloud environment needs the right planning, security, architecture, and ongoing management.\n\nOur structured approach helps businesses move to the cloud with greater clarity and control, from understanding your current environment to continuously improving performance, security, and efficiency.",
       steps: [
         {
           number: "01",
@@ -764,7 +764,7 @@ export const servicesData: Record<string, ServiceData> = {
     ],
     featureListSection: {
       title: "How *Cybersecurity* Helps Your Business",
-      subtitle: "Stay Protected Without Slowing Your Business Down\n\nCybersecurity is about more than reacting to attacks after they happen. A strong security approach helps identify risks early, protect important business resources, and reduce the potential impact of security incidents.\n\nOur cybersecurity services help businesses strengthen their security across devices, accounts, networks, applications, and data—so your team can work confidently while your critical information remains better protected.",
+      subtitle: "Stay Protected Without Slowing Your Business Down\n\nCybersecurity is about more than reacting to attacks after they happen. A strong security approach helps identify risks early, protect important business resources, and reduce the potential impact of security incidents.\n\nOur cybersecurity services help businesses strengthen their security across devices, accounts, networks, applications, and data, so your team can work confidently while your critical information remains better protected.",
       features: [
         {
           number: "01",
@@ -856,7 +856,7 @@ export const servicesData: Record<string, ServiceData> = {
         {
           number: "02",
           title: "Protect",
-          description: "Strengthen the Security of Your IT Environment\n\nBased on the assessment, we help implement appropriate security controls designed around your business requirements. Protection should cover more than just individual devices—it should extend across users, systems, networks, applications, and data.\n\nProtection measures may include:\n\n• Endpoint security\n• Access and permission controls\n• Multi-factor authentication\n• Firewall and network security\n• Software and security updates\n• Backup and recovery measures\n• Security configuration improvements\n\nGoal: Reduce avoidable security weaknesses and create stronger layers of protection."
+          description: "Strengthen the Security of Your IT Environment\n\nBased on the assessment, we help implement appropriate security controls designed around your business requirements. Protection should cover more than just individual devices; it should extend across users, systems, networks, applications, and data.\n\nProtection measures may include:\n\n• Endpoint security\n• Access and permission controls\n• Multi-factor authentication\n• Firewall and network security\n• Software and security updates\n• Backup and recovery measures\n• Security configuration improvements\n\nGoal: Reduce avoidable security weaknesses and create stronger layers of protection."
         },
         {
           number: "03",
@@ -945,7 +945,7 @@ export const servicesData: Record<string, ServiceData> = {
     ],
     featureListSection: {
       title: "How *Managed IT Services* Help Your Business",
-      subtitle: "Stay Focused on Your Business While We Manage Your IT\n\nManaging technology requires continuous attention—from monitoring systems and maintaining devices to troubleshooting issues and supporting employees. Our Managed IT Services take a proactive approach to your IT environment, helping keep your systems reliable, your employees productive, and your technology aligned with your business requirements.",
+      subtitle: "Stay Focused on Your Business While We Manage Your IT\n\nManaging technology requires continuous attention, from monitoring systems and maintaining devices to troubleshooting issues and supporting employees. Our Managed IT Services take a proactive approach to your IT environment, helping keep your systems reliable, your employees productive, and your technology aligned with your business requirements.",
       features: [
         {
           number: "01",
@@ -955,7 +955,7 @@ export const servicesData: Record<string, ServiceData> = {
         {
           number: "02",
           title: "Improve System Reliability",
-          description: "Your business technology needs to work consistently—not just when something goes wrong. Ongoing IT management helps keep hardware, software, networks, cloud environments, and other essential systems properly maintained and configured. Regular checks and maintenance can help create a more stable IT environment and reduce recurring technical problems."
+          description: "Your business technology needs to work consistently, not just when something goes wrong. Ongoing IT management helps keep hardware, software, networks, cloud environments, and other essential systems properly maintained and configured. Regular checks and maintenance can help create a more stable IT environment and reduce recurring technical problems."
         },
         {
           number: "03",
@@ -1102,7 +1102,7 @@ export const servicesData: Record<string, ServiceData> = {
     ],
     featureListSection: {
       title: "How *Remote Support* Helps Your Business",
-      subtitle: "Solve IT Problems Faster. Keep Your Business Moving.\n\nNot every IT issue requires a technician to be physically present. Remote support allows our technicians to securely access, troubleshoot, and resolve many software, system, and connectivity problems without waiting for an on-site visit.\n\nBy providing technical assistance remotely, businesses can respond to everyday IT issues faster, reduce interruptions, and keep employees productive — wherever they are working.",
+      subtitle: "Solve IT Problems Faster. Keep Your Business Moving.\n\nNot every IT issue requires a technician to be physically present. Remote support allows our technicians to securely access, troubleshoot, and resolve many software, system, and connectivity problems without waiting for an on-site visit.\n\nBy providing technical assistance remotely, businesses can respond to everyday IT issues faster, reduce interruptions, and keep employees productive wherever they are working.",
       features: [
         {
           number: "01",
@@ -1139,7 +1139,7 @@ export const servicesData: Record<string, ServiceData> = {
     bottomSectionContent: {
       enabled: true,
       title: "Our *Remote Support* Process",
-      subtitle: "Simple, Fast & Focused on Getting You Back to Work\n\nRemote IT support should be straightforward. Our structured process helps us understand the problem, investigate the cause, apply the right solution, and confirm that your system is working properly — without requiring an unnecessary on-site visit.",
+      subtitle: "Simple, Fast & Focused on Getting You Back to Work\n\nRemote IT support should be straightforward. Our structured process helps us understand the problem, investigate the cause, apply the right solution, and confirm that your system is working properly without requiring an unnecessary on-site visit.",
       steps: [
         {
           number: "01",
@@ -1320,5 +1320,560 @@ export const servicesData: Record<string, ServiceData> = {
         }
       ]
     }
+  },
+
+  "server-and-storage": {
+    id: "server-and-storage",
+    slug: "server-and-storage",
+    heroHeading: {
+      start: "Resilient ",
+      highlight: "Server & Storage",
+      end: " Infrastructure for Business Continuity"
+    },
+    heroDescription: "Design, commission, and maintain dependable server rooms, Active Directory domains, shared file systems, virtualization clusters, and resilient local or tape backup repositories built for continuous uptime.",
+    overviewHeading: "Dependable Compute and Storage at the *Core of Your Operations*.",
+    overviewSubtitle: "Structured server architecture, centralized identity, and verified backup recovery.",
+    overviewText: [
+      "Your servers, directory services, and shared storage arrays anchor every database, accounting application, and user login across your company. Misconfigured permissions, unmonitored RAID arrays, or untested backups can expose critical business records to prolonged downtime.",
+      "Our Server & Storage practice covers the full lifecycle from physical server installation and Windows Server hardening to virtualization, NAS and SAN storage expansion, and air-gapped LTO tape libraries."
+    ],
+    whatWeProvideHeading: "Complete *Server & Storage* Capabilities",
+    benefitsHeading: "Why Businesses Trust Our *Server & Storage* Engineering",
+    whatWeProvide: [
+      {
+        title: "Core Server Roles",
+        items: [
+          "Server Installation",
+          "Windows Server",
+          "Active Directory",
+          "Domain Controller"
+        ]
+      },
+      {
+        title: "Storage & File Sharing",
+        items: [
+          "File Server",
+          "NAS Deployment",
+          "Enterprise Storage",
+          "Permission Governance"
+        ]
+      },
+      {
+        title: "Virtualization",
+        items: [
+          "Hyper-V & VMware",
+          "P2V Consolidation",
+          "Resource Tuning",
+          "Host Failover Readiness"
+        ]
+      },
+      {
+        title: "Backup & Archiving",
+        items: [
+          "Backup Server",
+          "3-2-1 Backup Policies",
+          "Tape Drive & Library",
+          "Restore Verification"
+        ]
+      }
+    ],
+    benefits: [
+      "High-availability authentication and directory health",
+      "Clean NTFS permissions and structured shared drives",
+      "Higher hardware utilization through virtualization",
+      "Ransomware-resilient local and air-gapped backups",
+      "Proactive RAID, thermal, and drive-health alerting",
+      "Documented server builds and recovery runbooks"
+    ],
+    bottomSectionContent: {
+      enabled: true,
+      title: "Our *Server & Storage* Delivery Process",
+      subtitle: "From workload sizing to verified restore drills, we build server infrastructure that remains clean, predictable, and easy to maintain.",
+      steps: [
+        {
+          number: "01",
+          title: "Assess & Size",
+          description: "Measure compute, memory, IOPS, and retention needs.\n\nWe review current workloads, user concurrency, growth projections, and recovery time objectives before specifying server and storage architecture."
+        },
+        {
+          number: "02",
+          title: "Build & Harden",
+          description: "Commission hardware, RAID, and directory services cleanly.\n\nWe configure out-of-band management, hardware RAID, Windows Server or hypervisor hosts, Active Directory replication, and strict access controls."
+        },
+        {
+          number: "03",
+          title: "Protect & Verify",
+          description: "Validate backups and storage resilience.\n\nWe implement automated backup servers, NAS snapshots, and LTO tape schedules, then verify recoverability with documented restore tests."
+        }
+      ]
+    },
+    ctaTitle: "Ready to Strengthen Your Server & Storage Environment?",
+    ctaText: "Talk to our infrastructure engineers about new server builds, virtualization consolidation, NAS expansion, or reliable backup recovery.",
+    ctaButton: "Book a Server Consultation",
+    ctaButton2: "Explore All Services",
+    ctaSupportingText: "Stable compute. Protected storage. Verified recovery."
+  },
+
+  "it-infrastructure-projects": {
+    id: "it-infrastructure-projects",
+    slug: "it-infrastructure-projects",
+    heroHeading: {
+      start: "Turnkey ",
+      highlight: "IT Infrastructure Projects",
+      end: " Delivered On Time"
+    },
+    heroDescription: "Plan and execute new office IT setups, zero-disruption office relocations, dedicated server rooms, enterprise Wi-Fi rollouts, CCTV, firewall deployments, data center racks, and boardroom AV under one accountable engineering team.",
+    overviewHeading: "From Bare Shell to *Day-One Operational Readiness*.",
+    overviewSubtitle: "Structured project execution across cabling, networking, surveillance, server rooms, and AV.",
+    overviewText: [
+      "Opening a new office, moving headquarters, or upgrading multi-floor infrastructure requires tight coordination across ISPs, interior contractors, electrical teams, and hardware vendors. Fragmented contractors lead to missed deadlines and undocumented wiring.",
+      "Our IT Infrastructure Projects team owns every milestone from floorplan port mapping and structured cabling to firewall cutover, CCTV NVR commissioning, and boardroom AV testing."
+    ],
+    whatWeProvideHeading: "End-to-End *Project Execution* Across Every Layer",
+    benefitsHeading: "How Structured *Infrastructure Delivery* Protects Your Timeline",
+    whatWeProvide: [
+      {
+        title: "Workplace Build & Moves",
+        items: [
+          "New Office IT Setup",
+          "Office Relocation",
+          "Desk & Rack Commissioning",
+          "ISP Cutover Coordination"
+        ]
+      },
+      {
+        title: "Network & Security Edge",
+        items: [
+          "Network Setup",
+          "Wi-Fi Deployment",
+          "Firewall Deployment",
+          "VLAN & Routing Design"
+        ]
+      },
+      {
+        title: "Core Rooms & Data Centers",
+        items: [
+          "Server Room Build-outs",
+          "Data Center Solutions",
+          "Rack & PDU Organization",
+          "Environmental Monitoring"
+        ]
+      },
+      {
+        title: "Surveillance & Collaboration",
+        items: [
+          "CCTV Infrastructure",
+          "NVR Storage Sizing",
+          "AV Solutions",
+          "Conferencing Room Setup"
+        ]
+      }
+    ],
+    benefits: [
+      "Single accountable team from survey to handover",
+      "Weekend and off-hours relocations that protect uptime",
+      "Laser-labeled patch panels and as-built documentation",
+      "Clean separation of corporate, guest, CCTV, and AV traffic",
+      "Verified RF coverage and throughput before staff move in",
+      "Predictable milestone tracking and hardware BOM accuracy"
+    ],
+    bottomSectionContent: {
+      enabled: true,
+      title: "Our *Infrastructure Project* Methodology",
+      subtitle: "Disciplined engineering stages eliminate last-minute move-in surprises and deliver maintainable, documented offices.",
+      steps: [
+        {
+          number: "01",
+          title: "Survey & Design",
+          description: "Map every port, access point, camera, and rack before cabling begins.\n\nWe inspect floorplans, electrical pathways, and ISP entry points to produce a complete bill of materials and deployment schedule."
+        },
+        {
+          number: "02",
+          title: "Build & Stage",
+          description: "Install structured cabling, racks, firewalls, and AV cleanly.\n\nWe pre-configure switches, firewalls, and access points off-site, then execute tidy physical installation and termination."
+        },
+        {
+          number: "03",
+          title: "Test & Handover",
+          description: "Verify every link, camera feed, and conference room before launch.\n\nWe run speed, failover, and coverage checks, deliver complete port maps, and provide day-one floor support."
+        }
+      ]
+    },
+    ctaTitle: "Planning an Office Build-Out or Relocation?",
+    ctaText: "Share your floorplan and target move-in date with our project engineers for a clear scope, BOM, and execution plan.",
+    ctaButton: "Plan Your IT Project",
+    ctaButton2: "Talk to a Project Lead",
+    ctaSupportingText: "Clean cabling. Reliable networks. On-schedule handovers."
+  },
+
+  "hardware-solutions": {
+    id: "hardware-solutions",
+    slug: "hardware-solutions",
+    heroHeading: {
+      start: "Genuine Enterprise ",
+      highlight: "Hardware Solutions",
+      end: " Built to Last"
+    },
+    heroDescription: "Source, configure, and deploy commercial laptops, desktops, enterprise servers, ergonomic monitors, UPS systems, networking hardware, storage arrays, and genuine accessories matched precisely to your business workloads.",
+    overviewHeading: "The Right Hardware, *Properly Sized and Ready to Work*.",
+    overviewSubtitle: "Commercial reliability, OEM warranty alignment, and pre-deployment configuration.",
+    overviewText: [
+      "Buying mismatched consumer hardware or unverified components creates recurring bottlenecks, warranty headaches, and premature device replacements. Every department has distinct compute, memory, display, and power requirements.",
+      "Our Hardware Solutions team helps you select authentic business-grade equipment across leading OEMs, pre-images devices to your standards, and supports warranty and lifecycle planning."
+    ],
+    whatWeProvideHeading: "Business-Grade *Hardware* Across Every Desk and Rack",
+    benefitsHeading: "Why Companies Source *IT Hardware* Through Us",
+    whatWeProvide: [
+      {
+        title: "End-User Computing",
+        items: [
+          "Commercial Laptops",
+          "Office & Tower Desktops",
+          "Ergonomic Monitors",
+          "Docks & Accessories"
+        ]
+      },
+      {
+        title: "Compute & Storage",
+        items: [
+          "Rack & Tower Servers",
+          "NAS & SAN Storage",
+          "Enterprise Drives",
+          "RAID & Memory Upgrades"
+        ]
+      },
+      {
+        title: "Network & Power",
+        items: [
+          "Networking Equipment",
+          "Managed Switches & APs",
+          "Desktop & Rack UPS",
+          "Surge & PDU Protection"
+        ]
+      },
+      {
+        title: "Deployment Readiness",
+        items: [
+          "Workload Sizing",
+          "Pre-Deployment Imaging",
+          "Asset Tagging",
+          "OEM Warranty Alignment"
+        ]
+      }
+    ],
+    benefits: [
+      "Eliminate guesswork with workload-matched specifications",
+      "Genuine commercial-series hardware with full OEM warranties",
+      "Standardized configurations across teams for easier support",
+      "Pre-imaged and asset-tagged delivery ready for immediate use",
+      "Compatible optics, docks, and cables bundled cleanly",
+      "Longer equipment lifespan and predictable refresh planning"
+    ],
+    ctaTitle: "Need Help Sizing or Sourcing Business Hardware?",
+    ctaText: "Tell us about your team roles, server workloads, or office expansion and get an accurate, transparent hardware recommendation.",
+    ctaButton: "Request Hardware Quote",
+    ctaButton2: "Talk to a Specialist",
+    ctaSupportingText: "Authentic gear. Accurate sizing. Ready on arrival."
+  },
+
+  "it-equipment-rental": {
+    id: "it-equipment-rental",
+    slug: "it-equipment-rental",
+    heroHeading: {
+      start: "Flexible ",
+      highlight: "IT Equipment Rental",
+      end: " Without Capital Lock-Up"
+    },
+    heroDescription: "Scale computing power on demand with tested, ready-to-deploy laptops, desktops, high-RAM engineering workstations, enterprise servers, and crisp business monitors on flexible short-term or long-term rental plans.",
+    overviewHeading: "Scale Your Fleet Instantly, *Pay Only for What You Use*.",
+    overviewSubtitle: "Tested commercial hardware with rapid swap support included.",
+    overviewText: [
+      "Short-term projects, seasonal staffing surges, training workshops, audits, and hardware lead-time delays should never stall business execution or force heavy upfront capital purchases.",
+      "Our IT Equipment Rental fleet delivers uniform, pre-tested business laptops, desktop bundles, GPU workstations, servers, and monitors directly to your site with maintenance coverage included."
+    ],
+    whatWeProvideHeading: "Ready-to-Deploy *Rental Hardware* for Any Timeline",
+    benefitsHeading: "Advantages of *Flexible IT Rentals*",
+    whatWeProvide: [
+      {
+        title: "Mobility & Desk Fleets",
+        items: [
+          "Laptop Rental",
+          "Desktop Rental",
+          "Monitor Rental",
+          "Pre-Loaded OS & Apps"
+        ]
+      },
+      {
+        title: "High-Performance Compute",
+        items: [
+          "Workstation Rental",
+          "CAD & GPU Systems",
+          "Server Rental",
+          "Migration Swing Hardware"
+        ]
+      },
+      {
+        title: "Deployment & Logistics",
+        items: [
+          "Uniform Matched Batches",
+          "Doorstep Delivery",
+          "On-Site Setup Options",
+          "Scheduled Collection"
+        ]
+      },
+      {
+        title: "Reliability Included",
+        items: [
+          "Pre-Dispatch QA Testing",
+          "Rapid Swap Guarantee",
+          "Flexible Extensions",
+          "Weekly to Multi-Quarter Terms"
+        ]
+      }
+    ],
+    benefits: [
+      "Preserve working capital during projects and hiring surges",
+      "Uniform hardware batches ready for training and assessments",
+      "Zero maintenance burden with rapid swap-out coverage",
+      "Fast turnaround for urgent audit, event, or DR needs",
+      "Scale quantities up or down smoothly as projects evolve",
+      "Access specialized GPU workstations without permanent purchase"
+    ],
+    ctaTitle: "Need Laptops, Workstations, or Servers on Rent?",
+    ctaText: "Share your required specifications, quantity, and rental duration to receive fast availability and pricing.",
+    ctaButton: "Request Rental Fleet",
+    ctaButton2: "Contact Rental Desk",
+    ctaSupportingText: "Zero capex. Tested fleets. Rapid replacement support."
+  },
+
+  "peripherals-and-accessories": {
+    id: "peripherals-and-accessories",
+    slug: "peripherals-and-accessories",
+    heroHeading: {
+      start: "Peripherals and ",
+      highlight: "Accessories",
+      end: " (Coming Soon)"
+    },
+    heroDescription: "Our dedicated supply catalog for SSD and RAM upgrades, replacement monitors, genuine laptop batteries, power adaptors, LCD panels, keyboards and mice, headsets, LTO tape cartridges, and barcode labels is launching soon.",
+    overviewHeading: "Genuine Parts, Upgrades, and Consumables, *Launching Soon*.",
+    overviewSubtitle: "Coming Soon: Dedicated ordering for compatible spares, upgrades, and IT consumables.",
+    overviewText: [
+      "We are finalizing our dedicated Peripherals and Accessories catalog so businesses can source verified replacement parts, workstation memory and SSD upgrades, ergonomic desk peripherals, and specialized tape and barcode consumables from a single trusted catalog.",
+      "While this standalone category is currently marked Coming Soon for direct self-service ordering, existing managed support and hardware clients can inquire with our team for urgent part compatibility checks."
+    ],
+    whatWeProvideHeading: "Upcoming *Peripherals & Spares* Catalog",
+    benefitsHeading: "What Our Upcoming *Accessories Line* Will Deliver",
+    whatWeProvide: [
+      {
+        title: "System Upgrades & Displays",
+        items: [
+          "SSD/ RAM Modules",
+          "Office Monitors",
+          "Replacement LCD Screens",
+          "Compatibility Verification"
+        ]
+      },
+      {
+        title: "Power & Mobility Spares",
+        items: [
+          "Genuine Laptop Batteries",
+          "OEM Power Adaptors",
+          "USB-C & Barrel Chargers",
+          "Travel Replacement Kits"
+        ]
+      },
+      {
+        title: "Desk & Audio Peripherals",
+        items: [
+          "Key Board & Mice Combos",
+          "Noise-Canceling Headsets",
+          "Webcams & Speakerphones",
+          "Ergonomic Replacements"
+        ]
+      },
+      {
+        title: "Archive & Warehouse Media",
+        items: [
+          "LTO Tape Cartridges",
+          "Barcode Labels & Ribbons",
+          "Serialized Asset Tags",
+          "Cleaning Cartridges"
+        ]
+      }
+    ],
+    benefits: [
+      "Part-number verified compatibility before dispatch",
+      "Authentic OEM batteries, chargers, and display panels",
+      "Extend laptop and desktop lifespan with SSD/RAM kits",
+      "Reliable stock planning for LTO tapes and thermal labels",
+      "Unified billing alongside your ongoing IT services"
+    ],
+    ctaTitle: "Interested in Upcoming Peripherals & Spare Parts?",
+    ctaText: "Leave an inquiry with your device models or consumable volumes and our team will notify you as soon as this catalog opens.",
+    ctaButton: "Register Your Interest",
+    ctaButton2: "View Available Services",
+    ctaSupportingText: "Verified parts. Genuine consumables. Launching soon."
+  },
+
+  "printer-solution": {
+    id: "printer-solution",
+    slug: "printer-solution",
+    heroHeading: {
+      start: "Reliable ",
+      highlight: "Printer Solution",
+      end: " for Uninterrupted Offices"
+    },
+    heroDescription: "Keep office, departmental, and warehouse printing running smoothly with professional printer setup, centralized shared print queues, preventive Annual Maintenance Contracts (AMC), and authentic toner and fault resolution.",
+    overviewHeading: "Predictable Printing Without *Queue Bottlenecks or Downtime*.",
+    overviewSubtitle: "End-to-end fleet deployment, shared print governance, preventive AMC, and genuine consumables.",
+    overviewText: [
+      "Offline network printers, broken scan-to-folder paths, recurring paper jams, and empty toner cartridges slow down billing, HR, and logistics teams every day. Ad-hoc repairs rarely fix the root cause.",
+      "Our Printer Solution practice standardizes your print environment with static IP reservations, centralized print server queues, scheduled preventive AMC servicing, and dependable OEM consumables."
+    ],
+    whatWeProvideHeading: "Complete *Print Fleet* Management",
+    benefitsHeading: "How Our *Printer Solution* Cuts Daily Friction",
+    whatWeProvide: [
+      {
+        title: "Fleet Deployment",
+        items: [
+          "Office & Enterprise Setup",
+          "Scan-to-Email & SMB",
+          "Duplex & Policy Defaults",
+          "Thermal & Label Printers"
+        ]
+      },
+      {
+        title: "Network Print Governance",
+        items: [
+          "Shared Print Servers",
+          "Static IP Reservations",
+          "GPO Auto-Mapping",
+          "Driver Standardization"
+        ]
+      },
+      {
+        title: "Maintenance & AMC",
+        items: [
+          "Quarterly Preventive Care",
+          "Roller & Fuser Checks",
+          "Priority Jam & Error Fixes",
+          "Annual Maintenance Contracts"
+        ]
+      },
+      {
+        title: "Consumables & Repairs",
+        items: [
+          "Genuine Toners & Drums",
+          "Buffer Stock Planning",
+          "Print Quality Diagnostics",
+          "Spooler Crash Recovery"
+        ]
+      }
+    ],
+    benefits: [
+      "Eliminate recurring offline printer and IP conflict tickets",
+      "Automatic printer mapping for new employee workstations",
+      "Lower wear-and-tear breakdowns via preventive AMC visits",
+      "Crisp, consistent output with genuine OEM toners and drums",
+      "Reliable scan-to-folder and scan-to-email workflows",
+      "Fast priority support for billing and warehouse print desks"
+    ],
+    ctaTitle: "Tired of Daily Printer Jams and Offline Queues?",
+    ctaText: "Speak with our team about standardizing your office printers, setting up shared print queues, or starting a preventive AMC.",
+    ctaButton: "Get Printer Support",
+    ctaButton2: "Explore AMC Options",
+    ctaSupportingText: "Clean queues. Preventive care. Reliable output."
+  },
+
+  "business-consulting": {
+    id: "business-consulting",
+    slug: "business-consulting",
+    heroHeading: {
+      start: "Practical ",
+      highlight: "Business Consulting",
+      end: " for Measurable Performance"
+    },
+    heroDescription: "Consultancy for us is the practice of helping organizations improve their performance through the analysis of existing problems and executing development plans.",
+    overviewHeading: "From Root-Cause Diagnosis to *Executed Development Plans*.",
+    overviewSubtitle: "Consultancy for us is the practice of helping organizations improve their performance through the analysis of existing problems and executing development plans.",
+    overviewText: [
+      "Consultancy for us is the practice of helping organizations improve their performance through the analysis of existing problems and executing development plans. Rather than delivering generic slide decks, we examine how your systems, processes, and technology investments actually operate today.",
+      "Our consultants combine IT performance analysis, candid problem diagnosis, phased strategic roadmaps, infrastructure growth advisory, and hands-on process execution so your organization achieves lasting operational improvements."
+    ],
+    whatWeProvideHeading: "Focused *Advisory & Execution* Capabilities",
+    benefitsHeading: "How Structured *Business Consulting* Drives Results",
+    whatWeProvide: [
+      {
+        title: "Diagnostic Clarity",
+        items: [
+          "IT Performance Analysis",
+          "Existing Problem Diagnosis",
+          "Spend & Vendor Audits",
+          "Bottleneck Identification"
+        ]
+      },
+      {
+        title: "Strategic Planning",
+        items: [
+          "Strategic Development Plans",
+          "Phased IT Roadmaps",
+          "Budget & Refresh Forecasts",
+          "Risk Prioritization"
+        ]
+      },
+      {
+        title: "Growth Architecture",
+        items: [
+          "Infrastructure & Growth Advisory",
+          "Cloud vs On-Premise Decisions",
+          "Multi-Site Scaling Readiness",
+          "Continuity & Resilience Design"
+        ]
+      },
+      {
+        title: "Execution Discipline",
+        items: [
+          "Process Execution & Optimization",
+          "SOP Standardization",
+          "Implementation Oversight",
+          "Measurable KPI Validation"
+        ]
+      }
+    ],
+    benefits: [
+      "Pinpoint root causes of chronic operational and IT friction",
+      "Eliminate redundant software licenses and wasted vendor spend",
+      "Align technology investments directly with business milestones",
+      "Execute realistic development plans with accountable oversight",
+      "Standardize onboarding, support, and security procedures",
+      "Scale smoothly across new teams, tools, and branch offices"
+    ],
+    bottomSectionContent: {
+      enabled: true,
+      title: "Our *Consulting* Engagement Cycle",
+      subtitle: "Consultancy for us is the practice of helping organizations improve their performance through the analysis of existing problems and executing development plans.",
+      steps: [
+        {
+          number: "01",
+          title: "Analyze & Diagnose",
+          description: "Investigate existing problems, workflows, and IT performance objectively.\n\nWe review infrastructure telemetry, recurring ticket patterns, software spend, and stakeholder pain points to uncover true root causes."
+        },
+        {
+          number: "02",
+          title: "Plan Development",
+          description: "Build a practical, prioritized development plan matched to your goals.\n\nWe sequence corrective actions and growth initiatives into realistic phases with clear budgets, owners, and measurable outcomes."
+        },
+        {
+          number: "03",
+          title: "Execute & Optimize",
+          description: "Turn strategy into day-to-day operational improvements.\n\nWe guide implementation, establish repeatable SOPs, verify KPI improvements, and refine processes as your organization grows."
+        }
+      ]
+    },
+    ctaTitle: "Ready to Solve Chronic Bottlenecks and Execute a Clear Plan?",
+    ctaText: "Schedule a discovery conversation with our consulting team to evaluate your existing challenges and map a practical development plan.",
+    ctaButton: "Book a Consulting Session",
+    ctaButton2: "Explore All Services",
+    ctaSupportingText: "Candid diagnosis. Actionable plans. Executed results."
   }
 };
