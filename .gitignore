@@ -60,4 +60,5 @@ next-env.d.ts
 
 
 *.xlsx
+*.zip
 

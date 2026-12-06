@@ -10,7 +10,6 @@ import {
   ShieldCheck,
   Zap,
   HelpCircle,
-  ChevronDown,
   Clock,
   Layers,
   Cpu,
@@ -19,6 +18,7 @@ import {
 } from "lucide-react";
 import type { ServiceData } from "@/data/services";
 import { getServiceCategoryBySlug } from "@/data/servicesCatalog";
+import { ServiceDetailDialog } from "@/components/services/ServiceDetailDialog";
 import { Button } from "@/components/ui/Button";
 
 const cardIcons = [Layers, Server, ShieldCheck, Settings, Cpu];
@@ -35,6 +35,7 @@ const getFeatureIcon = (index: number) => {
 export function ServicePageTemplate({ data }: { data: ServiceData }) {
   const [activeStep, setActiveStep] = React.useState(0);
   const [activeFeature2Tab, setActiveFeature2Tab] = React.useState(0);
+  const [activeDialogIndex, setActiveDialogIndex] = React.useState<number | null>(null);
 
   const catalogCategory = getServiceCategoryBySlug(data.slug);
   const videoSrc = data.heroVideo || "";
@@ -247,10 +248,10 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
             )}
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {catalogCategory.subServices.map((sub) => (
+              {catalogCategory.subServices.map((sub, subIdx) => (
                 <div
                   key={sub.id}
-                  className="bg-[#F4F7FB] rounded-2xl border border-slate-200 p-6 flex flex-col justify-between hover:border-[#0768C7]/40 transition-colors duration-200"
+                  className="bg-[#F4F7FB] rounded-2xl border border-slate-200 p-6 flex flex-col justify-between h-full hover:border-[#0768C7]/40 hover:bg-white transition-colors duration-200"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-3 mb-2">
@@ -268,55 +269,33 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
                     </p>
                   </div>
 
-                  <details className="group mt-5 pt-4 border-t border-slate-200/80">
-                    <summary className="cursor-pointer list-none flex items-center justify-between text-sm font-semibold text-[#0768C7] hover:text-[#0553A1] select-none">
-                      <span>View scope and deliverables</span>
-                      <ChevronDown className="w-4 h-4 transition-transform duration-200 group-open:rotate-180" />
-                    </summary>
-                    <div className="mt-4 space-y-4 text-sm text-slate-700">
-                      <p className="leading-relaxed">{sub.detailedOverview}</p>
-                      <div>
-                        <p className="font-semibold text-[#0D2547] mb-2">
-                          Key Deliverables
-                        </p>
-                        <ul className="space-y-1.5">
-                          {sub.keyDeliverables.map((del, dIdx) => (
-                            <li key={dIdx} className="flex items-start gap-2">
-                              <CheckCircle2 className="w-4 h-4 text-[#0768C7] shrink-0 mt-0.5" />
-                              <span>{del}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                      <div>
-                        <p className="font-semibold text-[#0D2547] mb-2">
-                          Ideal For
-                        </p>
-                        <div className="flex flex-wrap gap-1.5">
-                          {sub.idealFor.map((item, iIdx) => (
-                            <span
-                              key={iIdx}
-                              className="inline-block px-2.5 py-1 rounded-md text-xs bg-white border border-slate-200 text-[#0D2547]"
-                            >
-                              {item}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                      <div className="pt-1">
-                        <Link
-                          href={sub.comingSoon ? "/contact" : `/book?category=${catalogCategory.slug}&service=${sub.slug}`}
-                          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0768C7] hover:text-[#0553A1]"
-                        >
-                          {sub.comingSoon ? "Register interest" : "Request this service"}{" "}
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </Link>
-                      </div>
-                    </div>
-                  </details>
+                  <div className="mt-5 pt-4 border-t border-slate-200/80 flex items-center justify-between gap-3">
+                    <span className="text-xs font-medium text-slate-500">
+                      {sub.keyDeliverables.length} deliverables
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setActiveDialogIndex(subIdx)}
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0768C7] hover:text-[#0553A1] transition-colors cursor-pointer"
+                    >
+                      <span>View scope &amp; deliverables</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                  </div>
                 </div>
               ))}
             </div>
+
+            <ServiceDetailDialog
+              open={activeDialogIndex !== null}
+              onClose={() => setActiveDialogIndex(null)}
+              categoryTitle={catalogCategory.title}
+              categoryNumber={catalogCategory.categoryNumber}
+              categorySlug={catalogCategory.slug}
+              services={catalogCategory.subServices}
+              activeIndex={activeDialogIndex ?? 0}
+              onSelectIndex={(index) => setActiveDialogIndex(index)}
+            />
           </div>
         </section>
       )}

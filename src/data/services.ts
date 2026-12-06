@@ -889,7 +889,6 @@ export const servicesData: Record<string, ServiceData> = {
       highlight: "IT Management",
       end: " Without the Complexity"
     },
-    heroVideo: "/videos/unified_enterprise_it_ecosystem.mp4",
     heroDescription: "Let our IT experts manage your technology environment while you focus on growing your business. Our Managed IT Services provide proactive monitoring, maintenance, support, security, and strategic IT management under one comprehensive solution.",
     overviewImage: "/images/managed_it_overview.png",
     overviewText: [

@@ -153,17 +153,21 @@ src/
 │       ├── on-site-support/page.tsx
 │       ├── remote-support/page.tsx
 │       ├── software-support/page.tsx
+│       ├── web-app-services/page.tsx   # Redirects cleanly to Web & App Services
 │       └── web-design-and-development/page.tsx
+│   └── api/health/route.ts             # Production health check endpoint (GET -> 200 ok)
 ├── components/
 │   ├── about/                          # InteractiveServices, SupportModelCards
 │   ├── book/                           # BookHero, ServiceSelection, ServiceRequestForm, FAQ
 │   ├── contact/                        # FAQSection, WhyContactUs, WhatHappensNext
 │   ├── layout/                         # Header, Footer, CTASection, ServicePageTemplate
 │   ├── pricing/                        # PricingHero, PricingPlans, PricingComparison, FAQ
-│   ├── services/                       # ServicesDirectoryClient, WebDesignDevelopmentClient
+│   ├── services/                       # ServicesDirectoryClient, ServiceDetailDialog, WebDesignDevelopmentClient
 │   └── ui/                             # Button, Input
+├── lib/
+│   └── siteConfig.ts                   # Canonical SITE_URL from NEXT_PUBLIC_SITE_URL
 └── data/
-    ├── servicesCatalog.ts              # Canonical 12-category, 95-item nested catalog
+    ├── servicesCatalog.ts              # Canonical 12-category, 97-item nested catalog
     └── services.ts                     # Detailed ServiceData copy per slug
 ```
 
@@ -215,7 +219,11 @@ npm run lint
 
 ### Environment Variables
 
-No `.env` secrets or external database credentials are required for running the static/SSG site locally.
+Copy `.env.example` to `.env.local` (or set in Hostinger hPanel / VPS environment):
+
+- `NEXT_PUBLIC_SITE_URL`: Canonical public site URL used by `metadataBase`, `sitemap.xml`, and `robots.txt` (for example `https://yourdomain.com`).
+
+No database credentials or API secrets are required.
 
 ---
 
@@ -227,9 +235,16 @@ No `.env` secrets or external database credentials are required for running the 
 
 ---
 
-## Deployment
+## Deployment (Hostinger Node.js Web App / VPS)
 
-Configured for standard Next.js static/SSG deployment on Vercel (`https://eliteglobal-flax.vercel.app`) using `npm run build`.
+This repository is production-ready for **Hostinger Node.js Web App Hosting** (hPanel) and **Hostinger VPS** (PM2 / systemd):
+
+1. **Node Version**: Ensure Node.js `>= 20.0.0` (`engines.node` is set in `package.json`).
+2. **Environment Variable**: Set `NEXT_PUBLIC_SITE_URL=https://your-domain.com` in Hostinger environment settings.
+3. **Build & Start Commands**:
+   - Install & Build: `npm install && npm run build`
+   - Start Server: `npm run start` (Next.js automatically binds to `process.env.PORT || 3000`).
+4. **Health Check**: Verify deployment at `GET /api/health` (`{"status":"ok"}`).
 
 ---
 

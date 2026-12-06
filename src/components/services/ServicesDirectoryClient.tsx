@@ -17,13 +17,13 @@ import {
   Briefcase,
   Search,
   X,
-  ChevronDown,
   CheckCircle2,
   ArrowRight,
   Clock,
   Layers,
 } from "lucide-react";
 import { servicesCatalog, type ServiceCategory } from "@/data/servicesCatalog";
+import { ServiceDetailDialog } from "@/components/services/ServiceDetailDialog";
 import { Button } from "@/components/ui/Button";
 
 const categoryIcons: Record<string, React.ElementType> = {
@@ -48,6 +48,10 @@ function getCategoryIcon(iconName: string): React.ElementType {
 export function ServicesDirectoryClient() {
   const [selectedSlug, setSelectedSlug] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
+  const [dialogTarget, setDialogTarget] = useState<{
+    categorySlug: string;
+    subIndex: number;
+  } | null>(null);
 
   const totalNestedCount = useMemo(
     () =>
@@ -138,8 +142,8 @@ export function ServicesDirectoryClient() {
       </section>
 
       {/* SEARCH & CATEGORY FILTER BAR */}
-      <section className="sticky top-16 md:top-20 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
-        <div className="container mx-auto px-6 md:px-12 lg:px-20 py-4 space-y-4">
+      <section className="md:sticky md:top-[72px] z-30 bg-white border-b border-slate-200">
+        <div className="container mx-auto px-6 md:px-12 lg:px-20 py-4 space-y-3.5">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="relative flex-1 max-w-xl">
               <Search className="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -179,17 +183,17 @@ export function ServicesDirectoryClient() {
           <div
             role="tablist"
             aria-label="Filter services by category"
-            className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar"
+            className="flex flex-wrap items-center gap-2"
           >
             <button
               type="button"
               role="tab"
               aria-selected={selectedSlug === "all"}
               onClick={() => setSelectedSlug("all")}
-              className={`px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors border ${
+              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors border ${
                 selectedSlug === "all"
-                  ? "bg-[#0768C7] text-white border-[#0768C7] shadow-xs"
-                  : "bg-[#F4F7FB] text-[#0D2547] border-slate-200 hover:border-[#0768C7]/40"
+                  ? "bg-[#0768C7] text-white border-[#0768C7]"
+                  : "bg-[#F4F7FB] text-[#0D2547] border-slate-200 hover:border-[#0768C7]/40 hover:bg-[#E8F2FC]/50"
               }`}
             >
               All Categories ({servicesCatalog.length})
@@ -204,10 +208,10 @@ export function ServicesDirectoryClient() {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setSelectedSlug(category.slug)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors border inline-flex items-center gap-1.5 ${
+                  className={`px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors border inline-flex items-center gap-1.5 ${
                     isSelected
-                      ? "bg-[#0768C7] text-white border-[#0768C7] shadow-xs"
-                      : "bg-[#F4F7FB] text-[#0D2547] border-slate-200 hover:border-[#0768C7]/40"
+                      ? "bg-[#0768C7] text-white border-[#0768C7]"
+                      : "bg-[#F4F7FB] text-[#0D2547] border-slate-200 hover:border-[#0768C7]/40 hover:bg-[#E8F2FC]/50"
                   }`}
                 >
                   <span>
@@ -327,12 +331,12 @@ export function ServicesDirectoryClient() {
                     </div>
                   </div>
 
-                  {/* NESTED SERVICES DISCLOSURE CARDS */}
+                  {/* NESTED SERVICES CARDS */}
                   <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 pt-8">
-                    {category.subServices.map((sub) => (
+                    {category.subServices.map((sub, subIdx) => (
                       <div
                         key={sub.id}
-                        className="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between hover:border-[#0768C7]/40 hover:shadow-sm transition-all"
+                        className="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between h-full hover:border-[#0768C7]/40 hover:shadow-sm transition-all"
                       >
                         <div>
                           <div className="flex items-start justify-between gap-2.5">
@@ -350,67 +354,24 @@ export function ServicesDirectoryClient() {
                           </p>
                         </div>
 
-                        <details className="group mt-4 pt-3 border-t border-slate-100">
-                          <summary className="cursor-pointer list-none flex items-center justify-between text-xs font-bold uppercase tracking-wide text-[#0768C7] hover:text-[#0553A1] select-none">
-                            <span>Expand deliverables &amp; scope</span>
-                            <ChevronDown className="w-4 h-4 transition-transform duration-200 group-open:rotate-180" />
-                          </summary>
-
-                          <div className="mt-4 space-y-3.5 text-sm text-slate-700">
-                            <p className="leading-relaxed">
-                              {sub.detailedOverview}
-                            </p>
-
-                            <div>
-                              <p className="font-semibold text-[#0D2547] mb-1.5">
-                                Key Deliverables
-                              </p>
-                              <ul className="space-y-1.5">
-                                {sub.keyDeliverables.map((del, dIdx) => (
-                                  <li
-                                    key={dIdx}
-                                    className="flex items-start gap-2 text-xs sm:text-sm"
-                                  >
-                                    <CheckCircle2 className="w-4 h-4 text-[#0768C7] shrink-0 mt-0.5" />
-                                    <span>{del}</span>
-                                  </li>
-                                ))}
-                              </ul>
-                            </div>
-
-                            <div>
-                              <p className="font-semibold text-[#0D2547] mb-1.5">
-                                Ideal For
-                              </p>
-                              <div className="flex flex-wrap gap-1.5">
-                                {sub.idealFor.map((tag, tIdx) => (
-                                  <span
-                                    key={tIdx}
-                                    className="inline-block px-2.5 py-1 rounded-md text-xs bg-[#F4F7FB] border border-slate-200 text-[#0D2547]"
-                                  >
-                                    {tag}
-                                  </span>
-                                ))}
-                              </div>
-                            </div>
-
-                            <div className="pt-1">
-                              <Link
-                                href={
-                                  sub.comingSoon
-                                    ? "/contact"
-                                    : `/book?category=${category.slug}&service=${sub.slug}`
-                                }
-                                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0768C7] hover:text-[#0553A1]"
-                              >
-                                {sub.comingSoon
-                                  ? "Notify me when available"
-                                  : `Book ${sub.title}`}{" "}
-                                <ArrowRight className="w-3.5 h-3.5" />
-                              </Link>
-                            </div>
-                          </div>
-                        </details>
+                        <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                          <span className="text-xs font-medium text-slate-500">
+                            {sub.keyDeliverables.length} deliverables
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setDialogTarget({
+                                categorySlug: category.slug,
+                                subIndex: subIdx,
+                              })
+                            }
+                            className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-[#0768C7] hover:text-[#0553A1] transition-colors cursor-pointer"
+                          >
+                            <span>View deliverables &amp; scope</span>
+                            <ArrowRight className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
                       </div>
                     ))}
                   </div>
@@ -420,6 +381,27 @@ export function ServicesDirectoryClient() {
           )}
         </div>
       </section>
+
+      {(() => {
+        const activeCat = dialogTarget
+          ? filteredCategories.find((c) => c.slug === dialogTarget.categorySlug)
+          : null;
+        if (!activeCat || !dialogTarget) return null;
+        return (
+          <ServiceDetailDialog
+            open={true}
+            onClose={() => setDialogTarget(null)}
+            categoryTitle={activeCat.title}
+            categoryNumber={activeCat.categoryNumber}
+            categorySlug={activeCat.slug}
+            services={activeCat.subServices}
+            activeIndex={dialogTarget.subIndex}
+            onSelectIndex={(index) =>
+              setDialogTarget({ categorySlug: activeCat.slug, subIndex: index })
+            }
+          />
+        );
+      })()}
 
       {/* BOTTOM CTA */}
       <section className="py-16 md:py-20 bg-[#F4F7FB] border-t border-slate-200">

@@ -191,3 +191,17 @@
   - **Clickjacking & Security Misconfiguration / Exposed Secrets**: Status `Verified`. `next.config.ts` enforces `X-Frame-Options: SAMEORIGIN`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Cross-Origin-Opener-Policy: same-origin`, and `Permissions-Policy`. Scan of `src/` and root found zero `.env` files, zero API keys, zero private keys, and zero `process.env` secret reads.
   - **Auth / IDOR / SQLi / Command Injection / SSRF / CSRF / File Upload / Path Traversal**: Status `Not Applicable` (pure static/SSG frontend with no server endpoints, database, auth, or file upload handlers).
 - **Pre-Push Decision**: **Approved** (clean tracked diff, zero secrets, passing production build).
+
+### 2026-12-06 - Footer Redesign, Web & App Services, Dialog Cards & Hostinger Production Readiness
+- **User Request**: Redesign Footer, restore/elevate Web & App Services page, fix horizontal category filter scrollbar on `/services`, replace stretching inline `<details>` cards with a clean alternate detail view, and prepare the app for Hostinger Node.js Web App / VPS deployment.
+- **Work Completed**:
+  - Redesigned `src/components/layout/Footer.tsx` into a 4-column enterprise light footer without dead newsletter/404 links.
+  - Renamed Category 11 in `src/data/servicesCatalog.ts` to `Web & App Services`, added `Custom Web Applications` and `Mobile & Progressive Web Apps`, updated `WebDesignDevelopmentClient.tsx` and `web-design-and-development/page.tsx`, and added `/services/web-app-services` redirect.
+  - Updated `ServicesDirectoryClient.tsx` category filter bar to `flex-wrap` with `md:sticky md:top-[72px]`.
+  - Created `src/components/services/ServiceDetailDialog.tsx` (native modal `<dialog>` with `showModal()`, `closedby="any"` + fallback outside-click dismissal, Previous/Next navigation, and `overscroll-behavior: contain` backdrop rules in `globals.css`) and replaced inline `<details>` cards in `ServicePageTemplate.tsx` and `ServicesDirectoryClient.tsx` so sibling cards stay equal-height.
+  - Added Hostinger Node.js production readiness: `src/lib/siteConfig.ts` (`NEXT_PUBLIC_SITE_URL`), `src/app/api/health/route.ts`, `.env.example`, `poweredByHeader: false` and `compress: true` in `next.config.ts`, `engines.node >= 20.0.0` in `package.json`, and updated `README.md`.
+- **Verification Status**:
+  - Targeted `npx.cmd eslint` on all modified/created files: Passed (`0` errors, `0` warnings).
+  - `npm.cmd run build`: Passed (`32/32` routes, exit 0).
+  - Live `next start` check (`127.0.0.1:3096`): Passed (`HTTP 200` on `/`, `/services`, `/services/server-and-storage`, `/services/web-design-and-development`, `/api/health`, `/robots.txt`, `/sitemap.xml`).
+  - Cleanup & Hostinger Zip: Removed unused root files (`MSTeamsSetup.exe`, `out.html`, `test.html`, `compress.*`, `editing.md`, `Final logo.png`, root `.mp4` files), 5 unreferenced `src/` files (`Input.tsx`, `LazyBackgroundVideo.tsx`, `ParticleNetwork.tsx`, `WhatHappensNextBook.tsx`, `WhichService.tsx`), and 171 unreferenced/0-byte `public/` assets (`public/` reduced to 44 files, `20.31 MB`). Re-verified `npm.cmd run lint` (1 pre-existing error in `SmoothScroll.tsx`) and `npm.cmd run build` (`32/32` routes, exit 0). Packaged `eliteglobal-hostinger-deploy.zip` (`112` files, `20.46 MB`, `testzip()` OK, `*.zip` ignored in `.gitignore`).

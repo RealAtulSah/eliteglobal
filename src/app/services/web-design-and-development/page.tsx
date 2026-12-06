@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { WebDesignDevelopmentClient } from "@/components/services/WebDesignDevelopmentClient";
+import { SITE_URL } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
   title: "Web & App Services",
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
     title: "Web & App Services | Elite Global Technology",
     description:
       "Create a professional digital presence with custom websites, Online Shopping and E-Commerce platforms, custom web app development, and mobile & progressive web apps built around your business goals.",
-    url: "https://eliteglobal-flax.vercel.app/services/web-design-and-development",
+    url: `${SITE_URL}/services/web-design-and-development`,
     siteName: "Elite Global Technology",
     type: "website",
   },

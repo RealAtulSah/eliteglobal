@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { SITE_URL } from "@/lib/siteConfig";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -19,7 +20,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://eliteglobal-flax.vercel.app"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Elite Global Technology | Global IT Support & Managed Services",
     template: "%s | Elite Global Technology",
@@ -45,7 +46,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://eliteglobal-flax.vercel.app",
+    url: SITE_URL,
     title: "Elite Global Technology | Global IT Support & Managed Services",
     description: "Enterprise-grade IT Support, Managed Services, Cloud, and Cybersecurity for businesses worldwide.",
     siteName: "Elite Global Technology",
