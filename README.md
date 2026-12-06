@@ -161,7 +161,7 @@ src/
 │   ├── layout/                         # Header, Footer, CTASection, ServicePageTemplate
 │   ├── pricing/                        # PricingHero, PricingPlans, PricingComparison, FAQ
 │   ├── services/                       # ServicesDirectoryClient, WebDesignDevelopmentClient
-│   └── ui/                             # Button, Input, LogoCursor
+│   └── ui/                             # Button, Input
 └── data/
     ├── servicesCatalog.ts              # Canonical 12-category, 95-item nested catalog
     └── services.ts                     # Detailed ServiceData copy per slug

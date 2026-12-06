@@ -57,3 +57,7 @@ next-env.d.ts
 
 # Ignore large media files for Vercel/Git
 **/# *.mp4
+
+
+*.xlsx
+
