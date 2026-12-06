@@ -109,32 +109,28 @@ export function ServicesDirectoryClient() {
   return (
     <div className="min-h-screen bg-white text-[#0D2547]">
       {/* HERO HEADER */}
-      <section className="relative pt-28 pb-14 md:pt-36 md:pb-16 bg-gradient-to-b from-[#F4F7FB] via-white to-white border-b border-slate-200 overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="absolute -top-24 right-0 w-[460px] h-[460px] rounded-full bg-[#0768C7]/10 blur-3xl pointer-events-none"
-        />
-        <div className="container relative z-10 mx-auto px-6 md:px-12 lg:px-20">
+      <section className="pt-28 pb-14 md:pt-36 md:pb-16 bg-[#F4F7FB] border-b border-slate-200">
+        <div className="container mx-auto px-6 md:px-12 lg:px-20">
           <div className="max-w-4xl">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-[#E8F2FC] text-[#0768C7] border border-[#0768C7]/20 mb-5">
-              Unified IT Solutions Catalog
-            </span>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] text-[#0D2547] mb-5">
               Complete IT Services{" "}
               <span className="text-[#0768C7]">Directory</span>
             </h1>
-            <p className="text-lg md:text-xl text-slate-600 leading-relaxed max-w-3xl mb-8">
+            <p className="text-lg md:text-xl text-slate-600 leading-relaxed max-w-3xl mb-6">
               Explore all 12 core technology categories and {totalNestedCount} specialized services across managed IT support, networking, servers, cloud, cybersecurity, infrastructure rollouts, hardware, rentals, printing, web platforms, and business consulting.
             </p>
-            <div className="flex flex-wrap items-center gap-3 text-sm font-semibold text-[#0D2547]">
-              <span className="px-4 py-2 rounded-full bg-[#F4F7FB] border border-slate-200">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-semibold text-[#0D2547]">
+              <span className="inline-flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-[#0768C7]" />
                 {servicesCatalog.length} Service Categories
               </span>
-              <span className="px-4 py-2 rounded-full bg-[#F4F7FB] border border-slate-200">
+              <span className="inline-flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-[#0768C7]" />
                 {totalNestedCount} Nested Offerings
               </span>
-              <span className="px-4 py-2 rounded-full bg-[#E8F2FC] text-[#0768C7] border border-[#0768C7]/20">
-                Remote, On-Site & Project Delivery
+              <span className="inline-flex items-center gap-2 text-[#0768C7]">
+                <CheckCircle2 className="w-4 h-4 text-[#0768C7]" />
+                Remote, On-Site &amp; Project Delivery
               </span>
             </div>
           </div>
@@ -281,7 +277,7 @@ export function ServicesDirectoryClient() {
                             {category.subServices.length} Services
                           </span>
                           {category.comingSoon && (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wide bg-[#E8F2FC] text-[#0768C7] border border-[#0768C7]/30">
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-bold uppercase tracking-wide bg-[#E8F2FC] text-[#0768C7] border border-[#0768C7]/30">
                               <Clock className="w-3 h-3" />
                               {category.comingSoonNote || "Coming Soon"}
                             </span>
@@ -344,7 +340,7 @@ export function ServicesDirectoryClient() {
                               {sub.title}
                             </h3>
                             {sub.comingSoon && (
-                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wide bg-[#E8F2FC] text-[#0768C7] border border-[#0768C7]/25 shrink-0">
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wide bg-[#E8F2FC] text-[#0768C7] border border-[#0768C7]/25 shrink-0">
                                 Coming Soon
                               </span>
                             )}
@@ -390,7 +386,7 @@ export function ServicesDirectoryClient() {
                                 {sub.idealFor.map((tag, tIdx) => (
                                   <span
                                     key={tIdx}
-                                    className="inline-block px-2.5 py-1 rounded-full text-xs bg-[#F4F7FB] border border-slate-200 text-[#0D2547]"
+                                    className="inline-block px-2.5 py-1 rounded-md text-xs bg-[#F4F7FB] border border-slate-200 text-[#0D2547]"
                                   >
                                     {tag}
                                   </span>

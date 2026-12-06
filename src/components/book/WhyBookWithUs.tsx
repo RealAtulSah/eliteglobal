@@ -35,11 +35,8 @@ export function WhyBookWithUs() {
   ];
 
   return (
-    <section className="py-20 md:py-28 relative overflow-hidden bg-white border-b border-slate-200/80">
-      <div className="absolute top-0 right-0 w-[460px] h-[460px] bg-[#E8F2FC]/70 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/4 pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-[460px] h-[460px] bg-[#F4F7FB] rounded-full blur-[120px] translate-y-1/3 -translate-x-1/4 pointer-events-none" />
-
-      <div className="container relative z-10 mx-auto px-6 max-w-7xl">
+    <section className="py-20 md:py-28 bg-white border-b border-slate-200">
+      <div className="container mx-auto px-6 max-w-7xl">
         <div className="flex flex-col lg:flex-row gap-12 lg:gap-16 items-center">
           
           <div className="w-full lg:w-1/3 text-center lg:text-left">
@@ -56,7 +53,7 @@ export function WhyBookWithUs() {
             {reasons.map((reason, idx) => {
               const Icon = reason.icon;
               return (
-                <div key={idx} className="bg-[#F4F7FB] p-6 rounded-2xl border border-slate-200 hover:border-[#0768C7]/40 hover:shadow-lg hover:shadow-[#0768C7]/10 transition-all duration-300">
+                <div key={idx} className="bg-[#F4F7FB] p-6 rounded-2xl border border-slate-200 hover:border-[#0768C7]/40 transition-colors duration-200">
                   <div className="flex items-center gap-4 mb-3">
                     <div className="w-10 h-10 rounded-full bg-[#E8F2FC] border border-[#0768C7]/20 flex items-center justify-center shrink-0">
                       <Icon className="w-5 h-5 text-[#0768C7]" />

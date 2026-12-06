@@ -439,7 +439,7 @@ export function WebDesignDevelopmentClient() {
                 {["Desktop", "Laptop", "Tablet", "Mobile"].map((item, i) => (
                   <span
                     key={i}
-                    className="bg-[#F4F7FB] border border-slate-200 px-3 py-1 rounded-full text-sm text-[#0D2547]"
+                    className="bg-[#F4F7FB] border border-slate-200 px-3 py-1 rounded-md text-sm text-[#0D2547]"
                   >
                     {item}
                   </span>
@@ -463,7 +463,7 @@ export function WebDesignDevelopmentClient() {
                 ].map((item, i) => (
                   <span
                     key={i}
-                    className="bg-[#F4F7FB] border border-slate-200 px-3 py-1 rounded-full text-sm text-[#0D2547]"
+                    className="bg-[#F4F7FB] border border-slate-200 px-3 py-1 rounded-md text-sm text-[#0D2547]"
                   >
                     {item}
                   </span>
@@ -484,7 +484,7 @@ export function WebDesignDevelopmentClient() {
                 ].map((item, i) => (
                   <span
                     key={i}
-                    className="bg-[#F4F7FB] border border-slate-200 px-3 py-1 rounded-full text-sm text-[#0D2547]"
+                    className="bg-[#F4F7FB] border border-slate-200 px-3 py-1 rounded-md text-sm text-[#0D2547]"
                   >
                     {item}
                   </span>
@@ -515,7 +515,7 @@ export function WebDesignDevelopmentClient() {
                 ].map((item, i) => (
                   <span
                     key={i}
-                    className="bg-[#F4F7FB] border border-slate-200 px-3 py-1 rounded-full text-sm text-[#0D2547]"
+                    className="bg-[#F4F7FB] border border-slate-200 px-3 py-1 rounded-md text-sm text-[#0D2547]"
                   >
                     {item}
                   </span>
@@ -632,7 +632,7 @@ export function WebDesignDevelopmentClient() {
   return (
     <div className="w-full max-w-[100vw] overflow-x-clip bg-white text-[#0D2547]">
       {/* 1. HERO SECTION (White Light Theme) */}
-      <section className="relative pt-28 pb-16 md:pt-40 md:pb-28 flex flex-col items-center justify-center overflow-hidden bg-gradient-to-b from-[#F4F7FB] via-white to-white text-[#0D2547]">
+      <section className="relative pt-28 pb-16 md:pt-40 md:pb-24 flex flex-col items-center justify-center overflow-hidden bg-[#F4F7FB] border-b border-slate-200 text-[#0D2547]">
         <video
           autoPlay
           loop
@@ -648,15 +648,6 @@ export function WebDesignDevelopmentClient() {
           />
         </video>
 
-        <div
-          aria-hidden="true"
-          className="absolute -top-24 right-0 w-[520px] h-[520px] rounded-full bg-[#0768C7]/10 blur-3xl pointer-events-none"
-        />
-        <div
-          aria-hidden="true"
-          className="hidden md:block absolute bottom-0 left-0 w-full h-36 bg-gradient-to-t from-white to-transparent z-0 pointer-events-none"
-        />
-
         <div className="container relative z-10 mx-auto px-6 md:px-12 lg:px-24">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -664,11 +655,9 @@ export function WebDesignDevelopmentClient() {
             transition={{ duration: 0.5 }}
             className="max-w-4xl text-left"
           >
-            <div className="inline-flex flex-wrap items-center gap-2 mb-6">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-[#E8F2FC] text-[#0768C7] border border-[#0768C7]/20">
-                Category 11 - Website &amp; Online Shopping
-              </span>
-            </div>
+            <p className="text-xs font-bold uppercase tracking-widest text-[#0768C7] mb-5">
+              Category 11 | Website &amp; Online Shopping
+            </p>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] text-[#0D2547] mb-6">
               Everything Your Business Needs to{" "}
@@ -686,7 +675,7 @@ export function WebDesignDevelopmentClient() {
             <div className="flex flex-col sm:flex-row items-center justify-start gap-4">
               <Button
                 size="lg"
-                className="rounded-full font-semibold px-8 bg-[#0768C7] hover:bg-[#0553A1] text-white shadow-md shadow-[#0768C7]/20"
+                className="rounded-full font-semibold px-8 bg-[#0768C7] hover:bg-[#0553A1] text-white"
                 asChild
               >
                 <Link href="/book?category=web-design-and-development" className="flex items-center gap-2">
@@ -752,12 +741,12 @@ export function WebDesignDevelopmentClient() {
       {/* 2B. ONLINE SHOPPING & E-COMMERCE SPOTLIGHT */}
       <section className="py-16 bg-white border-b border-slate-200">
         <div className="container mx-auto px-6 md:px-12 lg:px-24">
-          <div className="rounded-3xl bg-gradient-to-br from-[#F4F7FB] via-[#E8F2FC]/60 to-[#F4F7FB] border border-[#0768C7]/25 p-8 md:p-12">
+          <div className="rounded-3xl bg-[#F4F7FB] border border-slate-200 p-8 md:p-12">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-7 space-y-4">
-                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-white text-[#0768C7] border border-[#0768C7]/25">
-                  <ShoppingBag className="w-3.5 h-3.5" /> Online Shopping Spotlight
-                </span>
+                <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#0768C7]">
+                  <ShoppingBag className="w-3.5 h-3.5" /> Online Shopping &amp; E-Commerce
+                </p>
                 <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0D2547] leading-tight">
                   Online Shopping &amp;{" "}
                   <span className="text-[#0768C7]">E-Commerce Storefronts</span>
@@ -838,21 +827,6 @@ export function WebDesignDevelopmentClient() {
 
       {/* 3. WHAT WE PROVIDE SECTION */}
       <section className="py-24 bg-white text-[#0D2547] relative z-20">
-        <style>{`
-          @property --gradient-angle {
-            syntax: "<angle>";
-            initial-value: 0deg;
-            inherits: false;
-          }
-          @keyframes border-spin {
-            from { --gradient-angle: 0deg; }
-            to { --gradient-angle: 360deg; }
-          }
-          .animate-border-spin {
-            animation: border-spin 4s linear infinite;
-          }
-        `}</style>
-
         <div className="container mx-auto px-6 md:px-12 lg:px-24">
           <div className="text-center max-w-4xl mx-auto mb-16">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#0D2547]">
@@ -865,64 +839,48 @@ export function WebDesignDevelopmentClient() {
             {whatWeProvide.map((feature, idx) => {
               const IconComp = feature.icon;
               return (
-                <motion.div
+                <div
                   key={idx}
-                  whileHover={{ y: -4 }}
-                  className="group relative isolate overflow-hidden rounded-2xl p-[1px] shadow-sm hover:shadow-[0_12px_30px_-10px_rgba(7,104,199,0.2)] transition-all duration-300 flex flex-col justify-between bg-slate-200"
+                  className="group rounded-2xl border border-slate-200 bg-[#F4F7FB] hover:border-[#0768C7]/40 transition-colors duration-200 p-8 flex flex-col justify-between"
                 >
-                  <div
-                    className="absolute inset-0 -z-20 animate-border-spin opacity-60 group-hover:opacity-100 transition-opacity"
-                    style={
-                      {
-                        "--gradient-angle": "0deg",
-                        background:
-                          "conic-gradient(from var(--gradient-angle), transparent 0%, transparent 15%, #E8F2FC 30%, #3B82F6 45%, #0768C7 55%, transparent 65%, transparent 100%)",
-                      } as React.CSSProperties
-                    }
-                  />
-
-                  <div className="absolute inset-[1px] -z-10 rounded-[15px] bg-[#F4F7FB]" />
-
-                  <div className="p-8 h-full bg-transparent flex flex-col justify-between relative z-10">
-                    <div>
-                      <div className="flex items-start justify-between gap-3 mb-6">
-                        <div className="w-12 h-12 rounded-xl bg-[#E8F2FC] border border-[#0768C7]/20 flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
-                          <IconComp className="w-6 h-6 text-[#0768C7]" />
-                        </div>
-                        {feature.featured && (
-                          <span className="px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wide bg-[#E8F2FC] text-[#0768C7] border border-[#0768C7]/25">
-                            Online Shopping
-                          </span>
-                        )}
+                  <div>
+                    <div className="flex items-start justify-between gap-3 mb-6">
+                      <div className="w-12 h-12 rounded-xl bg-[#E8F2FC] border border-[#0768C7]/20 flex items-center justify-center">
+                        <IconComp className="w-6 h-6 text-[#0768C7]" />
                       </div>
-
-                      <h3 className="text-xl font-bold text-[#0D2547] mb-3">
-                        {feature.title}
-                      </h3>
-                      <p className="text-sm text-slate-600 mb-6 leading-relaxed">
-                        {feature.description}
-                      </p>
-                      {feature.extraText && (
-                        <p className="text-xs text-slate-600 mb-4 bg-white p-3 rounded-lg border border-slate-200 leading-relaxed">
-                          {feature.extraText}
-                        </p>
-                      )}
-                      {feature.bullets && feature.bullets.length > 0 && (
-                        <ul className="space-y-2.5 pt-4 border-t border-slate-200">
-                          {feature.bullets.map((item, i) => (
-                            <li
-                              key={i}
-                              className="flex items-start gap-2.5 text-sm text-slate-700"
-                            >
-                              <CheckCircle2 className="w-4 h-4 text-[#0768C7] mt-0.5 shrink-0" />
-                              <span>{item}</span>
-                            </li>
-                          ))}
-                        </ul>
+                      {feature.featured && (
+                        <span className="px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wide bg-[#E8F2FC] text-[#0768C7] border border-[#0768C7]/25">
+                          Online Shopping
+                        </span>
                       )}
                     </div>
+
+                    <h3 className="text-xl font-bold text-[#0D2547] mb-3">
+                      {feature.title}
+                    </h3>
+                    <p className="text-sm text-slate-600 mb-6 leading-relaxed">
+                      {feature.description}
+                    </p>
+                    {feature.extraText && (
+                      <p className="text-xs text-slate-600 mb-4 bg-white p-3 rounded-lg border border-slate-200 leading-relaxed">
+                        {feature.extraText}
+                      </p>
+                    )}
+                    {feature.bullets && feature.bullets.length > 0 && (
+                      <ul className="space-y-2.5 pt-4 border-t border-slate-200">
+                        {feature.bullets.map((item, i) => (
+                          <li
+                            key={i}
+                            className="flex items-start gap-2.5 text-sm text-slate-700"
+                          >
+                            <CheckCircle2 className="w-4 h-4 text-[#0768C7] mt-0.5 shrink-0" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
-                </motion.div>
+                </div>
               );
             })}
           </div>
@@ -996,17 +954,17 @@ export function WebDesignDevelopmentClient() {
               return (
                 <div
                   key={idx}
-                  className="bg-white rounded-2xl shadow-xs border border-slate-200 hover:border-[#0768C7]/40 hover:shadow-md transition-all h-full flex flex-col group overflow-hidden"
+                  className="bg-white rounded-2xl border border-slate-200 hover:border-[#0768C7]/40 transition-colors h-full flex flex-col group overflow-hidden"
                 >
                   <div className="relative h-48 w-full bg-slate-100 overflow-hidden">
                     <Image
                       src={item.image}
                       alt={item.title}
                       fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="object-cover"
                     />
                     {item.badge && (
-                      <span className="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-bold bg-[#0768C7] text-white shadow-sm">
+                      <span className="absolute top-3 right-3 px-2.5 py-1 rounded-md text-xs font-bold bg-[#0768C7] text-white">
                         {item.badge}
                       </span>
                     )}
@@ -1019,7 +977,6 @@ export function WebDesignDevelopmentClient() {
                       <h3 className="text-xl font-bold text-[#0D2547] mb-3">
                         {item.title}
                       </h3>
-                      <div className="w-14 h-0.5 bg-[#0768C7] mb-4 rounded-full" />
                       <p className="text-slate-600 leading-relaxed text-sm md:text-base">
                         {item.description}
                       </p>
@@ -1184,7 +1141,7 @@ export function WebDesignDevelopmentClient() {
       {/* 8. FINAL CTA SECTION (White Light Theme) */}
       <section className="py-20 bg-white border-t border-slate-200">
         <div className="container mx-auto px-6 md:px-12 lg:px-24">
-          <div className="rounded-3xl bg-gradient-to-br from-[#F4F7FB] via-[#E8F2FC]/60 to-[#F4F7FB] border border-[#0768C7]/20 p-10 md:p-16 text-center shadow-xs">
+          <div className="rounded-3xl bg-[#F4F7FB] border border-slate-200 p-10 md:p-16 text-center">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#0D2547]">
               Ready to Build Your Digital Presence?
             </h2>
@@ -1196,7 +1153,7 @@ export function WebDesignDevelopmentClient() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <Button
                 size="lg"
-                className="rounded-full font-semibold px-8 bg-[#0768C7] hover:bg-[#0553A1] text-white shadow-md shadow-[#0768C7]/20"
+                className="rounded-full font-semibold px-8 bg-[#0768C7] hover:bg-[#0553A1] text-white"
                 asChild
               >
                 <Link href="/book?category=web-design-and-development" className="flex items-center gap-2">

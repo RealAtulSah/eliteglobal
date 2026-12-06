@@ -9,7 +9,7 @@ import {
   Headphones, 
   Activity, 
   Database, 
-  Sparkles, 
+  Lightbulb, 
   ArrowRight, 
   CheckCircle2, 
   Shield, 
@@ -67,20 +67,14 @@ export function CustomSolutions() {
     {
       name: "Ongoing IT Consulting",
       category: "Business Advisory",
-      icon: Sparkles,
+      icon: Lightbulb,
     },
   ];
 
   return (
-    <section className="py-20 md:py-28 relative bg-white border-b border-slate-200/80 overflow-hidden">
-      <div className="absolute top-1/4 left-10 w-[450px] h-[450px] bg-[#E8F2FC]/60 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 right-10 w-[450px] h-[450px] bg-[#F4F7FB] rounded-full blur-3xl pointer-events-none" />
-
-      <div className="container mx-auto px-6 max-w-7xl relative z-10">
-        <div className="bg-white rounded-[32px] p-8 sm:p-10 lg:p-14 shadow-lg shadow-slate-200/60 border border-slate-200 relative overflow-hidden flex flex-col lg:flex-row gap-12 lg:gap-14 items-center">
-          
-          {/* Top Navy-Cobalt Gradient Line */}
-          <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#0D2547] via-[#0768C7] to-[#0D2547]" />
+    <section className="py-20 md:py-28 bg-white border-b border-slate-200">
+      <div className="container mx-auto px-6 max-w-7xl">
+        <div className="bg-white rounded-3xl p-8 sm:p-10 lg:p-14 border border-slate-200 flex flex-col lg:flex-row gap-12 lg:gap-14 items-center">
 
           {/* Left Column: Headline & Value Proposition */}
           <div className="w-full lg:w-5/12 flex flex-col justify-center">
@@ -118,7 +112,7 @@ export function CustomSolutions() {
 
             {/* Action CTA Button */}
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-              <Button size="lg" asChild className="rounded-full font-bold px-8 py-6 text-base bg-[#0768C7] hover:bg-[#0553A1] text-white shadow-lg shadow-[#0768C7]/20 transition-all duration-300">
+              <Button size="lg" asChild className="rounded-full font-bold px-8 py-6 text-base bg-[#0768C7] hover:bg-[#0553A1] text-white transition-colors duration-200">
                 <Link href="/contact" className="inline-flex items-center gap-2">
                   Talk to an Expert 
                   <ArrowRight className="w-5 h-5" />
@@ -147,7 +141,7 @@ export function CustomSolutions() {
                 return (
                   <div 
                     key={idx} 
-                    className="group bg-white rounded-2xl p-3 sm:p-3.5 border border-slate-200/80 shadow-xs hover:shadow-md hover:border-[#0768C7]/40 transition-all duration-200 hover:-translate-y-0.5 flex items-center gap-3"
+                    className="group bg-white rounded-2xl p-3 sm:p-3.5 border border-slate-200 hover:border-[#0768C7]/40 transition-colors duration-200 flex items-center gap-3"
                   >
                     <div className="w-9 h-9 rounded-xl flex items-center justify-center border border-[#0768C7]/20 bg-[#E8F2FC] text-[#0768C7] shrink-0 transition-all duration-200 group-hover:bg-[#0768C7] group-hover:text-white">
                       <Icon className="w-4 h-4" />

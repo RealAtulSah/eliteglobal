@@ -38,7 +38,6 @@ export function WhatHappensNextBook() {
     <section className="py-20 md:py-28 relative bg-white border-b border-slate-200/80">
       <div className="container mx-auto px-6 max-w-7xl">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <p className="text-[#0768C7] font-bold tracking-widest uppercase text-xs mb-4">What Happens After You Submit?</p>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#0D2547] mb-4">
             What Happens Next?
           </h2>
@@ -48,10 +47,10 @@ export function WhatHappensNextBook() {
           {steps.map((step) => {
             const Icon = step.icon;
             return (
-              <div key={step.num} className="bg-[#F4F7FB] rounded-3xl p-8 border border-slate-200 hover:shadow-lg hover:border-[#0768C7]/40 transition-all duration-300 relative group flex flex-col items-center text-center">
+              <div key={step.num} className="bg-[#F4F7FB] rounded-3xl p-8 border border-slate-200 hover:border-[#0768C7]/40 transition-colors duration-200 relative group flex flex-col items-center text-center">
                 <span className="absolute top-4 left-6 text-4xl font-black text-[#0768C7]/15 group-hover:text-[#0768C7]/25 transition-colors">{step.num}</span>
                 
-                <div className="w-16 h-16 bg-white border border-[#0768C7]/20 rounded-2xl shadow-xs flex items-center justify-center mb-6 relative z-10 group-hover:bg-[#0768C7] transition-colors duration-300">
+                <div className="w-16 h-16 bg-white border border-[#0768C7]/20 rounded-2xl flex items-center justify-center mb-6 relative z-10 group-hover:bg-[#0768C7] transition-colors duration-200">
                   <Icon className="w-8 h-8 text-[#0768C7] group-hover:text-white transition-colors" />
                 </div>
                 

@@ -25,12 +25,8 @@ export function WhyFlexiblePricing() {
   ];
 
   return (
-    <section className="py-20 md:py-28 relative bg-[#F4F7FB] overflow-hidden border-b border-slate-200/80">
-      {/* Soft light-blue background accents */}
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#E8F2FC] rounded-full blur-[120px] -translate-y-1/2 translate-x-1/4 pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-[450px] h-[450px] bg-[#0768C7]/6 rounded-full blur-[110px] translate-y-1/3 -translate-x-1/4 pointer-events-none" />
-
-      <div className="container relative z-10 mx-auto px-6 max-w-7xl">
+    <section className="py-20 md:py-28 bg-[#F4F7FB] border-b border-slate-200">
+      <div className="container mx-auto px-6 max-w-7xl">
         <div className="flex flex-col lg:flex-row gap-12 lg:gap-16 items-center">
           
           {/* Left Column */}
@@ -59,12 +55,10 @@ export function WhyFlexiblePricing() {
               return (
                 <div 
                   key={idx} 
-                  className="group relative bg-white p-7 rounded-3xl border border-slate-200 shadow-sm hover:border-[#0768C7]/50 hover:shadow-lg hover:shadow-[#0768C7]/10 transition-all duration-300 hover:-translate-y-1 overflow-hidden flex flex-col justify-between"
+                  className="group bg-white p-7 rounded-3xl border border-slate-200 hover:border-[#0768C7]/40 transition-colors duration-200 flex flex-col justify-between"
                 >
-                  <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#0D2547] via-[#0768C7] to-[#0D2547]" />
-
                   <div>
-                    <div className="w-12 h-12 rounded-2xl flex items-center justify-center bg-[#E8F2FC] text-[#0768C7] border border-[#0768C7]/20 mb-5 transition-all duration-300 group-hover:bg-[#0768C7] group-hover:text-white group-hover:scale-105">
+                    <div className="w-12 h-12 rounded-2xl flex items-center justify-center bg-[#E8F2FC] text-[#0768C7] border border-[#0768C7]/20 mb-5 transition-colors duration-200 group-hover:bg-[#0768C7] group-hover:text-white">
                       <Icon className="w-6 h-6" />
                     </div>
                     <h3 className="text-lg sm:text-xl font-bold text-[#0D2547] mb-2">

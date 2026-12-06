@@ -42,7 +42,7 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
   return (
     <div className="bg-white text-[#0D2547]">
       {/* HERO SECTION (White Light Theme) */}
-      <section className="relative pt-28 pb-16 md:pt-40 md:pb-28 flex flex-col items-center justify-center overflow-hidden bg-gradient-to-b from-[#F4F7FB] via-white to-white text-[#0D2547]">
+      <section className="relative pt-28 pb-16 md:pt-40 md:pb-24 flex flex-col items-center justify-center overflow-hidden bg-[#F4F7FB] border-b border-slate-200 text-[#0D2547]">
         {videoSrc && (
           <video
             autoPlay
@@ -56,15 +56,6 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
           </video>
         )}
 
-        <div
-          aria-hidden="true"
-          className="absolute -top-24 right-0 w-[520px] h-[520px] rounded-full bg-[#0768C7]/10 blur-3xl pointer-events-none"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute bottom-0 left-0 w-full h-36 bg-gradient-to-t from-white to-transparent z-0 pointer-events-none"
-        />
-
         <div className="container relative z-10 mx-auto px-6 md:px-12 lg:px-24">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -73,12 +64,12 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
             className="max-w-4xl text-center lg:text-left"
           >
             {catalogCategory && (
-              <div className="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 mb-6">
-                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-[#E8F2FC] text-[#0768C7] border border-[#0768C7]/20">
-                  Category {catalogCategory.categoryNumber} - {catalogCategory.title}
-                </span>
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 mb-5">
+                <p className="text-xs font-bold uppercase tracking-widest text-[#0768C7]">
+                  Category {catalogCategory.categoryNumber} | {catalogCategory.title}
+                </p>
                 {catalogCategory.comingSoon && (
-                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-slate-100 text-[#0D2547] border border-slate-300">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-xs font-bold uppercase tracking-wider bg-white text-[#0D2547] border border-slate-300">
                     <Clock className="w-3.5 h-3.5 text-[#0768C7]" />
                     {catalogCategory.comingSoonNote || "Coming Soon"}
                   </span>
@@ -114,7 +105,7 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
               <Button
                 size="lg"
-                className="rounded-full font-semibold px-8 bg-[#0768C7] hover:bg-[#0553A1] text-white shadow-md shadow-[#0768C7]/20"
+                className="rounded-full font-semibold px-8 bg-[#0768C7] hover:bg-[#0553A1] text-white"
                 asChild
               >
                 <Link href="/contact" className="flex items-center gap-2">
@@ -190,10 +181,10 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
               )}
             </h2>
 
-            <div className="bg-[#E8F2FC] text-[#0768C7] border border-[#0768C7]/20 font-semibold px-6 py-2.5 rounded-full text-sm md:text-base mt-6 mb-10 shadow-xs">
+            <p className="text-lg md:text-xl font-semibold text-[#0768C7] mt-5 mb-8">
               {data.overviewSubtitle ||
                 "Reliable support for your most critical business systems."}
-            </div>
+            </p>
 
             <div className="space-y-5 text-slate-700 text-lg leading-relaxed max-w-3xl mx-auto text-left md:text-center">
               {data.overviewText.map((paragraph, idx) => (
@@ -259,7 +250,7 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
               {catalogCategory.subServices.map((sub) => (
                 <div
                   key={sub.id}
-                  className="bg-[#F4F7FB] rounded-2xl border border-slate-200 p-6 flex flex-col justify-between hover:border-[#0768C7]/40 hover:shadow-md transition-all duration-200"
+                  className="bg-[#F4F7FB] rounded-2xl border border-slate-200 p-6 flex flex-col justify-between hover:border-[#0768C7]/40 transition-colors duration-200"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-3 mb-2">
@@ -267,7 +258,7 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
                         {sub.title}
                       </h3>
                       {sub.comingSoon && (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wide bg-[#E8F2FC] text-[#0768C7] border border-[#0768C7]/25 shrink-0">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wide bg-[#E8F2FC] text-[#0768C7] border border-[#0768C7]/25 shrink-0">
                           Coming Soon
                         </span>
                       )}
@@ -305,7 +296,7 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
                           {sub.idealFor.map((item, iIdx) => (
                             <span
                               key={iIdx}
-                              className="inline-block px-2.5 py-1 rounded-full text-xs bg-white border border-slate-200 text-[#0D2547]"
+                              className="inline-block px-2.5 py-1 rounded-md text-xs bg-white border border-slate-200 text-[#0D2547]"
                             >
                               {item}
                             </span>
@@ -332,21 +323,6 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
 
       {/* WHAT WE PROVIDE SECTION */}
       <section className="py-24 bg-white text-[#0D2547] relative z-20">
-        <style>{`
-          @property --gradient-angle {
-            syntax: "<angle>";
-            initial-value: 0deg;
-            inherits: false;
-          }
-          @keyframes border-spin {
-            from { --gradient-angle: 0deg; }
-            to { --gradient-angle: 360deg; }
-          }
-          .animate-border-spin {
-            animation: border-spin 4s linear infinite;
-          }
-        `}</style>
-
         <div className="container mx-auto px-6 md:px-12 lg:px-24">
           <div className="text-center max-w-4xl mx-auto mb-16">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.15] text-[#0D2547]">
@@ -368,42 +344,26 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {data.whatWeProvide.map((feature, idx) => (
-              <motion.div
+              <div
                 key={idx}
-                whileHover={{ y: -4 }}
-                className="group relative isolate overflow-hidden rounded-2xl p-[1px] shadow-sm hover:shadow-[0_12px_30px_-10px_rgba(7,104,199,0.2)] transition-all duration-300 bg-slate-200"
+                className="group rounded-2xl border border-slate-200 bg-[#F4F7FB] hover:border-[#0768C7]/40 transition-colors duration-200 p-8"
               >
-                <div
-                  className="absolute inset-0 -z-20 animate-border-spin opacity-60 group-hover:opacity-100 transition-opacity"
-                  style={
-                    {
-                      "--gradient-angle": "0deg",
-                      background:
-                        "conic-gradient(from var(--gradient-angle), transparent 0%, transparent 15%, #E8F2FC 30%, #3B82F6 45%, #0768C7 55%, transparent 65%, transparent 100%)",
-                    } as React.CSSProperties
-                  }
-                />
-
-                <div className="absolute inset-[1px] -z-10 rounded-[15px] bg-[#F4F7FB]" />
-
-                <div className="p-8 h-full bg-transparent">
-                  {getFeatureIcon(idx)}
-                  <h3 className="text-xl font-bold text-[#0D2547] mb-5">
-                    {feature.title}
-                  </h3>
-                  <ul className="space-y-3">
-                    {feature.items.map((item, i) => (
-                      <li
-                        key={i}
-                        className="flex items-start gap-3 text-sm text-slate-700"
-                      >
-                        <CheckCircle2 className="w-4 h-4 text-[#0768C7] mt-0.5 shrink-0" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </motion.div>
+                {getFeatureIcon(idx)}
+                <h3 className="text-xl font-bold text-[#0D2547] mb-5">
+                  {feature.title}
+                </h3>
+                <ul className="space-y-3">
+                  {feature.items.map((item, i) => (
+                    <li
+                      key={i}
+                      className="flex items-start gap-3 text-sm text-slate-700"
+                    >
+                      <CheckCircle2 className="w-4 h-4 text-[#0768C7] mt-0.5 shrink-0" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
           </div>
         </div>
@@ -530,9 +490,9 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
                           window.scrollTo({ top: y, behavior: "smooth" });
                         }
                       }}
-                      className={`w-full flex items-center gap-3 px-4 py-3.5 rounded-xl text-left transition-all duration-200 border ${
+                      className={`w-full flex items-center gap-3 px-4 py-3.5 rounded-xl text-left transition-colors duration-200 border ${
                         isActive
-                          ? "bg-[#0768C7] border-[#0768C7] text-white shadow-md shadow-[#0768C7]/20"
+                          ? "bg-[#0768C7] border-[#0768C7] text-white"
                           : "bg-white border-slate-200 text-[#0D2547] hover:bg-[#E8F2FC]/60 hover:border-[#0768C7]/30"
                       }`}
                     >
@@ -592,12 +552,11 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
               {data.detailedBenefits.items.map((item, idx) => (
                 <div
                   key={idx}
-                  className="bg-[#F4F7FB] p-8 rounded-2xl shadow-xs border border-slate-200 hover:border-[#0768C7]/40 hover:shadow-md transition-all h-full"
+                  className="bg-[#F4F7FB] p-8 rounded-2xl border border-slate-200 hover:border-[#0768C7]/40 transition-colors h-full"
                 >
                   <h3 className="text-xl font-bold text-[#0D2547] mb-3">
                     {item.title}
                   </h3>
-                  <div className="w-16 h-0.5 bg-[#0768C7] mb-4 rounded-full" />
                   <p className="text-slate-600 leading-relaxed">{item.description}</p>
                 </div>
               ))}
@@ -683,7 +642,7 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.05, duration: 0.35 }}
-                className="flex items-center gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-xs hover:border-[#0768C7]/40 hover:shadow-md transition-all duration-200"
+                className="flex items-center gap-4 bg-white p-6 rounded-2xl border border-slate-200 hover:border-[#0768C7]/40 transition-colors duration-200"
               >
                 <div className="w-11 h-11 rounded-full bg-[#E8F2FC] flex items-center justify-center shrink-0 border border-[#0768C7]/20">
                   <Zap className="w-5 h-5 text-[#0768C7]" />
@@ -884,7 +843,7 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
       {/* CTA SECTION (White Light Theme) */}
       <section className="py-20 bg-white border-t border-slate-200">
         <div className="container mx-auto px-6 md:px-12 lg:px-24">
-          <div className="rounded-3xl bg-gradient-to-br from-[#F4F7FB] via-[#E8F2FC]/60 to-[#F4F7FB] border border-[#0768C7]/20 p-10 md:p-16 text-center shadow-xs">
+          <div className="rounded-3xl bg-[#F4F7FB] border border-slate-200 p-10 md:p-16 text-center">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.15] text-[#0D2547]">
               {data.ctaTitle}
             </h2>
@@ -894,7 +853,7 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <Button
                 size="lg"
-                className="rounded-full font-semibold px-8 bg-[#0768C7] hover:bg-[#0553A1] text-white shadow-md shadow-[#0768C7]/20"
+                className="rounded-full font-semibold px-8 bg-[#0768C7] hover:bg-[#0553A1] text-white"
                 asChild
               >
                 <Link href="/contact" className="flex items-center gap-2">
