@@ -13,7 +13,7 @@ const inter = Inter({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#050914",
+  themeColor: "#FFFFFF",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -52,10 +52,10 @@ export const metadata: Metadata = {
     siteName: "Elite Global Technology",
     images: [
       {
-        url: "/images/elite-global-logo.webp",
-        width: 1200,
-        height: 630,
-        alt: "Elite Global Technology",
+        url: "/images/elite-global-brand-logo.png",
+        width: 500,
+        height: 409,
+        alt: "Elite Global IT Support",
       },
     ],
   },
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Elite Global Technology | Global IT Support & Managed Services",
     description: "Enterprise-grade IT Support, Managed Services, Cloud, and Cybersecurity for businesses worldwide.",
-    images: ["/images/elite-global-logo.webp"],
+    images: ["/images/elite-global-brand-logo.png"],
   },
   robots: {
     index: true,
@@ -84,7 +84,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} antialiased dark`} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} antialiased`} suppressHydrationWarning>
       <head>
         <link
           rel="preload"

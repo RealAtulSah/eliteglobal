@@ -4,20 +4,20 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center whitespace-nowrap rounded-full text-sm font-bold tracking-wide ring-offset-background transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center whitespace-nowrap rounded-full text-sm font-bold tracking-wide ring-offset-background transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0768C7] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
-        default: "bg-[#E86C14] text-white hover:bg-[#D45F0F] border border-white/20 shadow-[0_4px_14px_0_rgba(232,108,20,0.39)] hover:shadow-[0_6px_20px_rgba(232,108,20,0.23)] hover:-translate-y-0.5",
+        default: "bg-[#0768C7] text-white hover:bg-[#0553A1] border border-[#0768C7]/20 shadow-[0_4px_14px_0_rgba(7,104,199,0.28)] hover:shadow-[0_6px_20px_rgba(7,104,199,0.38)] hover:-translate-y-0.5",
         destructive:
-          "bg-red-500 text-white hover:bg-red-500/90",
+          "bg-red-600 text-white hover:bg-red-700",
         outline:
-          "border border-[#E86C14] text-[#E86C14] hover:bg-[#E86C14] hover:text-white",
+          "border border-[#0768C7] text-[#0768C7] hover:bg-[#0768C7] hover:text-white",
         secondary:
-          "bg-secondary text-white hover:bg-secondary/80",
-        ghost: "hover:bg-[#E86C14]/10 hover:text-[#E86C14]",
-        link: "text-[#E86C14] underline-offset-4 hover:underline",
-        accent: "bg-[#E86C14] text-white hover:bg-[#D45F0F]",
+          "bg-[#0D2547] text-white hover:bg-[#0D2547]/90",
+        ghost: "hover:bg-[#0768C7]/10 hover:text-[#0768C7]",
+        link: "text-[#0768C7] underline-offset-4 hover:underline",
+        accent: "bg-[#0768C7] text-white hover:bg-[#0553A1]",
       },
       size: {
         default: "h-10 px-5 py-2",

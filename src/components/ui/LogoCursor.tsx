@@ -116,13 +116,13 @@ export function LogoCursor() {
       speed: number,
       isExplosion = false
     ) {
-      // Color palette matching brand electric & fiery orange
+      // Color palette matching brand cobalt blue and dark navy
       const colors = [
-        "rgba(255, 122, 0, ALPHA)",
-        "rgba(255, 153, 51, ALPHA)",
-        "rgba(255, 90, 0, ALPHA)",
-        "rgba(255, 180, 70, ALPHA)",
-        "rgba(255, 255, 255, ALPHA)",
+        "rgba(7, 104, 199, ALPHA)",
+        "rgba(5, 83, 161, ALPHA)",
+        "rgba(13, 37, 71, ALPHA)",
+        "rgba(56, 152, 236, ALPHA)",
+        "rgba(209, 232, 255, ALPHA)",
       ];
       const color = colors[Math.floor(Math.random() * colors.length)];
 
@@ -190,9 +190,9 @@ export function LogoCursor() {
       canvasIsDirty = true;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // 2. Draw flowing electric orange stream ribbons (Dual layer pass: glow + core)
+      // 2. Draw flowing cobalt-blue stream ribbons (Dual layer pass: glow + core)
       if (hasTrails) {
-        // Pass A: Outer soft neon stream ribbon
+        // Pass A: Outer soft cobalt stream ribbon
         ctx.beginPath();
         for (let i = 0; i < trailPoints.length; i++) {
           const pt = trailPoints[i];
@@ -203,13 +203,13 @@ export function LogoCursor() {
             ctx.quadraticCurveTo(prev.x, prev.y, (prev.x + pt.x) / 2, (prev.y + pt.y) / 2);
           }
         }
-        ctx.strokeStyle = "rgba(255, 122, 0, 0.35)";
+        ctx.strokeStyle = "rgba(7, 104, 199, 0.35)";
         ctx.lineWidth = 2.8;
         ctx.lineCap = "round";
         ctx.stroke();
 
-        // Pass B: Inner electric white-amber beam
-        ctx.strokeStyle = "rgba(255, 235, 180, 0.9)";
+        // Pass B: Inner crisp navy-blue beam
+        ctx.strokeStyle = "rgba(13, 37, 71, 0.72)";
         ctx.lineWidth = 1.2;
         ctx.stroke();
       }
@@ -238,26 +238,26 @@ export function LogoCursor() {
           const glowSize = curSize * 2.2;
           const halfGlow = glowSize / 2;
 
-          // Layer 1: Outer orange neon bloom quad
-          ctx.fillStyle = s.color.replace("ALPHA", (alpha * 0.35).toFixed(2));
+          // Layer 1: Outer cobalt neon bloom quad
+          ctx.fillStyle = s.color.replace("ALPHA", (alpha * 0.28).toFixed(2));
           ctx.fillRect(s.x - halfGlow, s.y - halfGlow, glowSize, glowSize);
 
-          // Layer 2: Core orange square
+          // Layer 2: Core brand square
           ctx.fillStyle = s.color.replace("ALPHA", (alpha * 0.95).toFixed(2));
           ctx.fillRect(s.x - halfCur, s.y - halfCur, curSize, curSize);
 
-          // Layer 3: White-hot energetic center core
+          // Layer 3: Crisp center core
           const core = Math.max(1.2, curSize * 0.48);
-          ctx.fillStyle = `rgba(255, 255, 255, ${(alpha * 0.95).toFixed(2)})`;
+          ctx.fillStyle = `rgba(232, 242, 252, ${(alpha * 0.95).toFixed(2)})`;
           ctx.fillRect(s.x - core / 2, s.y - core / 2, core, core);
         } else {
           // Glowing micro-dot: outer soft glow + bright core
-          ctx.fillStyle = `rgba(255, 122, 0, ${(alpha * 0.45).toFixed(2)})`;
+          ctx.fillStyle = `rgba(7, 104, 199, ${(alpha * 0.45).toFixed(2)})`;
           ctx.beginPath();
           ctx.arc(s.x, s.y, curSize, 0, Math.PI * 2);
           ctx.fill();
 
-          ctx.fillStyle = `rgba(255, 255, 255, ${(alpha * 0.9).toFixed(2)})`;
+          ctx.fillStyle = `rgba(13, 37, 71, ${(alpha * 0.85).toFixed(2)})`;
           ctx.beginPath();
           ctx.arc(s.x, s.y, curSize * 0.45, 0, Math.PI * 2);
           ctx.fill();

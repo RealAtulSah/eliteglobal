@@ -24,31 +24,31 @@ const InstagramIcon = () => (
 
 export function Footer() {
   return (
-    <footer className="bg-[#050914] pt-20 pb-10 border-t border-white/5 relative">
+    <footer className="bg-[#F4F7FB] pt-20 pb-10 border-t border-slate-200 relative text-[#0D2547]">
       <div className="container mx-auto px-4 md:px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-16">
           
           {/* Company Info */}
           <div>
-            <Link href="/" aria-label="Elite Global Homepage" className="inline-block mb-6">
+            <Link href="/" aria-label="Elite Global Homepage" className="inline-block mb-5">
               <Image
-                src="/images/elite-global-logo.webp"
-                alt="Elite Global"
-                width={220}
-                height={68}
-                className="h-10 md:h-11 w-auto object-contain hover:opacity-90 transition-opacity"
+                src="/images/elite-global-brand-logo.png"
+                alt="Elite Global IT Support"
+                width={500}
+                height={409}
+                className="h-14 md:h-16 w-auto object-contain hover:opacity-90 transition-opacity"
               />
             </Link>
-            <p className="text-gray-300 mb-6 leading-relaxed">
+            <p className="text-slate-600 mb-6 leading-relaxed text-sm">
               Global IT Support & Managed Services. Empowering businesses with enterprise-grade technology solutions, 24x7.
             </p>
-            <div className="flex gap-4">
+            <div className="flex gap-3">
               <a 
                 href="https://facebook.com" 
                 target="_blank" 
                 rel="noopener noreferrer" 
                 aria-label="Elite Global on Facebook" 
-                className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white/80 hover:bg-primary hover:text-white transition-colors"
+                className="w-10 h-10 rounded-full bg-white border border-slate-200 flex items-center justify-center text-[#0D2547] hover:bg-[#0768C7] hover:text-white hover:border-[#0768C7] transition-colors shadow-xs"
               >
                 <FacebookIcon />
               </a>
@@ -57,7 +57,7 @@ export function Footer() {
                 target="_blank" 
                 rel="noopener noreferrer" 
                 aria-label="Elite Global on Twitter" 
-                className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white/80 hover:bg-primary hover:text-white transition-colors"
+                className="w-10 h-10 rounded-full bg-white border border-slate-200 flex items-center justify-center text-[#0D2547] hover:bg-[#0768C7] hover:text-white hover:border-[#0768C7] transition-colors shadow-xs"
               >
                 <TwitterIcon />
               </a>
@@ -66,7 +66,7 @@ export function Footer() {
                 target="_blank" 
                 rel="noopener noreferrer" 
                 aria-label="Elite Global on LinkedIn" 
-                className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white/80 hover:bg-primary hover:text-white transition-colors"
+                className="w-10 h-10 rounded-full bg-white border border-slate-200 flex items-center justify-center text-[#0D2547] hover:bg-[#0768C7] hover:text-white hover:border-[#0768C7] transition-colors shadow-xs"
               >
                 <LinkedinIcon />
               </a>
@@ -75,7 +75,7 @@ export function Footer() {
                 target="_blank" 
                 rel="noopener noreferrer" 
                 aria-label="Elite Global on Instagram" 
-                className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white/80 hover:bg-primary hover:text-white transition-colors"
+                className="w-10 h-10 rounded-full bg-white border border-slate-200 flex items-center justify-center text-[#0D2547] hover:bg-[#0768C7] hover:text-white hover:border-[#0768C7] transition-colors shadow-xs"
               >
                 <InstagramIcon />
               </a>
@@ -84,47 +84,47 @@ export function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h3 className="text-lg font-semibold text-white mb-6">Quick Links</h3>
-            <ul className="space-y-3">
-              <li><Link href="/about" className="text-white/60 hover:text-primary transition-colors">About Us</Link></li>
-              <li><Link href="/services" className="text-white/60 hover:text-primary transition-colors">All Services</Link></li>
-              <li><Link href="/pricing" className="text-white/60 hover:text-primary transition-colors">Pricing & Plans</Link></li>
-              <li><Link href="/case-studies" className="text-white/60 hover:text-primary transition-colors">Case Studies</Link></li>
-              <li><Link href="/blog" className="text-white/60 hover:text-primary transition-colors">Latest News</Link></li>
-              <li><Link href="/contact" className="text-white/60 hover:text-primary transition-colors">Contact Us</Link></li>
+            <h3 className="text-lg font-semibold text-[#0D2547] mb-6">Quick Links</h3>
+            <ul className="space-y-3 text-sm">
+              <li><Link href="/about" className="text-slate-600 hover:text-[#0768C7] transition-colors">About Us</Link></li>
+              <li><Link href="/services" className="text-slate-600 hover:text-[#0768C7] transition-colors">All Services</Link></li>
+              <li><Link href="/pricing" className="text-slate-600 hover:text-[#0768C7] transition-colors">Pricing & Plans</Link></li>
+              <li><Link href="/case-studies" className="text-slate-600 hover:text-[#0768C7] transition-colors">Case Studies</Link></li>
+              <li><Link href="/book" className="text-slate-600 hover:text-[#0768C7] transition-colors">Book a Service</Link></li>
+              <li><Link href="/contact" className="text-slate-600 hover:text-[#0768C7] transition-colors">Contact Us</Link></li>
             </ul>
           </div>
 
           {/* Contact Details */}
           <div>
-            <h3 className="text-lg font-semibold text-white mb-6">Contact Us</h3>
-            <ul className="space-y-4">
-              <li className="flex gap-3 text-white/60">
-                <MapPin className="w-5 h-5 text-primary shrink-0" />
+            <h3 className="text-lg font-semibold text-[#0D2547] mb-6">Contact Us</h3>
+            <ul className="space-y-4 text-sm">
+              <li className="flex gap-3 text-slate-600">
+                <MapPin className="w-5 h-5 text-[#0768C7] shrink-0" />
                 <span>123 Tech Avenue, Silicon Valley,<br/>CA 94025, USA</span>
               </li>
-              <li className="flex items-center gap-3 text-white/60">
-                <Phone className="w-5 h-5 text-primary shrink-0" />
-                <a href="tel:+18001234567" className="hover:text-white transition-colors">+1 (800) 123-4567</a>
+              <li className="flex items-center gap-3 text-slate-600">
+                <Phone className="w-5 h-5 text-[#0768C7] shrink-0" />
+                <a href="tel:+18001234567" className="hover:text-[#0768C7] transition-colors">+1 (800) 123-4567</a>
               </li>
-              <li className="flex items-center gap-3 text-white/60">
-                <Mail className="w-5 h-5 text-primary shrink-0" />
-                <a href="mailto:sales@hyphenet.net" className="hover:text-white transition-colors">sales@hyphenet.net</a>
+              <li className="flex items-center gap-3 text-slate-600">
+                <Mail className="w-5 h-5 text-[#0768C7] shrink-0" />
+                <a href="mailto:sales@hyphenet.net" className="hover:text-[#0768C7] transition-colors">sales@hyphenet.net</a>
               </li>
             </ul>
           </div>
 
           {/* Newsletter */}
           <div>
-            <h3 className="text-lg font-semibold text-white mb-6">Newsletter</h3>
-            <p className="text-gray-300 mb-4">Subscribe to our newsletter for the latest IT insights and updates.</p>
+            <h3 className="text-lg font-semibold text-[#0D2547] mb-6">Newsletter</h3>
+            <p className="text-slate-600 text-sm mb-4">Subscribe to our newsletter for the latest IT insights and updates.</p>
             <form className="flex flex-col gap-3" onSubmit={(e) => e.preventDefault()}>
               <Input 
                 type="email" 
                 placeholder="Your email address" 
                 aria-label="Your email address"
                 required 
-                className="bg-[#0B1220] border-white/10 text-white placeholder:text-gray-400" 
+                className="bg-white border-slate-300 text-[#0D2547] placeholder:text-slate-400 focus-visible:ring-[#0768C7]" 
               />
               <Button type="submit" aria-label="Subscribe to newsletter" className="w-full">
                 Subscribe <ArrowRight className="w-4 h-4 ml-2" />
@@ -134,17 +134,17 @@ export function Footer() {
 
         </div>
 
-        <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-gray-400 text-sm text-center md:text-left">
-            © {new Date().getFullYear()} Elite Global Technology. All rights reserved.
+        <div className="pt-8 border-t border-slate-200 flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="text-slate-500 text-sm text-center md:text-left">
+            &copy; {new Date().getFullYear()} Elite Global Technology. All rights reserved.
           </p>
-          <div className="flex flex-col items-center md:items-end gap-3">
+          <div className="flex flex-col items-center md:items-end gap-2">
             <div className="flex gap-6">
-              <Link href="/privacy" className="text-gray-400 hover:text-white text-sm transition-colors">Privacy Policy</Link>
-              <Link href="/terms" className="text-gray-400 hover:text-white text-sm transition-colors">Terms of Service</Link>
+              <Link href="/privacy" className="text-slate-500 hover:text-[#0D2547] text-sm transition-colors">Privacy Policy</Link>
+              <Link href="/terms" className="text-slate-500 hover:text-[#0D2547] text-sm transition-colors">Terms of Service</Link>
             </div>
-            <p className="text-gray-400 text-sm">
-              Developed by <a href="https://atulsah.in/" target="_blank" rel="noopener noreferrer" className="text-orange-500 hover:text-orange-400 font-medium transition-colors">Atul Sah</a>
+            <p className="text-slate-500 text-sm">
+              Developed by <a href="https://atulsah.in/" target="_blank" rel="noopener noreferrer" className="text-[#0768C7] hover:text-[#0553A1] font-medium transition-colors">Atul Sah</a>
             </p>
           </div>
         </div>
