@@ -115,8 +115,8 @@ const SOCIAL_LINKS = [
 export function Footer() {
   return (
     <footer className="bg-[#F4F7FB] border-t border-slate-200 text-[#0D2547]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-10">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-8 pb-10 md:pb-12">
           {/* Col 1: Brand Lockup, Overview, CTA & Social */}
           <div className="lg:col-span-4 flex flex-col items-start">
             <Link
@@ -136,15 +136,15 @@ export function Footer() {
               Enterprise IT support, managed infrastructure, cloud architecture,
               and web &amp; app engineering for modern organizations.
             </p>
-            <div className="mb-6">
-              <Button asChild size="sm">
-                <Link href="/book" className="inline-flex items-center gap-2">
+            <div className="mb-6 w-full sm:w-auto">
+              <Button asChild className="min-h-[44px] w-full sm:w-auto px-6">
+                <Link href="/book" className="inline-flex items-center justify-center gap-2">
                   <Calendar className="w-4 h-4" aria-hidden="true" />
                   <span>Book a Consultation</span>
                 </Link>
               </Button>
             </div>
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2.5 flex-wrap">
               {SOCIAL_LINKS.map((social) => (
                 <a
                   key={social.name}
@@ -152,7 +152,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.ariaLabel}
-                  className="w-9 h-9 rounded-full bg-white border border-slate-200 flex items-center justify-center text-[#0D2547] hover:bg-[#0768C7] hover:text-white hover:border-[#0768C7] transition-colors"
+                  className="w-11 h-11 min-h-[44px] min-w-[44px] rounded-full bg-white border border-slate-200 flex items-center justify-center text-[#0D2547] hover:bg-[#0768C7] hover:text-white hover:border-[#0768C7] transition-colors"
                 >
                   {social.icon}
                 </a>
@@ -165,26 +165,26 @@ export function Footer() {
             aria-label="Footer Services Navigation"
             className="lg:col-span-3"
           >
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#0D2547] mb-4">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#0D2547] mb-3">
               Services
             </h3>
-            <ul className="space-y-2.5 text-sm">
+            <ul className="space-y-0.5 text-sm">
               {SERVICE_LINKS.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-slate-600 hover:text-[#0768C7] transition-colors"
+                    className="min-h-[44px] inline-flex items-center text-slate-600 hover:text-[#0768C7] transition-colors"
                   >
                     {item.label}
                   </Link>
                 </li>
               ))}
-              <li className="pt-1">
+              <li>
                 <Link
                   href="/services"
-                  className="group inline-flex items-center gap-1.5 font-semibold text-[#0768C7] hover:text-[#0553A1] transition-colors"
+                  className="min-h-[44px] group inline-flex items-center gap-1.5 font-semibold text-[#0768C7] hover:text-[#0553A1] transition-colors"
                 >
-                  <span>View All 12 Categories</span>
+                  <span>View All Categories</span>
                   <ArrowRight
                     className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5"
                     aria-hidden="true"
@@ -199,15 +199,15 @@ export function Footer() {
             aria-label="Footer Company Navigation"
             className="lg:col-span-2"
           >
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#0D2547] mb-4">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#0D2547] mb-3">
               Company
             </h3>
-            <ul className="space-y-2.5 text-sm">
+            <ul className="space-y-0.5 text-sm">
               {COMPANY_LINKS.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-slate-600 hover:text-[#0768C7] transition-colors"
+                    className="min-h-[44px] inline-flex items-center text-slate-600 hover:text-[#0768C7] transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -218,11 +218,11 @@ export function Footer() {
 
           {/* Col 4: Contact & Support */}
           <div className="lg:col-span-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#0D2547] mb-4">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#0D2547] mb-3">
               Contact &amp; Support
             </h3>
-            <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-3.5 text-sm">
-              <div className="flex items-start gap-3 text-slate-600">
+            <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-2 text-sm">
+              <div className="flex items-start gap-3 text-slate-600 py-1.5">
                 <MapPin
                   className="w-4 h-4 text-[#0768C7] shrink-0 mt-0.5"
                   aria-hidden="true"
@@ -240,7 +240,7 @@ export function Footer() {
                 />
                 <a
                   href="tel:+18001234567"
-                  className="hover:text-[#0768C7] transition-colors font-medium text-[#0D2547]"
+                  className="min-h-[44px] inline-flex items-center hover:text-[#0768C7] transition-colors font-medium text-[#0D2547]"
                 >
                   +1 (800) 123-4567
                 </a>
@@ -252,7 +252,7 @@ export function Footer() {
                 />
                 <a
                   href="mailto:sales@hyphenet.net"
-                  className="hover:text-[#0768C7] transition-colors break-all"
+                  className="min-h-[44px] inline-flex items-center hover:text-[#0768C7] transition-colors break-all"
                 >
                   sales@hyphenet.net
                 </a>
@@ -276,18 +276,18 @@ export function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-slate-600">
-          <p className="text-center sm:text-left">
+        <div className="pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-sm text-slate-600">
+          <p className="text-left">
             &copy; {new Date().getFullYear()} Elite Global Technology. All rights
             reserved.
           </p>
-          <p className="text-center sm:text-right">
+          <p className="text-left sm:text-right">
             Developed by{" "}
             <a
               href="https://atulsah.in/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#0768C7] hover:text-[#0553A1] font-semibold transition-colors"
+              className="min-h-[44px] inline-flex items-center text-[#0768C7] hover:text-[#0553A1] font-semibold transition-colors"
             >
               Atul Sah
             </a>

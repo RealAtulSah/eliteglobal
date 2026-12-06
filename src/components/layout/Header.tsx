@@ -358,7 +358,7 @@ export function Header() {
         {/* Mobile Menu Toggle */}
         <button
           type="button"
-          className="lg:hidden text-[#0D2547] p-2 rounded-lg hover:bg-[#F4F7FB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0768C7]"
+          className="lg:hidden text-[#0D2547] min-h-[44px] min-w-[44px] inline-flex items-center justify-center p-2 rounded-lg hover:bg-[#F4F7FB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0768C7]"
           onClick={() => setMobileMenuOpen((prev) => !prev)}
           aria-label={
             mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"
@@ -378,17 +378,17 @@ export function Header() {
       {mobileMenuOpen && (
         <div
           id="mobile-navigation-drawer"
-          className="fixed inset-x-0 top-16 sm:top-[72px] bottom-0 bg-white z-40 lg:hidden overflow-y-auto border-t border-slate-200 text-[#0D2547]"
+          className="fixed inset-x-0 top-16 sm:top-[72px] bottom-0 bg-white z-40 lg:hidden overflow-y-auto overflow-x-clip border-t border-slate-200 text-[#0D2547]"
         >
           <nav
             aria-label="Mobile Navigation"
-            className="container mx-auto px-4 py-6 flex flex-col gap-2"
+            className="container mx-auto px-4 py-5 flex flex-col gap-2 max-w-full"
           >
             <Link
               href="/"
               aria-current={pathname === "/" ? "page" : undefined}
               onClick={() => setMobileMenuOpen(false)}
-              className={`px-3 py-2.5 rounded-lg text-base font-bold transition-colors ${
+              className={`min-h-[44px] flex items-center p-3 rounded-lg text-base font-bold transition-colors ${
                 pathname === "/"
                   ? "bg-[#E8F2FC] text-[#0768C7]"
                   : "text-[#0D2547] hover:bg-[#F4F7FB]"
@@ -403,22 +403,22 @@ export function Header() {
                 type="button"
                 onClick={() => setMobileServicesOpen((prev) => !prev)}
                 aria-expanded={mobileServicesOpen}
-                className={`flex items-center justify-between w-full px-3 py-2.5 text-base font-bold transition-colors ${
+                className={`min-h-[44px] flex items-center justify-between w-full p-3 text-base font-bold transition-colors ${
                   isServicesActive
                     ? "bg-[#E8F2FC]/60 text-[#0768C7]"
                     : "text-[#0D2547] hover:bg-[#F4F7FB]"
                 }`}
               >
-                <span>Services ({servicesCatalog.length})</span>
+                <span>Services</span>
                 <ChevronDown
-                  className={`w-5 h-5 transition-transform ${
+                  className={`w-5 h-5 transition-transform shrink-0 ${
                     mobileServicesOpen ? "rotate-180 text-[#0768C7]" : ""
                   }`}
                 />
               </button>
 
               {mobileServicesOpen && (
-                <div className="border-t border-slate-200 bg-[#F8FAFC] p-2 flex flex-col gap-1.5">
+                <div className="border-t border-slate-200 bg-[#F8FAFC] p-2.5 flex flex-col gap-2">
                   {servicesCatalog.map((category) => {
                     const isExpanded = expandedMobileCatId === category.id;
                     const categoryHref = `/services/${category.slug}`;
@@ -437,14 +437,14 @@ export function Header() {
                             )
                           }
                           aria-expanded={isExpanded}
-                          className="w-full flex items-center justify-between gap-2 px-3 py-2.5 text-left hover:bg-[#F4F7FB] transition-colors"
+                          className="w-full min-h-[44px] flex items-center justify-between gap-2 p-3 text-left hover:bg-[#F4F7FB] transition-colors"
                         >
                           <div className="min-w-0 flex items-center gap-2 flex-wrap">
-                            <span className="text-xs font-bold text-[#0768C7] tabular-nums">
+                            <span className="text-xs font-bold text-[#0768C7] tabular-nums shrink-0">
                               {category.categoryNumber}
                             </span>
                             <span
-                              className={`text-sm font-bold ${
+                              className={`text-sm font-bold break-words ${
                                 isCatActive
                                   ? "text-[#0768C7]"
                                   : "text-[#0D2547]"
@@ -466,11 +466,11 @@ export function Header() {
                         </button>
 
                         {isExpanded && (
-                          <div className="border-t border-slate-100 px-3 py-2.5 bg-white flex flex-col gap-1.5">
-                            <p className="text-xs text-slate-600 mb-1">
+                          <div className="border-t border-slate-100 p-3 bg-white flex flex-col gap-2">
+                            <p className="text-xs text-slate-600 leading-relaxed">
                               {category.tagline}
                             </p>
-                            <div className="grid grid-cols-1 gap-1">
+                            <div className="grid grid-cols-1 gap-1.5">
                               {category.subServices.map((sub) => (
                                 <Link
                                   key={sub.id}
@@ -479,9 +479,9 @@ export function Header() {
                                     setMobileMenuOpen(false);
                                     setMobileServicesOpen(false);
                                   }}
-                                  className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-md bg-[#F4F7FB] text-xs font-medium text-[#0D2547] hover:text-[#0768C7]"
+                                  className="min-h-[44px] flex items-center justify-between gap-2 p-3 rounded-md bg-[#F4F7FB] text-sm font-medium text-[#0D2547] hover:text-[#0768C7] min-w-0"
                                 >
-                                  <span>{sub.title}</span>
+                                  <span className="min-w-0 break-words">{sub.title}</span>
                                   {sub.comingSoon && (
                                     <span className="px-1.5 py-0.5 rounded text-[9px] font-bold uppercase bg-[#E8F2FC] text-[#0768C7] shrink-0">
                                       Coming Soon
@@ -497,10 +497,10 @@ export function Header() {
                                 setMobileMenuOpen(false);
                                 setMobileServicesOpen(false);
                               }}
-                              className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-bold text-[#0768C7] hover:text-[#0553A1]"
+                              className="min-h-[44px] px-3 py-2 rounded-md hover:bg-[#F4F7FB] inline-flex items-center gap-1.5 text-sm font-bold text-[#0768C7] hover:text-[#0553A1] transition-colors"
                             >
                               <span>Explore {category.title}</span>
-                              <ArrowRight className="w-3.5 h-3.5" />
+                              <ArrowRight className="w-4 h-4 shrink-0" />
                             </Link>
                           </div>
                         )}
@@ -515,10 +515,10 @@ export function Header() {
                       setMobileMenuOpen(false);
                       setMobileServicesOpen(false);
                     }}
-                    className="mt-1 px-3 py-2 rounded-lg bg-[#0D2547] text-white text-xs font-bold inline-flex items-center justify-between"
+                    className="mt-1 min-h-[44px] p-3 rounded-lg bg-[#0D2547] text-white text-sm font-bold inline-flex items-center justify-between"
                   >
                     <span>All Services Directory</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    <ArrowRight className="w-4 h-4 shrink-0" />
                   </Link>
                 </div>
               )}
@@ -533,7 +533,7 @@ export function Header() {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`px-3 py-2.5 rounded-lg text-base font-bold transition-colors ${
+                  className={`min-h-[44px] flex items-center p-3 rounded-lg text-base font-bold transition-colors ${
                     active
                       ? "bg-[#E8F2FC] text-[#0768C7]"
                       : "text-[#0D2547] hover:bg-[#F4F7FB]"
@@ -545,7 +545,7 @@ export function Header() {
             })}
 
             <div className="mt-4 pt-4 border-t border-slate-200">
-              <Button asChild className="w-full py-6 text-base rounded-xl">
+              <Button asChild className="w-full min-h-[48px] py-3 text-base rounded-xl">
                 <Link
                   href="/book"
                   onClick={() => setMobileMenuOpen(false)}
