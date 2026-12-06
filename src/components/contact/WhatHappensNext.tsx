@@ -74,10 +74,8 @@ export function WhatHappensNext() {
           {steps.map((step) => {
             const Icon = step.icon;
             return (
-              <div key={step.num} className="bg-[#F4F7FB] rounded-3xl p-8 md:p-10 border border-slate-200 shadow-xs hover:shadow-lg hover:border-[#0768C7]/40 transition-all duration-300 relative overflow-hidden group">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-[#E8F2FC] rounded-bl-[100px] transition-transform duration-500 group-hover:scale-110" />
-                
-                <div className="flex items-center gap-4 mb-6 relative z-10">
+              <div key={step.num} className="bg-[#F4F7FB] rounded-3xl p-8 md:p-10 border border-slate-200 hover:border-[#0768C7]/40 transition-colors duration-200">
+                <div className="flex items-center gap-4 mb-6">
                   <span className="text-4xl font-black text-[#0768C7]/20">{step.num}</span>
                   <div className="w-12 h-12 bg-white border border-[#0768C7]/20 rounded-xl flex items-center justify-center shrink-0">
                     <Icon className="w-6 h-6 text-[#0768C7]" />
@@ -130,7 +128,7 @@ export function WhatHappensNext() {
                 }
               }
             }}
-            className="rounded-full font-bold px-8 py-6 text-base bg-[#0768C7] hover:bg-[#0553A1] text-white shadow-lg shadow-[#0768C7]/25 transition-all shrink-0 cursor-pointer"
+            className="rounded-full font-bold px-8 py-6 text-base bg-[#0768C7] hover:bg-[#0553A1] text-white transition-colors shrink-0 cursor-pointer"
           >
             Talk to Our Team <ArrowRight className="ml-2 w-5 h-5" />
           </Button>

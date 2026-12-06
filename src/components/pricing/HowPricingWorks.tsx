@@ -33,10 +33,8 @@ export function HowPricingWorks() {
   ];
 
   return (
-    <section className="py-20 md:py-28 relative bg-[#F4F7FB] border-b border-slate-200/80 overflow-hidden">
-      <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[800px] h-[350px] bg-gradient-to-b from-[#E8F2FC]/80 to-transparent rounded-full blur-3xl pointer-events-none" />
-
-      <div className="container mx-auto px-6 max-w-7xl relative z-10">
+    <section className="py-20 md:py-28 bg-[#F4F7FB] border-b border-slate-200">
+      <div className="container mx-auto px-6 max-w-7xl">
         <div className="text-center max-w-3xl mx-auto mb-16 md:mb-20">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0D2547] mb-4">
             How Pricing Works
@@ -46,20 +44,18 @@ export function HowPricingWorks() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {steps.map((step, idx) => {
             const IconComponent = step.icon;
             return (
-              <div key={idx} className="relative group">
-                <div className="relative bg-white rounded-3xl p-7 sm:p-8 h-full border border-slate-200 hover:border-[#0768C7]/50 hover:shadow-lg hover:shadow-[#0768C7]/10 transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between overflow-hidden shadow-xs">
-                  <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#0D2547] via-[#0768C7] to-[#0D2547]" />
-
+              <div key={idx} className="group">
+                <div className="bg-white rounded-3xl p-7 sm:p-8 h-full border border-slate-200 hover:border-[#0768C7]/40 transition-colors duration-200 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between mb-6">
-                      <div className="w-12 h-12 rounded-2xl flex items-center justify-center border border-[#0768C7]/20 bg-[#E8F2FC] text-[#0768C7] transition-all duration-300 group-hover:bg-[#0768C7] group-hover:text-white group-hover:scale-105">
+                      <div className="w-12 h-12 rounded-2xl flex items-center justify-center border border-[#0768C7]/20 bg-[#E8F2FC] text-[#0768C7] transition-colors duration-200 group-hover:bg-[#0768C7] group-hover:text-white">
                         <IconComponent className="w-6 h-6" />
                       </div>
-                      <span className="text-4xl sm:text-5xl font-black tracking-tight text-[#0768C7]/15 group-hover:text-[#0768C7]/25 transition-colors duration-300 select-none">
+                      <span className="text-4xl sm:text-5xl font-black tracking-tight text-[#0768C7]/15 group-hover:text-[#0768C7]/25 transition-colors duration-200 select-none">
                         {step.number}
                       </span>
                     </div>
@@ -84,13 +80,6 @@ export function HowPricingWorks() {
                     <span className="font-semibold text-[#0D2547]">0{idx + 1}/04</span>
                   </div>
                 </div>
-
-                {idx < steps.length - 1 && (
-                  <div className="hidden lg:flex absolute top-[40%] -right-3.5 w-7 items-center justify-center -translate-y-1/2 z-20 pointer-events-none">
-                    <div className="w-full h-[2px] bg-[#0768C7]/25" />
-                    <div className="absolute w-2 h-2 rounded-full bg-[#0768C7] ring-4 ring-[#F4F7FB]" />
-                  </div>
-                )}
               </div>
             );
           })}

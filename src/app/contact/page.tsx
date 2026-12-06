@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Mail, Phone, Clock, MessageSquare } from "lucide-react";
+import { ArrowRight, Mail, Phone, Clock } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { WhyContactUs } from "@/components/contact/WhyContactUs";
 import { WhatHappensNext } from "@/components/contact/WhatHappensNext";
@@ -16,16 +16,8 @@ export default function ContactPage() {
   return (
     <div className="flex flex-col min-h-screen bg-white">
       {/* HERO SECTION */}
-      <section className="relative pt-36 pb-20 md:pt-44 md:pb-24 overflow-hidden bg-gradient-to-b from-[#FFFFFF] via-[#F4F7FB] to-[#FFFFFF] border-b border-slate-200/80">
-        <div className="absolute top-0 right-0 w-[520px] h-[520px] bg-[#E8F2FC] rounded-full blur-[120px] -translate-y-1/2 translate-x-1/4 pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-[420px] h-[420px] bg-[#0768C7]/8 rounded-full blur-[110px] translate-y-1/3 -translate-x-1/4 pointer-events-none" />
-
-        <div className="container relative z-10 mx-auto px-6 md:px-12 lg:px-24 text-center max-w-4xl">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#E8F2FC] border border-[#0768C7]/20 text-[#0768C7] text-xs font-bold uppercase tracking-wider mb-6">
-            <MessageSquare className="w-3.5 h-3.5" />
-            Direct IT Advisory &amp; Support
-          </div>
-
+      <section className="pt-36 pb-20 md:pt-44 md:pb-24 bg-[#F4F7FB] border-b border-slate-200">
+        <div className="container mx-auto px-6 md:px-12 lg:px-24 text-center max-w-4xl">
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] text-[#0D2547] mb-6">
             Let&apos;s Talk About <br className="hidden sm:block" />
             <span className="text-[#0768C7]">
@@ -37,7 +29,7 @@ export default function ContactPage() {
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Button size="lg" asChild className="rounded-full font-bold px-8 py-6 text-base bg-[#0768C7] hover:bg-[#0553A1] text-white shadow-lg shadow-[#0768C7]/20">
+            <Button size="lg" asChild className="rounded-full font-bold px-8 py-6 text-base bg-[#0768C7] hover:bg-[#0553A1] text-white">
               <a href="#contact-form" className="inline-flex items-center gap-2">
                 Send an Enquiry <ArrowRight className="w-4 h-4" />
               </a>
@@ -58,7 +50,7 @@ export default function ContactPage() {
         <div className="container mx-auto px-6 max-w-7xl">
           <div className="flex flex-col lg:flex-row gap-12 lg:gap-16">
             {/* Left: Contact Form */}
-            <div className="w-full lg:w-3/5 bg-white rounded-3xl p-8 md:p-12 shadow-sm border border-slate-200">
+            <div className="w-full lg:w-3/5 bg-white rounded-3xl p-8 md:p-12 border border-slate-200">
               <h2 className="text-3xl font-extrabold text-[#0D2547] mb-8">
                 Tell Us How We Can Help
               </h2>
@@ -151,7 +143,7 @@ export default function ContactPage() {
                   ></textarea>
                 </div>
 
-                <Button type="submit" className="w-full sm:w-auto px-8 py-4 rounded-full text-base font-bold bg-[#0768C7] hover:bg-[#0553A1] text-white shadow-lg shadow-[#0768C7]/20 transition-all">
+                <Button type="submit" className="w-full sm:w-auto px-8 py-4 rounded-full text-base font-bold bg-[#0768C7] hover:bg-[#0553A1] text-white transition-colors">
                   Send Message <ArrowRight className="ml-2 w-5 h-5" />
                 </Button>
               </form>
@@ -216,11 +208,9 @@ export default function ContactPage() {
       <FAQSection />
 
       {/* BOTTOM CTA */}
-      <section className="py-20 md:py-24 relative overflow-hidden bg-gradient-to-br from-[#F4F7FB] via-[#E8F2FC] to-[#FFFFFF] border-t border-slate-200/80">
-        <div className="container relative z-10 mx-auto px-6 max-w-5xl">
-          <div className="bg-white rounded-3xl p-10 md:p-16 border border-slate-200 shadow-lg shadow-[#0768C7]/10 text-center relative overflow-hidden">
-            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0D2547] via-[#0768C7] to-[#0D2547]" />
-
+      <section className="py-20 md:py-24 bg-[#F4F7FB] border-t border-slate-200">
+        <div className="container mx-auto px-6 max-w-5xl">
+          <div className="bg-white rounded-3xl p-10 md:p-16 border border-slate-200 text-center">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0D2547] mb-6">
               Let&apos;s Find the Right IT Solution for Your Business
             </h2>
@@ -231,7 +221,7 @@ export default function ContactPage() {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
               <div className="flex flex-col items-center">
                 <span className="text-slate-600 mb-3 text-sm md:text-base font-medium">Have a question?</span>
-                <Button size="lg" asChild className="w-full sm:w-auto text-base px-8 py-6 shadow-lg shadow-[#0768C7]/20 transition-all bg-[#0768C7] hover:bg-[#0553A1] text-white rounded-full font-bold">
+                <Button size="lg" asChild className="w-full sm:w-auto text-base px-8 py-6 transition-colors bg-[#0768C7] hover:bg-[#0553A1] text-white rounded-full font-bold">
                   <a href="#contact-form">
                     Contact Our Team <ArrowRight className="ml-2 w-5 h-5" />
                   </a>

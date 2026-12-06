@@ -69,7 +69,7 @@ export function ServiceSelection() {
             return (
               <div
                 key={category.id}
-                className="bg-[#F4F7FB] rounded-2xl border border-slate-200 hover:border-[#0768C7]/60 hover:shadow-lg hover:shadow-[#0768C7]/10 transition-all duration-300 flex flex-col p-6 group"
+                className="bg-[#F4F7FB] rounded-2xl border border-slate-200 hover:border-[#0768C7]/40 transition-colors duration-200 flex flex-col p-6 group"
               >
                 <div className="flex items-start justify-between gap-3 mb-4">
                   <div className="flex items-center gap-3">
@@ -86,7 +86,7 @@ export function ServiceSelection() {
                     </div>
                   </div>
                   {category.comingSoon && (
-                    <span className="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#E8F2FC] text-[#0768C7] border border-[#0768C7]/30">
+                    <span className="shrink-0 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-[#E8F2FC] text-[#0768C7] border border-[#0768C7]/30">
                       Coming Soon
                     </span>
                   )}
@@ -148,7 +148,7 @@ export function ServiceSelection() {
           <Button
             type="button"
             onClick={() => selectAndScroll("not-sure")}
-            className="shrink-0 rounded-full font-bold px-7 py-5 bg-[#0768C7] hover:bg-[#0553A1] text-white shadow-md shadow-[#0768C7]/20 cursor-pointer"
+            className="shrink-0 rounded-full font-bold px-7 py-5 bg-[#0768C7] hover:bg-[#0553A1] text-white cursor-pointer"
           >
             Select &quot;Not Sure&quot; <ArrowRight className="ml-2 w-4 h-4" />
           </Button>

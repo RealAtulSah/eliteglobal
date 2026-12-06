@@ -20,14 +20,14 @@ export function WhyContactUs() {
         </div>
 
         <div className="mb-12 text-center">
-          <h3 className="text-2xl font-bold text-[#0D2547] inline-block pb-2 border-b-4 border-[#0768C7]">
+          <h3 className="text-2xl font-bold text-[#0D2547]">
             How We Can Help
           </h3>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
           {/* Technical Questions */}
-          <div className="bg-[#F4F7FB] rounded-3xl p-8 md:p-10 border border-slate-200 hover:shadow-lg hover:border-[#0768C7]/40 transition-all duration-300">
+          <div className="bg-[#F4F7FB] rounded-3xl p-8 md:p-10 border border-slate-200 hover:border-[#0768C7]/40 transition-colors duration-200">
             <div className="w-14 h-14 bg-[#E8F2FC] border border-[#0768C7]/20 rounded-2xl flex items-center justify-center mb-6">
               <HelpCircle className="w-7 h-7 text-[#0768C7]" />
             </div>
@@ -46,7 +46,7 @@ export function WhyContactUs() {
           </div>
 
           {/* Business IT Consultation */}
-          <div className="bg-[#F4F7FB] rounded-3xl p-8 md:p-10 border border-slate-200 hover:shadow-lg hover:border-[#0768C7]/40 transition-all duration-300">
+          <div className="bg-[#F4F7FB] rounded-3xl p-8 md:p-10 border border-slate-200 hover:border-[#0768C7]/40 transition-colors duration-200">
             <div className="w-14 h-14 bg-[#E8F2FC] border border-[#0768C7]/20 rounded-2xl flex items-center justify-center mb-6">
               <Lightbulb className="w-7 h-7 text-[#0768C7]" />
             </div>
@@ -65,7 +65,7 @@ export function WhyContactUs() {
           </div>
 
           {/* Service Information */}
-          <div className="bg-[#F4F7FB] rounded-3xl p-8 md:p-10 border border-slate-200 hover:shadow-lg hover:border-[#0768C7]/40 transition-all duration-300">
+          <div className="bg-[#F4F7FB] rounded-3xl p-8 md:p-10 border border-slate-200 hover:border-[#0768C7]/40 transition-colors duration-200">
             <div className="w-14 h-14 bg-[#E8F2FC] border border-[#0768C7]/20 rounded-2xl flex items-center justify-center mb-6">
               <MessageSquare className="w-7 h-7 text-[#0768C7]" />
             </div>
@@ -91,7 +91,7 @@ export function WhyContactUs() {
 
           {/* Partnership & Immediate Support */}
           <div className="flex flex-col gap-6">
-            <div className="bg-[#F4F7FB] rounded-3xl p-8 md:p-10 border border-slate-200 hover:shadow-lg transition-shadow duration-300 flex-1">
+            <div className="bg-[#F4F7FB] rounded-3xl p-8 md:p-10 border border-slate-200 hover:border-[#0768C7]/40 transition-colors duration-200 flex-1">
               <h4 className="text-xl font-bold text-[#0D2547] mb-3">Partnership &amp; Business Enquiries</h4>
               <p className="text-slate-600 leading-relaxed mb-4 text-sm">
                 Looking to explore a business partnership, technology collaboration, or other professional opportunity?
@@ -101,14 +101,14 @@ export function WhyContactUs() {
               </p>
             </div>
             
-            <div className="bg-[#E8F2FC] rounded-3xl p-8 md:p-10 border border-[#0768C7]/25 shadow-sm flex-1 flex flex-col justify-between">
+            <div className="bg-[#E8F2FC] rounded-3xl p-8 md:p-10 border border-[#0768C7]/25 flex-1 flex flex-col justify-between">
               <div>
                 <h4 className="text-xl font-bold text-[#0D2547] mb-3">Need Immediate Service Support?</h4>
                 <p className="text-slate-700 leading-relaxed mb-6 text-sm">
                   If you already know which IT service you need, you don&apos;t need to use the general contact form. Use our dedicated service request process to provide details about your requirement.
                 </p>
               </div>
-              <Button asChild className="w-full bg-[#0768C7] text-white hover:bg-[#0553A1] rounded-full font-bold shadow-md shadow-[#0768C7]/20">
+              <Button asChild className="w-full bg-[#0768C7] text-white hover:bg-[#0553A1] rounded-full font-bold">
                 <Link href="/book">
                   Book a Service <ArrowRight className="ml-2 w-4 h-4" />
                 </Link>

@@ -57,9 +57,9 @@ export function BookFAQ() {
             return (
               <div 
                 key={index} 
-                className={`border rounded-2xl transition-all duration-300 ${
+                className={`border rounded-2xl transition-colors duration-200 ${
                   isOpen
-                    ? "border-[#0768C7] shadow-lg shadow-[#0768C7]/10 bg-white"
+                    ? "border-[#0768C7] bg-white"
                     : "border-slate-200 bg-[#F4F7FB]/60 hover:bg-[#F4F7FB]"
                 }`}
               >

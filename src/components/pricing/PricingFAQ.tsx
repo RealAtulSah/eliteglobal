@@ -57,10 +57,10 @@ export function PricingFAQ() {
           {faqs.map((faq, index) => (
             <div 
               key={index}
-              className={`bg-white rounded-2xl border transition-all duration-300 overflow-hidden ${
+              className={`bg-white rounded-2xl border transition-colors duration-200 overflow-hidden ${
                 openIndex === index 
-                  ? "border-[#0768C7] shadow-md shadow-[#0768C7]/10" 
-                  : "border-slate-200 hover:border-[#0768C7]/50"
+                  ? "border-[#0768C7]" 
+                  : "border-slate-200 hover:border-[#0768C7]/40"
               }`}
             >
               <button

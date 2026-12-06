@@ -1,20 +1,11 @@
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ShieldCheck, Layers, CheckCircle2 } from "lucide-react";
+import { ArrowDown, ArrowRight, ShieldCheck, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 
 export function PricingHero() {
   return (
-    <section className="relative pt-36 pb-20 md:pt-44 md:pb-24 overflow-hidden bg-gradient-to-b from-[#FFFFFF] via-[#F4F7FB] to-[#FFFFFF] border-b border-slate-200/80">
-      {/* Soft light-blue accent washes */}
-      <div className="absolute top-0 right-0 w-[520px] h-[520px] bg-[#E8F2FC] rounded-full blur-[120px] -translate-y-1/2 translate-x-1/4 pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-[420px] h-[420px] bg-[#0768C7]/8 rounded-full blur-[110px] translate-y-1/3 -translate-x-1/4 pointer-events-none" />
-
-      <div className="container relative z-10 mx-auto px-6 text-center max-w-4xl">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#E8F2FC] border border-[#0768C7]/20 text-[#0768C7] text-xs font-bold uppercase tracking-wider mb-6">
-          <Layers className="w-3.5 h-3.5" />
-          Transparent IT Support Tiers
-        </div>
-
+    <section className="pt-36 pb-20 md:pt-44 md:pb-24 bg-[#F4F7FB] border-b border-slate-200">
+      <div className="container mx-auto px-6 text-center max-w-4xl">
         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] text-[#0D2547] mb-6">
           IT Support That Fits{" "}
           <span className="text-[#0768C7]">
@@ -42,7 +33,7 @@ export function PricingHero() {
         </div>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
-          <Button size="lg" asChild className="rounded-full font-bold px-8 py-6 text-base bg-[#0768C7] hover:bg-[#0553A1] text-white shadow-lg shadow-[#0768C7]/20">
+          <Button size="lg" asChild className="rounded-full font-bold px-8 py-6 text-base bg-[#0768C7] hover:bg-[#0553A1] text-white">
             <a href="#pricing-plans" className="inline-flex items-center gap-2">
               Explore Support Plans <ArrowDown className="w-4 h-4" />
             </a>

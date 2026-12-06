@@ -41,7 +41,7 @@ export function WhichService() {
               Simply describe your problem or business requirement and our team can discuss the appropriate support options with you.
             </p>
             
-            <Button size="lg" asChild className="rounded-full font-bold px-8 py-6 text-base bg-[#0768C7] hover:bg-[#0553A1] text-white shadow-lg shadow-[#0768C7]/20 transition-all">
+            <Button size="lg" asChild className="rounded-full font-bold px-8 py-6 text-base bg-[#0768C7] hover:bg-[#0553A1] text-white transition-colors">
               <a href="#service-form">
                 Not Sure? Tell Us What You Need <ArrowRight className="ml-2 w-5 h-5" />
               </a>
@@ -49,14 +49,11 @@ export function WhichService() {
           </div>
 
           <div className="w-full lg:w-1/2">
-            <div className="bg-white rounded-3xl p-8 md:p-10 border border-slate-200 shadow-sm relative">
-              <div className="absolute top-8 right-8 text-[#E8F2FC]">
-                <svg width="64" height="64" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.017 21v-7.391c0-5.714 2.131-8.609 7.983-8.609h2v-5h-2c-8.947 0-11.983 4.908-11.983 13.609v7.391h4zm-14.017 0v-7.391c0-5.714 2.131-8.609 7.983-8.609h2v-5h-2c-8.947 0-11.983 4.908-11.983 13.609v7.391h4z"/></svg>
-              </div>
-              <h3 className="text-2xl font-bold text-[#0D2547] mb-8 relative z-10">Examples:</h3>
-              <div className="space-y-6 relative z-10">
+            <div className="bg-white rounded-3xl p-8 md:p-10 border border-slate-200">
+              <h3 className="text-2xl font-bold text-[#0D2547] mb-6">Examples</h3>
+              <div className="space-y-5">
                 {examples.map((ex, idx) => (
-                  <div key={idx} className="border-l-4 border-[#0768C7] pl-4 py-1">
+                  <div key={idx} className="border-b border-slate-200 pb-5 last:border-b-0 last:pb-0">
                     <p className="text-slate-600 italic mb-2">&quot;{ex.problem}&quot;</p>
                     <p className="text-sm font-bold text-[#0D2547]">
                       <span className="text-[#0768C7]">Possible support:</span> {ex.solution}

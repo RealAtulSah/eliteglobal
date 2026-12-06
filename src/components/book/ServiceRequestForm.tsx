@@ -180,7 +180,7 @@ function CustomSelect({
           aria-labelledby={labelId}
           tabIndex={-1}
           onKeyDown={handleKeyDown}
-          className="absolute z-50 top-full left-0 right-0 mt-1.5 max-h-72 overflow-y-auto bg-white border border-slate-200 rounded-xl shadow-xl shadow-[#0D2547]/10 py-1 focus:outline-none"
+          className="absolute z-50 top-full left-0 right-0 mt-1.5 max-h-72 overflow-y-auto bg-white border border-slate-200 rounded-xl shadow-md py-1 focus:outline-none"
         >
           {options.map((opt, idx) => {
             const isSelected = opt.value === value;
@@ -281,7 +281,7 @@ export function ServiceRequestForm() {
     return (
       <section id="service-form" className="py-20 md:py-28 relative bg-[#F4F7FB] scroll-mt-24 border-y border-slate-200/80">
         <div className="container mx-auto px-6 max-w-3xl text-center">
-          <div className="bg-white rounded-3xl p-12 shadow-sm border border-slate-200">
+          <div className="bg-white rounded-3xl p-12 border border-slate-200">
             <div className="w-20 h-20 bg-[#E8F2FC] text-[#0768C7] rounded-full flex items-center justify-center mx-auto mb-6">
               <CheckCircle2 className="w-10 h-10" />
             </div>
@@ -309,7 +309,7 @@ export function ServiceRequestForm() {
   return (
     <section id="service-form" className="py-20 md:py-28 relative bg-[#F4F7FB] scroll-mt-24 border-y border-slate-200/80">
       <div className="mx-auto px-6 max-w-6xl">
-        <div className="bg-white rounded-3xl p-8 md:p-12 shadow-sm border border-slate-200">
+        <div className="bg-white rounded-3xl p-8 md:p-12 border border-slate-200">
           <div className="mb-10 border-b border-slate-200 pb-6">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0D2547] tracking-tight">Request Your Service</h2>
             <p className="text-slate-600 text-sm mt-2">
@@ -464,7 +464,7 @@ export function ServiceRequestForm() {
 
             {/* Submit */}
             <div className="pt-6 border-t border-slate-200 flex flex-col items-center">
-              <Button type="submit" size="lg" className="w-full sm:w-auto px-10 py-6 rounded-full font-bold text-base bg-[#0768C7] hover:bg-[#0553A1] text-white shadow-lg shadow-[#0768C7]/25 transition-all mb-4 cursor-pointer">
+              <Button type="submit" size="lg" className="w-full sm:w-auto px-10 py-6 rounded-full font-bold text-base bg-[#0768C7] hover:bg-[#0553A1] text-white transition-colors mb-4 cursor-pointer">
                 Submit Service Request <ArrowRight className="ml-2 w-5 h-5" />
               </Button>
               <p className="text-xs text-slate-500 text-center">

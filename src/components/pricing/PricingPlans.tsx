@@ -85,14 +85,14 @@ export function PricingPlans() {
           {plans.map((plan, index) => (
             <div 
               key={index}
-              className={`relative flex flex-col bg-white rounded-3xl p-8 border transition-all duration-300 ${
+              className={`relative flex flex-col bg-white rounded-3xl p-8 transition-colors duration-200 ${
                 plan.popular
-                  ? "border-[#0768C7] shadow-xl shadow-[#0768C7]/10 ring-1 ring-[#0768C7]/20"
-                  : "border-slate-200 shadow-sm hover:shadow-lg hover:border-[#0768C7]/40"
+                  ? "border-2 border-[#0768C7]"
+                  : "border border-slate-200 hover:border-[#0768C7]/40"
               }`}
             >
               {plan.popular && (
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-[#0768C7] text-white text-xs font-bold uppercase tracking-wider py-1 px-4 rounded-full shadow-sm">
+                <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-[#0768C7] text-white text-xs font-bold uppercase tracking-wider py-1 px-3.5 rounded-md">
                   Most Popular
                 </div>
               )}
@@ -138,7 +138,7 @@ export function PricingPlans() {
                 asChild 
                 className={`w-full rounded-full font-semibold py-6 ${
                   plan.popular 
-                    ? "bg-[#0768C7] hover:bg-[#0553A1] text-white shadow-lg shadow-[#0768C7]/20" 
+                    ? "bg-[#0768C7] hover:bg-[#0553A1] text-white" 
                     : "bg-[#0D2547] hover:bg-[#0768C7] text-white"
                 }`}
               >

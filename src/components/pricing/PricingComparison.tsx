@@ -36,7 +36,7 @@ export function PricingComparison() {
           </p>
         </div>
 
-        <div className="max-w-5xl mx-auto overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-lg shadow-slate-200/60">
+        <div className="max-w-5xl mx-auto overflow-hidden rounded-3xl border border-slate-200 bg-white">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
