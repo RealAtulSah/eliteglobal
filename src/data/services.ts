@@ -1,5 +1,3 @@
-import { LucideIcon, HardDrive, Monitor, Server, Cloud, Shield, Network, HeadphonesIcon, HelpCircle, Wrench, RefreshCw, Cpu, Database, Laptop, Lock, ShieldCheck, Zap } from 'lucide-react';
-
 export type ServiceFeature = {
   title: string;
   items: string[];
