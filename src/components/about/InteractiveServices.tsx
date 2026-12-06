@@ -115,15 +115,14 @@ export function InteractiveServices() {
   return (
     <div className="relative w-full bg-[#F4F7FB] text-[#0D2547] z-20 py-20 md:py-28">
       <div className="container mx-auto px-4 max-w-7xl">
-        <div className="text-center mb-16">
-          <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-slate-200 text-[#0768C7] text-xs font-bold uppercase tracking-wider mb-4">
-            What We Do
-          </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#0D2547]">
+        <div className="text-center mb-14 max-w-2xl mx-auto">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#0D2547] mb-3">
             Comprehensive IT Support{" "}
-            <br className="hidden md:block" />
             <span className="text-[#0768C7]">for Your Business</span>
           </h2>
+          <p className="text-base sm:text-lg text-slate-600">
+            End-to-end technical coverage across workstations, networks, cloud platforms, and security.
+          </p>
         </div>
 
         <div className="flex flex-col lg:flex-row gap-8 lg:gap-16 items-start relative">
@@ -138,10 +137,10 @@ export function InteractiveServices() {
                   type="button"
                   onClick={() => scrollToService(index)}
                   className={cn(
-                    "w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left transition-all duration-300 border",
+                    "w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left transition-colors duration-200 border",
                     isActive
-                      ? "bg-[#0768C7] border-[#0768C7] text-white shadow-[0_8px_24px_rgba(7,104,199,0.22)] transform lg:scale-[1.02]"
-                      : "bg-white border-slate-200 text-[#0D2547] hover:bg-[#E8F2FC]/60 hover:border-[#0768C7]/30 shadow-xs opacity-80 hover:opacity-100"
+                      ? "bg-[#0768C7] border-[#0768C7] text-white"
+                      : "bg-white border-slate-200 text-[#0D2547] hover:border-[#0768C7]/40"
                   )}
                 >
                   <div
@@ -171,7 +170,7 @@ export function InteractiveServices() {
                 ref={(el) => {
                   itemRefs.current[index] = el;
                 }}
-                className="flex flex-col bg-white rounded-3xl p-5 sm:p-7 border border-slate-200/80 shadow-sm"
+                className="flex flex-col bg-white rounded-2xl p-5 sm:p-7 border border-slate-200"
               >
                 <div className="relative w-full h-[250px] lg:h-[420px] bg-[#F4F7FB] rounded-2xl overflow-hidden border border-slate-200/70">
                   <div className="absolute inset-0 flex flex-col items-center justify-center text-slate-400 font-medium">

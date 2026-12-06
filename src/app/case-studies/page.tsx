@@ -23,7 +23,7 @@ import {
   Lock,
   Layers,
   BarChart3,
-  Sparkles,
+  Check,
 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
@@ -256,10 +256,10 @@ function CaseStudiesTabs() {
               type="button"
               onClick={() => setActiveTab(index)}
               className={cn(
-                "group flex items-center justify-between w-full text-left py-3.5 px-5 md:py-4 md:px-6 rounded-2xl transition-all duration-300 relative border",
+                "group flex items-center justify-between w-full text-left py-3.5 px-5 md:py-4 md:px-6 rounded-xl transition-colors duration-200 border",
                 isActive
-                  ? "bg-white border-[#0768C7]/40 border-l-[6px] border-l-[#0768C7] shadow-[0_12px_32px_-4px_rgba(7,104,199,0.16),0_4px_12px_rgba(13,37,71,0.06)] z-10 ring-1 ring-[#0768C7]/15"
-                  : "bg-white/85 border-slate-200/80 hover:bg-white hover:border-[#0768C7]/30 hover:shadow-md hover:translate-x-0.5 shadow-xs"
+                  ? "bg-white border-[#0768C7] ring-1 ring-[#0768C7]/20 shadow-xs"
+                  : "bg-white/90 border-slate-200 hover:bg-white hover:border-[#0768C7]/40"
               )}
             >
               <div className="flex items-center gap-4 min-w-0">
@@ -298,21 +298,19 @@ function CaseStudiesTabs() {
       </div>
 
       {/* Right Content Area */}
-      <div className="w-full lg:w-[60%] bg-white rounded-[2rem] p-6 md:p-8 lg:p-10 relative overflow-hidden flex flex-col border border-slate-200/90 shadow-[0_18px_48px_rgba(13,37,71,0.06)]">
-        <div className="absolute -bottom-32 -right-32 w-[360px] h-[360px] bg-[#0768C7]/[0.05] rounded-full blur-3xl pointer-events-none" />
-
+      <div className="w-full lg:w-[60%] bg-white rounded-2xl p-6 md:p-8 lg:p-10 relative flex flex-col border border-slate-200">
         <div className="relative flex-grow flex flex-col w-full">
           <AnimatePresence mode="wait">
             <motion.div
               key={currentStudy.id}
-              initial={{ opacity: 0, x: -24 }}
+              initial={{ opacity: 0, x: -16 }}
               animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: 24 }}
-              transition={{ duration: 0.25 }}
+              exit={{ opacity: 0, x: 16 }}
+              transition={{ duration: 0.22 }}
               className="w-full flex flex-col"
             >
               <div className="flex items-center gap-2 mb-3">
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#E8F2FC] text-[#0768C7]">
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-[#E8F2FC] text-[#0768C7]">
                   <currentStudy.icon className="w-3.5 h-3.5" />
                   {currentStudy.category}
                 </span>
@@ -324,11 +322,10 @@ function CaseStudiesTabs() {
 
               <div className="space-y-4 mb-6">
                 <div>
-                  <h4 className="text-xs font-bold uppercase tracking-[0.15em] text-[#0D2547] mb-2 flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-[#0D2547]" />
+                  <h4 className="text-xs font-bold uppercase tracking-[0.15em] text-[#0D2547] mb-2">
                     The Challenge
                   </h4>
-                  <p className="text-slate-600 text-sm md:text-base leading-relaxed bg-[#F4F7FB] p-4 rounded-2xl border border-slate-200/70">
+                  <p className="text-slate-600 text-sm md:text-base leading-relaxed bg-[#F4F7FB] p-4 rounded-xl border border-slate-200">
                     {currentStudy.challenge}
                   </p>
                 </div>
@@ -338,7 +335,7 @@ function CaseStudiesTabs() {
                     <Search className="w-3.5 h-3.5" />
                     Our Approach
                   </h4>
-                  <p className="text-slate-600 text-sm md:text-base leading-relaxed bg-[#F4F7FB] p-4 rounded-2xl border border-slate-200/70">
+                  <p className="text-slate-600 text-sm md:text-base leading-relaxed bg-[#F4F7FB] p-4 rounded-xl border border-slate-200">
                     {currentStudy.approach.split("\n\n")[0]}
                   </p>
                 </div>
@@ -350,8 +347,8 @@ function CaseStudiesTabs() {
                   </h4>
                   <ul className="space-y-2.5 mt-3">
                     {currentStudy.outcomes.map((outcome, i) => (
-                      <li key={i} className="flex items-start gap-3">
-                        <div className="flex-shrink-0 mt-2 w-2 h-2 bg-[#0768C7] rotate-45 rounded-[1px]" />
+                      <li key={i} className="flex items-start gap-2.5">
+                        <Check className="w-4 h-4 text-[#0768C7] shrink-0 mt-1" />
                         <span className="text-[#0D2547] font-medium text-sm md:text-base leading-relaxed">
                           {outcome}
                         </span>
@@ -365,7 +362,7 @@ function CaseStudiesTabs() {
                 {currentStudy.services.map((srv) => (
                   <span
                     key={srv}
-                    className="text-xs font-semibold px-3 py-1 rounded-full bg-[#F4F7FB] text-[#0D2547] border border-slate-200"
+                    className="text-xs font-semibold px-3 py-1 rounded-md bg-[#F4F7FB] text-[#0D2547] border border-slate-200"
                   >
                     {srv}
                   </span>
@@ -384,24 +381,9 @@ function CaseStudiesTabs() {
 export default function CaseStudiesPage() {
   return (
     <div className="flex flex-col min-h-screen bg-white">
-      {/* =========== HERO (100% White Light Theme) =========== */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#FFFFFF] via-[#F4F7FB] to-[#E8F2FC] pt-28 pb-20 lg:pt-36 lg:pb-24 border-b border-slate-200/80">
-        <div
-          className="absolute inset-0 pointer-events-none opacity-60"
-          style={{
-            backgroundImage:
-              "linear-gradient(to right, rgba(13,37,71,0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(13,37,71,0.035) 1px, transparent 1px)",
-            backgroundSize: "48px 48px",
-          }}
-        />
-        <div className="absolute -top-24 right-0 w-[460px] h-[460px] bg-[#0768C7]/[0.08] rounded-full blur-3xl pointer-events-none" />
-
-        <div className="container relative z-10 mx-auto px-6 md:px-12 lg:px-16 text-center max-w-4xl">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#0768C7]/25 text-[#0768C7] text-xs font-bold uppercase tracking-wider shadow-xs mb-6">
-            <Sparkles className="w-3.5 h-3.5" />
-            Client Case Studies
-          </div>
-
+      {/* =========== HERO (WHITE LIGHT THEME) =========== */}
+      <section className="bg-gradient-to-b from-[#FFFFFF] to-[#F4F7FB] pt-28 pb-20 lg:pt-36 lg:pb-24 border-b border-slate-200">
+        <div className="container mx-auto px-6 md:px-12 lg:px-16 text-center max-w-4xl">
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] text-[#0D2547] mb-6">
             Real IT Challenges.{" "}
             <br className="hidden md:block" />
@@ -418,7 +400,7 @@ export default function CaseStudiesPage() {
             <Button
               size="lg"
               asChild
-              className="text-base px-8 py-6 bg-[#0768C7] hover:bg-[#0553A1] text-white shadow-[0_10px_28px_rgba(7,104,199,0.28)] border-0"
+              className="text-base px-8 py-6 bg-[#0768C7] hover:bg-[#0553A1] text-white border-0 shadow-xs"
             >
               <Link href="/book">
                 Discuss Your IT Challenge <ArrowRight className="ml-2 w-5 h-5" />
@@ -437,14 +419,14 @@ export default function CaseStudiesPage() {
       </section>
 
       {/* =========== INTRO SECTION (WHITE LIGHT THEME) =========== */}
-      <section className="bg-white py-16 md:py-20 border-b border-slate-200/70">
+      <section className="bg-white py-16 md:py-20 border-b border-slate-200">
         <div className="container mx-auto px-6 max-w-4xl">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="bg-[#F4F7FB] border border-slate-200/80 rounded-3xl p-8 md:p-10 text-center"
+            transition={{ duration: 0.5 }}
+            className="bg-[#F4F7FB] border border-slate-200 rounded-2xl p-8 md:p-10 text-center"
           >
             <p className="text-lg md:text-xl text-[#0D2547] font-medium leading-relaxed mb-5">
               Every business depends on technology differently. From unreliable hardware and network interruptions to cloud challenges and security risks, the right IT solution starts with understanding the actual problem.
@@ -457,22 +439,22 @@ export default function CaseStudiesPage() {
       </section>
 
       {/* =========== FEATURED CASE STUDIES =========== */}
-      <section className="py-20 md:py-28 relative bg-[#F4F7FB] border-b border-slate-200/80">
-        <div className="container relative z-10 mx-auto px-4 md:px-6 max-w-[1400px]">
+      <section className="py-20 md:py-24 bg-[#F4F7FB] border-b border-slate-200">
+        <div className="container mx-auto px-4 md:px-6 max-w-[1400px]">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-14"
+            transition={{ duration: 0.5 }}
+            className="text-center mb-14 max-w-3xl mx-auto"
           >
-            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-slate-200 text-[#0768C7] text-xs font-bold uppercase tracking-wider mb-4">
-              Selected Engagements
-            </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0D2547] leading-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0D2547] leading-tight mb-3">
               How We Help Businesses{" "}
               <span className="text-[#0768C7]">Solve Real IT Problems</span>
             </h2>
+            <p className="text-base sm:text-lg text-slate-600">
+              Select an engagement below to review the challenge, technical approach, and operational outcomes.
+            </p>
           </motion.div>
 
           <CaseStudiesTabs />
@@ -480,14 +462,14 @@ export default function CaseStudiesPage() {
       </section>
 
       {/* =========== OUR APPROACH TO EVERY CHALLENGE =========== */}
-      <section className="py-20 md:py-28 relative bg-white overflow-hidden">
+      <section className="py-20 md:py-24 bg-white">
         <div className="container mx-auto px-4 md:px-6 max-w-6xl">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-16"
+            transition={{ duration: 0.5 }}
+            className="text-center mb-14"
           >
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0D2547] leading-tight mb-4">
               Understand. Diagnose.{" "}
@@ -500,33 +482,32 @@ export default function CaseStudiesPage() {
 
           {/* Steps Timeline */}
           <div className="relative">
-            <div className="hidden md:block absolute top-[52px] left-[10%] right-[10%] h-[2px] bg-gradient-to-r from-transparent via-slate-200 to-transparent z-0" />
+            <div className="hidden md:block absolute top-8 left-[10%] right-[10%] h-px bg-slate-200 z-0" />
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-10 md:gap-4 relative z-10">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-8 md:gap-4 relative z-10">
               {approachSteps.map((step, idx) => {
                 const StepIcon = step.icon;
                 return (
                   <motion.div
                     key={step.id}
-                    initial={{ opacity: 0, y: 24 }}
+                    initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: idx * 0.08 }}
+                    transition={{ duration: 0.45, delay: idx * 0.06 }}
                     className="flex flex-col items-center text-center group"
                   >
                     <div className="relative mb-5">
-                      <div className="absolute inset-0 rounded-[22px] bg-gradient-to-b from-[#3B95F2] to-[#0768C7] blur-xl opacity-25 group-hover:opacity-60 group-hover:scale-125 transition-all duration-500 -z-10 pointer-events-none" />
-                      <div className="w-[76px] h-[76px] rounded-[22px] bg-gradient-to-b from-[#2B8AF0] via-[#0768C7] to-[#0D2547] border-t border-white/30 flex items-center justify-center relative z-10 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.4),0_10px_24px_-6px_rgba(7,104,199,0.4)] group-hover:-translate-y-1.5 group-hover:scale-105 transition-all duration-300">
-                        <StepIcon className="w-8 h-8 text-white stroke-[2.2]" />
+                      <div className="w-16 h-16 rounded-2xl bg-[#0768C7] group-hover:bg-[#0553A1] text-white flex items-center justify-center relative z-10 transition-colors duration-200">
+                        <StepIcon className="w-7 h-7 stroke-[2]" />
                       </div>
-                      <div className="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-white border-2 border-[#0768C7] flex items-center justify-center shadow-md z-20">
-                        <span className="text-[10px] font-extrabold text-[#0768C7]">
+                      <div className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-[#0D2547] text-white flex items-center justify-center z-20">
+                        <span className="text-[10px] font-bold">
                           {step.id}
                         </span>
                       </div>
                     </div>
 
-                    <h3 className="text-lg font-bold text-[#0D2547] mb-1.5 tracking-tight group-hover:text-[#0768C7] transition-colors duration-300">
+                    <h3 className="text-lg font-bold text-[#0D2547] mb-1.5 tracking-tight group-hover:text-[#0768C7] transition-colors">
                       {step.title}
                     </h3>
                     <p className="text-sm text-slate-600 leading-relaxed max-w-[200px]">
@@ -541,8 +522,8 @@ export default function CaseStudiesPage() {
       </section>
 
       {/* =========== WHAT OUR CASE STUDIES DEMONSTRATE (LIGHT THEME) =========== */}
-      <section className="py-20 md:py-28 relative bg-[#F4F7FB] border-t border-slate-200/80 overflow-hidden">
-        <div className="container relative z-10 mx-auto px-4 md:px-6 max-w-[1400px]">
+      <section className="py-20 md:py-24 bg-[#F4F7FB] border-t border-slate-200">
+        <div className="container mx-auto px-4 md:px-6 max-w-[1400px]">
           <div className="flex flex-col lg:flex-row gap-12 xl:gap-16 items-start">
             {/* Left Side: Title & Description */}
             <div className="lg:w-1/3 flex flex-col justify-center lg:sticky lg:top-32">
@@ -556,65 +537,34 @@ export default function CaseStudiesPage() {
             </div>
 
             {/* Right Side: Cards Container */}
-            <div className="lg:w-2/3 bg-white rounded-[32px] p-6 sm:p-8 md:p-12 shadow-[0_20px_50px_rgba(13,37,71,0.05)] border border-slate-200/80 relative w-full">
-              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+            <div className="lg:w-2/3 bg-white rounded-2xl p-6 sm:p-8 md:p-10 border border-slate-200 w-full">
+              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
                 {demonstrateItems.map((item, idx) => {
                   const DemoIcon = item.icon;
                   const numStr = String(idx + 1).padStart(2, "0");
 
-                  const colors = [
-                    {
-                      text: "text-[#0768C7]",
-                      iconText: "text-[#0768C7]",
-                      blobBg: "bg-[#E8F2FC]",
-                      circleBorder: "border-[#0768C7]/20",
-                    },
-                    {
-                      text: "text-[#0D2547]",
-                      iconText: "text-[#0D2547]",
-                      blobBg: "bg-slate-100",
-                      circleBorder: "border-slate-200",
-                    },
-                    {
-                      text: "text-[#0553A1]",
-                      iconText: "text-[#0553A1]",
-                      blobBg: "bg-sky-50",
-                      circleBorder: "border-sky-200",
-                    },
-                  ];
-                  const color = colors[idx % colors.length];
-
                   return (
                     <motion.div
                       key={item.title}
-                      initial={{ opacity: 0, y: 20 }}
+                      initial={{ opacity: 0, y: 16 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
-                      transition={{ duration: 0.45, delay: idx * 0.08 }}
-                      className="relative overflow-hidden bg-white rounded-[24px] p-6 border border-slate-200/90 hover:border-[#0768C7]/40 transition-all hover:shadow-[0_12px_30px_rgba(7,104,199,0.08)] flex flex-col h-full"
+                      transition={{ duration: 0.4, delay: idx * 0.06 }}
+                      className="bg-[#F4F7FB] hover:bg-white rounded-xl p-6 border border-slate-200 hover:border-[#0768C7]/40 transition-colors flex flex-col h-full"
                     >
-                      <div
-                        className={`absolute -top-10 -right-10 w-32 h-32 rounded-[2rem] rotate-12 ${color.blobBg} opacity-80 pointer-events-none`}
-                      />
-                      <div
-                        className={`absolute -bottom-6 -right-6 w-20 h-20 rounded-full border-[1.5px] ${color.circleBorder} bg-transparent pointer-events-none`}
-                      />
-
-                      <div className="flex justify-between items-start mb-6 relative z-10">
-                        <span
-                          className={`text-5xl font-black tracking-tighter ${color.text}`}
-                        >
+                      <div className="flex justify-between items-center mb-5">
+                        <span className="text-xs font-bold tabular-nums text-[#0768C7] bg-white border border-slate-200 px-2.5 py-1 rounded-md">
                           {numStr}
                         </span>
-                        <div className="w-11 h-11 rounded-full flex items-center justify-center bg-white shadow-sm border border-slate-200 mt-1 mr-1">
-                          <DemoIcon className={`w-5 h-5 ${color.iconText}`} />
+                        <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-white border border-slate-200 text-[#0768C7]">
+                          <DemoIcon className="w-5 h-5" />
                         </div>
                       </div>
 
-                      <h3 className="text-lg sm:text-xl font-bold text-[#0D2547] mb-2.5 leading-tight relative z-10">
+                      <h3 className="text-lg font-bold text-[#0D2547] mb-2 leading-tight">
                         {item.title}
                       </h3>
-                      <p className="text-sm text-slate-600 leading-relaxed font-medium relative z-10">
+                      <p className="text-sm text-slate-600 leading-relaxed">
                         {item.desc}
                       </p>
                     </motion.div>
@@ -627,14 +577,14 @@ export default function CaseStudiesPage() {
       </section>
 
       {/* =========== FINAL CTA (WHITE LIGHT THEME) =========== */}
-      <section className="py-20 bg-white border-t border-slate-200/80">
+      <section className="py-20 bg-white border-t border-slate-200">
         <div className="container mx-auto px-6 md:px-12 lg:px-16 max-w-5xl">
-          <div className="rounded-[32px] bg-gradient-to-br from-[#FFFFFF] via-[#F4F7FB] to-[#E8F2FC] border border-slate-200 p-10 md:p-16 text-center shadow-[0_20px_50px_rgba(13,37,71,0.06)]">
+          <div className="rounded-2xl bg-[#F4F7FB] border border-slate-200 p-10 md:p-14 text-center">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+              transition={{ duration: 0.5 }}
             >
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#0D2547] mb-6">
                 Let&apos;s Build a More Reliable{" "}
@@ -648,7 +598,7 @@ export default function CaseStudiesPage() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <Button
                 size="lg"
-                className="rounded-full font-bold px-8 py-6 bg-[#0768C7] hover:bg-[#0553A1] text-white shadow-[0_8px_24px_rgba(7,104,199,0.25)] border-0"
+                className="rounded-full font-bold px-8 py-6 bg-[#0768C7] hover:bg-[#0553A1] text-white border-0 shadow-xs"
                 asChild
               >
                 <Link href="/book" className="flex items-center gap-2">
@@ -664,10 +614,6 @@ export default function CaseStudiesPage() {
                 <Link href="/services">Explore Our Services</Link>
               </Button>
             </div>
-
-            <p className="mt-8 text-[#0768C7] font-semibold text-base sm:text-lg">
-              Reliable Technology. Responsive Support. Better Business.
-            </p>
           </div>
         </div>
       </section>
