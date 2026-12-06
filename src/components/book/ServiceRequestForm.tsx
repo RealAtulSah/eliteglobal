@@ -52,18 +52,25 @@ function CustomSelect({
   }, []);
 
   useEffect(() => {
-    if (isOpen) {
-      const currentIdx = options.findIndex((opt) => opt.value === value);
-      setHighlightedIndex(currentIdx >= 0 ? currentIdx : 0);
-    }
-  }, [isOpen, options, value]);
-
-  useEffect(() => {
     if (isOpen && highlightedIndex >= 0 && listboxRef.current) {
       const activeEl = listboxRef.current.children[highlightedIndex] as HTMLElement | undefined;
       activeEl?.scrollIntoView({ block: "nearest" });
     }
   }, [isOpen, highlightedIndex]);
+
+  const openDropdown = () => {
+    const currentIdx = options.findIndex((opt) => opt.value === value);
+    setHighlightedIndex(currentIdx >= 0 ? currentIdx : 0);
+    setIsOpen(true);
+  };
+
+  const toggleDropdown = () => {
+    if (isOpen) {
+      setIsOpen(false);
+    } else {
+      openDropdown();
+    }
+  };
 
   const selectOption = (optValue: string) => {
     onChange(optValue);
@@ -78,7 +85,7 @@ function CustomSelect({
       case "ArrowDown": {
         e.preventDefault();
         if (!isOpen) {
-          setIsOpen(true);
+          openDropdown();
         } else {
           setHighlightedIndex((prev) => (prev + 1) % options.length);
         }
@@ -87,7 +94,7 @@ function CustomSelect({
       case "ArrowUp": {
         e.preventDefault();
         if (!isOpen) {
-          setIsOpen(true);
+          openDropdown();
         } else {
           setHighlightedIndex((prev) => (prev - 1 + options.length) % options.length);
         }
@@ -111,7 +118,7 @@ function CustomSelect({
       case " ": {
         e.preventDefault();
         if (!isOpen) {
-          setIsOpen(true);
+          openDropdown();
         } else if (highlightedIndex >= 0 && highlightedIndex < options.length) {
           selectOption(options[highlightedIndex].value);
         }
@@ -151,7 +158,7 @@ function CustomSelect({
         aria-activedescendant={
           isOpen && highlightedIndex >= 0 ? `${listboxId}-opt-${highlightedIndex}` : undefined
         }
-        onClick={() => setIsOpen((prev) => !prev)}
+        onClick={toggleDropdown}
         onKeyDown={handleKeyDown}
         className={`w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-left flex items-center justify-between cursor-pointer outline-none transition-all focus:border-[#0768C7] focus:ring-2 focus:ring-[#0768C7]/20 ${
           selectedOption ? "text-[#0D2547] font-medium" : "text-slate-500"
