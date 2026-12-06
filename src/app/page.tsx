@@ -27,7 +27,6 @@ import {
   Layers,
   Clock,
   ShieldCheck,
-  Sparkles,
   Quote,
   type LucideIcon,
 } from "lucide-react";
@@ -218,10 +217,10 @@ function TestimonialSlider() {
   const t = testimonials[current];
 
   return (
-    <div className="relative max-w-6xl mx-auto rounded-[28px] overflow-hidden shadow-[0_20px_50px_rgba(13,37,71,0.08)] border border-slate-200 bg-white flex flex-col md:flex-row min-h-[380px]">
+    <div className="relative max-w-6xl mx-auto rounded-2xl overflow-hidden border border-slate-200 bg-white flex flex-col md:flex-row min-h-[380px]">
       {/* Left Content */}
       <div className="w-full md:w-[58%] p-8 sm:p-10 md:p-14 flex flex-col justify-between relative">
-        <div className="w-11 h-11 rounded-2xl bg-[#E8F2FC] text-[#0768C7] flex items-center justify-center mb-6">
+        <div className="w-11 h-11 rounded-xl bg-[#F4F7FB] border border-slate-200 text-[#0768C7] flex items-center justify-center mb-6">
           <Quote className="w-5 h-5" />
         </div>
 
@@ -329,10 +328,10 @@ function ServicesTabs() {
                 onClick={() => setActiveTab(isActive ? null : index)}
                 aria-expanded={isActive}
                 className={cn(
-                  "flex items-center justify-between w-full text-left py-3.5 px-4 sm:px-5 rounded-xl border transition-all duration-200",
+                  "flex items-center justify-between w-full text-left py-3.5 px-4 sm:px-5 rounded-xl border transition-colors duration-200",
                   isDesktopActive
-                    ? "bg-white border-[#0768C7]/30 border-l-4 border-l-[#0768C7] shadow-[0_8px_24px_rgba(13,37,71,0.08)]"
-                    : "bg-[#F4F7FB] border-slate-200/70 border-l-4 border-l-transparent hover:bg-[#E8F2FC]/60 hover:border-[#0768C7]/20"
+                    ? "bg-white border-[#0768C7] ring-1 ring-[#0768C7]/20 shadow-xs"
+                    : "bg-[#F4F7FB] border-slate-200 hover:bg-white hover:border-[#0768C7]/40"
                 )}
               >
                 <div className="flex items-center gap-3.5 min-w-0">
@@ -461,9 +460,7 @@ function ServicesTabs() {
       </div>
 
       {/* Right Content Area (Desktop Only) */}
-      <div className="hidden lg:flex w-full lg:w-[62%] bg-[#F4F7FB] rounded-[2rem] p-8 xl:p-10 border border-slate-200/80 shadow-sm relative overflow-hidden flex-col">
-        <div className="absolute -top-24 -right-24 w-72 h-72 bg-[#0768C7]/[0.06] rounded-full blur-3xl pointer-events-none" />
-
+      <div className="hidden lg:flex w-full lg:w-[62%] bg-[#F4F7FB] rounded-2xl p-8 xl:p-10 border border-slate-200 relative flex-col">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeCategory.id}
@@ -516,14 +513,14 @@ function ServicesTabs() {
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2 mb-1.5">
-                      <div className="flex items-center gap-2 min-w-0">
-                        <span className="w-2 h-2 rounded-xs rotate-45 bg-[#0768C7] shrink-0" />
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#0768C7] shrink-0" />
                         <h4 className="text-sm font-bold text-[#0D2547] leading-snug">
                           {sub.title}
                         </h4>
                       </div>
                       {sub.comingSoon && (
-                        <span className="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full bg-[#E8F2FC] text-[#0768C7] border border-[#0768C7]/25 shrink-0">
+                        <span className="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-md bg-[#E8F2FC] text-[#0768C7] border border-[#0768C7]/25 shrink-0">
                           Coming Soon
                         </span>
                       )}
@@ -540,7 +537,7 @@ function ServicesTabs() {
             <div className="flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-slate-200/80">
               <Link
                 href={`/services/${activeCategory.slug}`}
-                className="inline-flex items-center justify-center bg-[#0768C7] hover:bg-[#0553A1] text-white font-bold text-sm py-3 px-7 rounded-full transition-all shadow-[0_6px_18px_rgba(7,104,199,0.25)] hover:-translate-y-0.5"
+                className="inline-flex items-center justify-center bg-[#0768C7] hover:bg-[#0553A1] text-white font-bold text-sm py-3 px-7 rounded-full transition-colors"
               >
                 Explore {activeCategory.title}
                 <ArrowRight className="w-4 h-4 ml-2" />
@@ -574,9 +571,9 @@ function CertBadge({
 }) {
   return (
     <FadeIn delay={delay}>
-      <div className="group flex items-center gap-4 p-5 rounded-2xl bg-[#F4F7FB] hover:bg-white border border-slate-200 hover:border-[#0768C7]/40 shadow-xs hover:shadow-[0_12px_32px_rgba(7,104,199,0.12)] hover:-translate-y-0.5 transition-all duration-300">
-        <div className="w-12 h-12 rounded-xl bg-white border border-slate-200 group-hover:bg-[#E8F2FC] group-hover:border-[#0768C7]/30 flex items-center justify-center shrink-0 transition-colors">
-          <ShieldCheck className="w-6 h-6 text-[#0768C7]" />
+      <div className="group flex items-center gap-4 p-5 rounded-xl bg-[#F4F7FB] hover:bg-white border border-slate-200 hover:border-[#0768C7]/40 transition-colors duration-200">
+        <div className="w-11 h-11 rounded-lg bg-white border border-slate-200 group-hover:bg-[#E8F2FC] group-hover:border-[#0768C7]/30 flex items-center justify-center shrink-0 transition-colors">
+          <ShieldCheck className="w-5 h-5 text-[#0768C7]" />
         </div>
         <div className="min-w-0">
           <div className="text-base font-bold text-[#0D2547] group-hover:text-[#0768C7] transition-colors">
@@ -595,23 +592,19 @@ function CertBadge({
 
 function ComparisonSection() {
   return (
-    <section className="relative py-24 bg-[#F4F7FB] border-y border-slate-200/80 overflow-hidden">
-      <div className="absolute -top-32 right-0 w-[420px] h-[420px] bg-[#0768C7]/[0.05] rounded-full blur-3xl pointer-events-none" />
-      <div className="container relative z-10 mx-auto px-4">
-        <FadeIn className="text-center max-w-4xl mx-auto mb-14">
-          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-bold uppercase tracking-wider text-[#0768C7] mb-4">
-            Why Businesses Switch
-          </span>
+    <section className="py-24 bg-[#F4F7FB] border-y border-slate-200">
+      <div className="container mx-auto px-4">
+        <FadeIn className="text-center max-w-3xl mx-auto mb-14">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#0D2547] mb-4">
             <span className="text-[#0768C7]">Elite Global</span> vs Traditional IT Support
           </h2>
           <p className="text-lg text-slate-600">
-            See why hundreds of organizations have replaced reactive legacy support with our proactive, always-on engineering team.
+            See why organizations replace reactive legacy support with our proactive, always-on engineering team.
           </p>
         </FadeIn>
 
         <FadeIn>
-          <div className="max-w-5xl mx-auto overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-[0_14px_40px_rgba(13,37,71,0.06)]">
+          <div className="max-w-5xl mx-auto overflow-x-auto rounded-2xl border border-slate-200 bg-white">
             <table className="w-full text-left min-w-0">
               <thead>
                 <tr className="bg-[#E8F2FC]/80 border-b border-slate-200">
@@ -676,47 +669,33 @@ function ComparisonSection() {
 export default function Home() {
   return (
     <>
-      {/* -- HERO (100% White Light Theme) -- */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#FFFFFF] via-[#F4F7FB] to-[#E8F2FC] pt-28 pb-20 lg:pt-36 lg:pb-28 border-b border-slate-200/80">
-        {/* Subtle grid & light-blue glow mesh */}
-        <div
-          className="absolute inset-0 pointer-events-none opacity-60"
-          style={{
-            backgroundImage:
-              "linear-gradient(to right, rgba(13,37,71,0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(13,37,71,0.035) 1px, transparent 1px)",
-            backgroundSize: "48px 48px",
-          }}
-        />
-        <div className="absolute -top-32 -right-32 w-[520px] h-[520px] rounded-full bg-[#0768C7]/[0.08] blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-32 -left-24 w-[440px] h-[440px] rounded-full bg-[#0D2547]/[0.05] blur-3xl pointer-events-none" />
-
-        <div className="container relative z-10 mx-auto px-6 md:px-12 lg:px-16">
+      {/* -- HERO (White Light Theme) -- */}
+      <section className="bg-gradient-to-b from-[#FFFFFF] to-[#F4F7FB] pt-28 pb-20 lg:pt-36 lg:pb-24 border-b border-slate-200">
+        <div className="container mx-auto px-6 md:px-12 lg:px-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             {/* Hero Copy */}
             <div className="lg:col-span-7 text-center lg:text-left">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#0768C7]/25 text-[#0768C7] text-xs font-bold uppercase tracking-wider shadow-xs mb-6">
-                <Sparkles className="w-3.5 h-3.5" />
+              <p className="text-xs font-bold uppercase tracking-widest text-[#0768C7] mb-4">
                 24x7 Enterprise IT Support &amp; Managed Services
-              </div>
+              </p>
 
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#0D2547] mb-6 leading-[1.08]">
-                <span className="text-[#0768C7]">Complete</span> IT Support{" "}
+                Complete IT Support:{" "}
                 <br className="hidden xl:block" />
-                <span className="text-[#0768C7]">Hardware</span> to{" "}
-                <span className="text-[#0768C7]">Cloud</span>,
+                <span className="text-[#0768C7]">Hardware to Cloud</span>,
                 <br />
-                On-site to <span className="text-[#0768C7]">Remote</span>.
+                On-site to Remote.
               </h1>
 
               <p className="text-base sm:text-lg text-slate-600 mb-9 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-                End-to-end IT support, cybersecurity, infrastructure projects, and cloud management. We keep your technology reliable 24x7 so you can focus on growing your business.
+                End-to-end IT support, cybersecurity, infrastructure projects, and cloud management. We keep your technology reliable 24x7 so your teams stay productive.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-10">
                 <Button
                   size="lg"
                   asChild
-                  className="text-base px-8 py-6 bg-[#0768C7] hover:bg-[#0553A1] text-white shadow-[0_10px_28px_rgba(7,104,199,0.28)] hover:shadow-[0_14px_34px_rgba(7,104,199,0.35)] border-0"
+                  className="text-base px-8 py-6 bg-[#0768C7] hover:bg-[#0553A1] text-white border-0 shadow-xs"
                 >
                   <Link href="/book">
                     Talk to an Expert <ArrowRight className="ml-2 w-5 h-5" />
@@ -733,7 +712,7 @@ export default function Home() {
               </div>
 
               {/* Metrics Row */}
-              <div className="grid grid-cols-3 gap-3 sm:gap-5 max-w-lg mx-auto lg:mx-0 pt-6 border-t border-slate-200/80">
+              <div className="grid grid-cols-3 gap-3 sm:gap-5 max-w-lg mx-auto lg:mx-0 pt-6 border-t border-slate-200">
                 {heroHighlights.map((item) => (
                   <div key={item.label}>
                     <div className="text-base sm:text-lg font-extrabold text-[#0D2547]">
@@ -749,8 +728,8 @@ export default function Home() {
 
             {/* Hero Right Visual Frame */}
             <div className="lg:col-span-5">
-              <div className="bg-white rounded-[28px] p-4 sm:p-5 border border-slate-200/90 shadow-[0_24px_60px_rgba(13,37,71,0.10)]">
-                <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-[#F4F7FB] border border-slate-100 mb-4">
+              <div className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs">
+                <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-[#F4F7FB] border border-slate-200 mb-4">
                   <Image
                     src="/images/services/managed_it_services.webp"
                     alt="Elite Global Managed IT Support Team"
@@ -759,18 +738,6 @@ export default function Home() {
                     sizes="(max-width: 1024px) 100vw, 42vw"
                     className="object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0D2547]/55 via-transparent to-transparent" />
-                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 bg-white/95 backdrop-blur-md px-3.5 py-2.5 rounded-xl border border-slate-200/80 shadow-sm">
-                    <div className="flex items-center gap-2.5">
-                      <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0" />
-                      <span className="text-xs font-bold text-[#0D2547]">
-                        24x7 Proactive Operations Center
-                      </span>
-                    </div>
-                    <span className="text-[11px] font-bold text-[#0768C7] bg-[#E8F2FC] px-2 py-0.5 rounded-full">
-                      Live SLA
-                    </span>
-                  </div>
                 </div>
 
                 <div className="space-y-2.5">
@@ -779,9 +746,9 @@ export default function Home() {
                     return (
                       <div
                         key={card.title}
-                        className="flex items-center gap-3.5 p-3 rounded-xl bg-[#F4F7FB] border border-slate-200/70"
+                        className="flex items-center gap-3.5 p-3 rounded-xl bg-[#F4F7FB] border border-slate-200"
                       >
-                        <div className="w-9 h-9 rounded-lg bg-[#E8F2FC] text-[#0768C7] flex items-center justify-center shrink-0">
+                        <div className="w-9 h-9 rounded-lg bg-white border border-slate-200 text-[#0768C7] flex items-center justify-center shrink-0">
                           <CardIcon className="w-4 h-4" />
                         </div>
                         <div className="min-w-0">
@@ -801,17 +768,14 @@ export default function Home() {
       </section>
 
       {/* -- FULL-SPECTRUM SERVICES (ALL 12 SHEET 2 CATEGORIES + NESTED SERVICES) -- */}
-      <section className="py-20 lg:py-24 bg-white text-[#0D2547] relative z-10 overflow-hidden">
-        <div className="container relative z-10 mx-auto px-4 max-w-7xl">
+      <section className="py-20 lg:py-24 bg-white text-[#0D2547]">
+        <div className="container mx-auto px-4 max-w-7xl">
           <FadeIn className="text-center max-w-3xl mx-auto mb-14">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E8F2FC] text-[#0768C7] text-xs font-bold uppercase tracking-wider mb-4">
-              12 Specialized IT Categories
-            </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#0D2547] mb-3">
               Full-Spectrum IT Services
             </h2>
-            <p className="text-lg sm:text-xl font-bold text-[#0768C7]">
-              Everything You Need, Under One Roof
+            <p className="text-base sm:text-lg text-slate-600">
+              Twelve specialized service categories covering day-to-day support, infrastructure, cloud platforms, security, and consulting.
             </p>
           </FadeIn>
 
@@ -834,19 +798,15 @@ export default function Home() {
           </FadeIn>
         </div>
 
-        <div className="bg-gradient-to-b from-[#F4F7FB] to-[#E8F2FC] border-y border-slate-200 relative z-0 pt-24 md:pt-32 pb-20 px-4 text-center">
+        <div className="bg-[#F4F7FB] border-y border-slate-200 relative z-0 pt-24 md:pt-32 pb-20 px-4 text-center">
           <FadeIn delay={0.15} className="max-w-4xl mx-auto flex flex-col items-center">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#0D2547] mb-6">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#0D2547] mb-5">
               Enterprise-Grade IT. <br className="hidden md:block" />
-              <span className="text-[#0768C7]">Human-First Approach.</span>
+              <span className="text-[#0768C7]">Human-First Engineering.</span>
             </h2>
 
-            <div className="bg-white text-[#0D2547] border border-[#0768C7]/20 font-semibold px-6 py-3 rounded-full text-sm md:text-base mb-8 shadow-sm">
-              Unlike cookie-cutter IT providers, we pair smart automation with dedicated human engineers.
-            </div>
-
             <p className="text-slate-600 text-lg md:text-xl leading-relaxed mb-10 max-w-3xl">
-              Our proactive monitoring catches 98% of issues before they impact your operations. We understand your business workflows, not just your servers.
+              We pair continuous monitoring with dedicated systems engineers to catch issues before they disrupt operations, backed by clear documentation and responsive support.
             </p>
 
             <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 text-left w-full max-w-3xl mx-auto mb-10">
@@ -858,7 +818,7 @@ export default function Home() {
               ].map((item) => (
                 <li
                   key={item}
-                  className="flex items-start gap-3 bg-white border border-slate-200/90 rounded-xl p-4 text-[#0D2547] font-semibold shadow-xs"
+                  className="flex items-start gap-3 bg-white border border-slate-200 rounded-xl p-4 text-[#0D2547] font-semibold"
                 >
                   <span className="w-6 h-6 rounded-full bg-[#E8F2FC] text-[#0768C7] flex items-center justify-center shrink-0 mt-0.5">
                     <Check className="w-3.5 h-3.5" />
@@ -870,7 +830,7 @@ export default function Home() {
 
             <Button
               asChild
-              className="bg-[#0768C7] hover:bg-[#0553A1] text-white rounded-full px-8 py-6 font-bold shadow-[0_8px_24px_rgba(7,104,199,0.25)] transition-all hover:-translate-y-0.5 border-0"
+              className="bg-[#0768C7] hover:bg-[#0553A1] text-white rounded-full px-8 py-6 font-bold transition-colors border-0 shadow-xs"
             >
               <Link href="/about">
                 Learn More About Us <ArrowRight className="ml-2 w-4 h-4" />
@@ -920,7 +880,7 @@ export default function Home() {
             <Button
               size="lg"
               asChild
-              className="bg-[#0768C7] hover:bg-[#0553A1] text-white rounded-full px-8 py-6 text-base font-bold shadow-[0_8px_24px_rgba(7,104,199,0.25)] transition-all hover:-translate-y-0.5 border-0"
+              className="bg-[#0768C7] hover:bg-[#0553A1] text-white rounded-full px-8 py-6 text-base font-bold transition-colors border-0 shadow-xs"
             >
               <Link href="/services/cloud-services">
                 Explore Cloud Services <ArrowRight className="ml-2 w-5 h-5" />
@@ -934,16 +894,11 @@ export default function Home() {
       <ComparisonSection />
 
       {/* -- CERTIFICATIONS & STANDARDS (LIGHT SURFACE) -- */}
-      <section className="py-24 bg-white relative z-10">
+      <section className="py-24 bg-white">
         <div className="container mx-auto px-4 max-w-5xl">
           <FadeIn className="text-center max-w-3xl mx-auto mb-14">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E8F2FC] text-[#0768C7] text-xs font-bold uppercase tracking-wider mb-4">
-              Compliance &amp; Reliability
-            </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0D2547] leading-tight mb-4">
-              Protected by <span className="text-[#0768C7]">Standards</span>.
-              <br />
-              Powered by <span className="text-[#0768C7]">Trust</span>.
+              Security Standards and <span className="text-[#0768C7]">Operational Trust</span>
             </h2>
             <p className="text-lg text-slate-600">
               Every service engagement follows recognized security, availability, and operational governance frameworks.
@@ -964,15 +919,15 @@ export default function Home() {
       </section>
 
       {/* -- TESTIMONIALS -- */}
-      <section className="py-24 bg-[#F4F7FB] border-y border-slate-200/80 relative z-10 overflow-hidden">
-        <div className="container relative z-10 mx-auto px-4">
-          <FadeIn className="text-center max-w-3xl mx-auto mb-14">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-slate-200 text-[#0768C7] text-xs font-bold uppercase tracking-wider mb-4">
-              Client Outcomes
-            </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#0D2547]">
+      <section className="py-24 bg-[#F4F7FB] border-y border-slate-200">
+        <div className="container mx-auto px-4">
+          <FadeIn className="text-center max-w-3xl mx-auto mb-12">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#0D2547] mb-3">
               What <span className="text-[#0768C7]">Our Clients</span> Say
             </h2>
+            <p className="text-base sm:text-lg text-slate-600">
+              Feedback from operations leaders and IT teams across industries.
+            </p>
           </FadeIn>
 
           <FadeIn>
@@ -982,9 +937,9 @@ export default function Home() {
       </section>
 
       {/* -- WHO WE SERVE -- */}
-      <section className="py-24 bg-white text-[#0D2547] relative z-20">
+      <section className="py-24 bg-white text-[#0D2547]">
         <div className="container mx-auto px-6 md:px-12 lg:px-16 max-w-7xl">
-          <div className="text-center max-w-4xl mx-auto mb-16">
+          <div className="text-center max-w-4xl mx-auto mb-14">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#0D2547]">
               <span className="text-[#0768C7]">IT Solutions</span> Designed Around Your{" "}
               <span className="text-[#0768C7]">Business Needs</span>
@@ -995,36 +950,26 @@ export default function Home() {
             {businessTiers.map((tier) => (
               <motion.div
                 key={tier.title}
-                initial={{ opacity: 0, y: 24 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.5, delay: tier.delay }}
-                className="group relative isolate rounded-2xl p-[1px] overflow-hidden shadow-sm hover:shadow-[0_14px_36px_rgba(7,104,199,0.12)] transition-all duration-300"
+                transition={{ duration: 0.45, delay: tier.delay }}
+                className="rounded-2xl bg-white border border-slate-200 hover:border-[#0768C7]/40 transition-colors p-8 flex flex-col"
               >
-                <div
-                  className="absolute -inset-[100%] -z-20 animate-border-spin pointer-events-none"
-                  style={{
-                    background:
-                      "conic-gradient(from 0deg, transparent 0%, transparent 15%, #E8F2FC 30%, #0768C7 48%, #0D2547 52%, transparent 65%, transparent 100%)",
-                  }}
-                />
-                <div className="absolute inset-[1px] -z-10 rounded-[15px] bg-white" />
-                <div className="p-8 h-full bg-transparent relative z-10 flex flex-col">
-                  <h3 className="text-2xl font-bold text-[#0D2547] mb-3">
-                    {tier.title}
-                  </h3>
-                  <p className="text-slate-600 mb-6 leading-relaxed">
-                    {tier.description}
-                  </p>
-                  <ul className="space-y-3 text-sm text-[#0D2547]/85 mt-auto">
-                    {tier.items.map((item) => (
-                      <li key={item} className="flex items-start gap-2.5">
-                        <Check className="w-4 h-4 text-[#0768C7] shrink-0 mt-0.5" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                <h3 className="text-2xl font-bold text-[#0D2547] mb-3">
+                  {tier.title}
+                </h3>
+                <p className="text-slate-600 mb-6 leading-relaxed">
+                  {tier.description}
+                </p>
+                <ul className="space-y-3 text-sm text-[#0D2547]/85 mt-auto">
+                  {tier.items.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5">
+                      <Check className="w-4 h-4 text-[#0768C7] shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
               </motion.div>
             ))}
           </div>
