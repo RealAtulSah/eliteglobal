@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { ArrowRight, Send, Search, PhoneCall, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 
@@ -59,49 +58,49 @@ export function WhatHappensNext() {
   ];
 
   return (
-    <section className="py-20 md:py-28 relative bg-[#F8FAFC]">
+    <section className="py-20 md:py-28 relative bg-white border-t border-slate-200/80">
       <div className="container mx-auto px-6 max-w-7xl">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#172554] mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#0D2547] mb-4">
             What Happens Next?
           </h2>
-          <p className="text-xl font-medium text-[#FF7A00] mb-6">A Simple Way to Get Started</p>
-          <p className="text-lg text-gray-600 leading-relaxed text-justify md:text-center">
-            Getting in touch with an IT service provider shouldn't be complicated. We've designed our enquiry process to keep things straightforward and transparent.
+          <p className="text-xl font-semibold text-[#0768C7] mb-6">A Simple Way to Get Started</p>
+          <p className="text-lg text-slate-600 leading-relaxed text-justify md:text-center">
+            Getting in touch with an IT service provider shouldn&apos;t be complicated. We&apos;ve designed our enquiry process to keep things straightforward and transparent.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 relative z-10 mb-16">
-          {steps.map((step, idx) => {
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10 relative z-10 mb-16">
+          {steps.map((step) => {
             const Icon = step.icon;
             return (
-              <div key={step.num} className="bg-white rounded-[2rem] p-8 md:p-10 border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 relative overflow-hidden group">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-[#FF7A00]/5 rounded-bl-[100px] transition-transform duration-500 group-hover:scale-110" />
+              <div key={step.num} className="bg-[#F4F7FB] rounded-3xl p-8 md:p-10 border border-slate-200 shadow-xs hover:shadow-lg hover:border-[#0768C7]/40 transition-all duration-300 relative overflow-hidden group">
+                <div className="absolute top-0 right-0 w-32 h-32 bg-[#E8F2FC] rounded-bl-[100px] transition-transform duration-500 group-hover:scale-110" />
                 
                 <div className="flex items-center gap-4 mb-6 relative z-10">
-                  <span className="text-4xl font-black text-gray-200">{step.num}</span>
-                  <div className="w-12 h-12 bg-[#FF7A00]/10 rounded-xl flex items-center justify-center shrink-0">
-                    <Icon className="w-6 h-6 text-[#FF7A00]" />
+                  <span className="text-4xl font-black text-[#0768C7]/20">{step.num}</span>
+                  <div className="w-12 h-12 bg-white border border-[#0768C7]/20 rounded-xl flex items-center justify-center shrink-0">
+                    <Icon className="w-6 h-6 text-[#0768C7]" />
                   </div>
                 </div>
                 
-                <h3 className="text-2xl font-bold text-[#172554] mb-4 relative z-10">{step.title}</h3>
-                <p className="text-gray-600 leading-relaxed mb-6 relative z-10 text-sm md:text-base">{step.desc}</p>
+                <h3 className="text-2xl font-bold text-[#0D2547] mb-4 relative z-10">{step.title}</h3>
+                <p className="text-slate-600 leading-relaxed mb-6 relative z-10 text-sm md:text-base">{step.desc}</p>
                 
                 {step.list && (
                   <ul className="space-y-3 relative z-10 mb-4">
                     {step.list.map((item, i) => (
                       <li key={i} className="flex items-start gap-3 text-sm md:text-base">
-                        <div className="w-1.5 h-1.5 rounded-full bg-[#FF7A00] shrink-0 mt-2" />
-                        <span className="text-gray-700">{item}</span>
+                        <div className="w-1.5 h-1.5 rounded-full bg-[#0768C7] shrink-0 mt-2" />
+                        <span className="text-slate-700">{item}</span>
                       </li>
                     ))}
                   </ul>
                 )}
                 
                 {step.note && (
-                  <div className="mt-6 p-4 bg-blue-50/50 rounded-xl border border-blue-100/50 relative z-10">
-                    <p className="text-sm text-[#172554]/80 font-medium leading-relaxed">{step.note}</p>
+                  <div className="mt-6 p-4 bg-[#E8F2FC] rounded-xl border border-[#0768C7]/20 relative z-10">
+                    <p className="text-sm text-[#0D2547] font-medium leading-relaxed">{step.note}</p>
                   </div>
                 )}
               </div>
@@ -110,29 +109,28 @@ export function WhatHappensNext() {
         </div>
       </div>
 
-      <div className="bg-[#172554] py-16 relative overflow-hidden w-full shadow-2xl mt-12">
-        <div className="absolute top-0 left-0 w-[300px] h-[300px] bg-[#FF7A00]/20 rounded-full blur-[80px] -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
+      <div className="bg-[#E8F2FC] border-y border-[#0768C7]/20 py-14 relative overflow-hidden w-full mt-8">
         <div className="container mx-auto px-6 max-w-7xl relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="text-left">
-            <h3 className="text-2xl md:text-3xl font-bold text-white mb-2">Ready to discuss your IT requirements?</h3>
-            <p className="text-blue-200">Our team is ready to help you find the right solution.</p>
+            <h3 className="text-2xl md:text-3xl font-bold text-[#0D2547] mb-2">Ready to discuss your IT requirements?</h3>
+            <p className="text-slate-600">Our team is ready to help you find the right solution.</p>
           </div>
           <Button 
             size="lg" 
             onClick={(e) => {
               e.preventDefault();
-              const element = document.getElementById('contact-form');
+              const element = document.getElementById("contact-form");
               if (element) {
-                const y = element.getBoundingClientRect().top + window.scrollY + 50;
-                const lenis = (window as any).lenis;
+                const y = element.getBoundingClientRect().top + window.scrollY - 80;
+                const lenis = (window as unknown as { lenis?: { scrollTo: (y: number) => void } }).lenis;
                 if (lenis) {
                   lenis.scrollTo(y);
                 } else {
-                  window.scrollTo({top: y, behavior: 'smooth'});
+                  window.scrollTo({ top: y, behavior: "smooth" });
                 }
               }
             }}
-            className="rounded-full font-bold px-8 py-6 text-base bg-[#FF7A00] hover:bg-[#E66900] text-white shadow-[0_8px_25px_rgba(255,122,0,0.4)] transition-all shrink-0 cursor-pointer"
+            className="rounded-full font-bold px-8 py-6 text-base bg-[#0768C7] hover:bg-[#0553A1] text-white shadow-lg shadow-[#0768C7]/25 transition-all shrink-0 cursor-pointer"
           >
             Talk to Our Team <ArrowRight className="ml-2 w-5 h-5" />
           </Button>

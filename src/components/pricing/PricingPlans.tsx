@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Check, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 
@@ -10,6 +11,7 @@ export function PricingPlans() {
       price: "₹X",
       period: "/ month",
       ctaText: "Get Started",
+      href: "/book",
       popular: false,
       features: [
         "Basic IT troubleshooting",
@@ -29,6 +31,7 @@ export function PricingPlans() {
       price: "₹X",
       period: "/ month",
       ctaText: "Choose Business",
+      href: "/book",
       popular: true,
       featuresTitle: "Includes everything in Essential, plus:",
       features: [
@@ -49,6 +52,7 @@ export function PricingPlans() {
       price: "Custom",
       period: "Pricing",
       ctaText: "Talk to an Expert",
+      href: "/contact",
       popular: false,
       features: [
         "Complete IT management",
@@ -66,13 +70,13 @@ export function PricingPlans() {
   ];
 
   return (
-    <section id="pricing-plans" className="py-24 bg-[#F8FAFC]">
+    <section id="pricing-plans" className="py-24 bg-[#F4F7FB] scroll-mt-24">
       <div className="container mx-auto px-6 max-w-7xl">
         <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0B1220] mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0D2547] mb-4">
             Choose the Right Level of IT Support
           </h2>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+          <p className="text-lg text-slate-600 max-w-2xl mx-auto">
             Flexible pricing options to scale with your business growth.
           </p>
         </div>
@@ -81,51 +85,50 @@ export function PricingPlans() {
           {plans.map((plan, index) => (
             <div 
               key={index}
-              className={`relative flex flex-col bg-white rounded-3xl p-8 border ${
-                plan.popular ? 'border-[#FF7A00] shadow-xl shadow-[#FF7A00]/10' : 'border-gray-200 shadow-lg'
+              className={`relative flex flex-col bg-white rounded-3xl p-8 border transition-all duration-300 ${
+                plan.popular
+                  ? "border-[#0768C7] shadow-xl shadow-[#0768C7]/10 ring-1 ring-[#0768C7]/20"
+                  : "border-slate-200 shadow-sm hover:shadow-lg hover:border-[#0768C7]/40"
               }`}
             >
               {plan.popular && (
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-[#FF7A00] text-white text-xs font-bold uppercase tracking-wider py-1 px-3 rounded-full">
+                <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-[#0768C7] text-white text-xs font-bold uppercase tracking-wider py-1 px-4 rounded-full shadow-sm">
                   Most Popular
                 </div>
               )}
               
               <div className="mb-6">
-                <h3 className="text-2xl font-bold text-[#0B1220] mb-2">{plan.name}</h3>
-                <p className="text-[#FF7A00] font-medium mb-4">{plan.description}</p>
-                <p className="text-gray-600 text-sm">{plan.bestFor}</p>
+                <h3 className="text-2xl font-bold text-[#0D2547] mb-2">{plan.name}</h3>
+                <p className="text-[#0768C7] font-semibold mb-4">{plan.description}</p>
+                <p className="text-slate-600 text-sm">{plan.bestFor}</p>
               </div>
 
-              <div className="mb-8 pb-8 border-b border-gray-100">
+              <div className="mb-8 pb-8 border-b border-slate-100">
                 {plan.price === "Custom" ? (
                   <div className="flex items-baseline gap-2">
-                    <span className="text-4xl font-bold text-[#172554]">{plan.price}</span>
-                    <span className="text-gray-500 font-medium">{plan.period}</span>
+                    <span className="text-4xl font-bold text-[#0D2547]">{plan.price}</span>
+                    <span className="text-slate-500 font-medium">{plan.period}</span>
                   </div>
                 ) : (
                   <div>
-                    <span className="text-sm text-gray-500 block mb-1">Starting at</span>
+                    <span className="text-sm text-slate-500 block mb-1">Starting at</span>
                     <div className="flex items-baseline gap-2">
-                      <span className="text-4xl font-bold text-[#172554]">{plan.price}</span>
-                      <span className="text-gray-500 font-medium">{plan.period}</span>
+                      <span className="text-4xl font-bold text-[#0D2547]">{plan.price}</span>
+                      <span className="text-slate-500 font-medium">{plan.period}</span>
                     </div>
                   </div>
                 )}
               </div>
 
               <div className="flex-grow mb-8">
-                {plan.featuresTitle && (
-                  <p className="font-semibold text-[#172554] mb-4 text-sm">{plan.featuresTitle}</p>
-                )}
-                {!plan.featuresTitle && (
-                  <p className="font-semibold text-[#172554] mb-4 text-sm">Includes:</p>
-                )}
+                <p className="font-semibold text-[#0D2547] mb-4 text-sm">
+                  {plan.featuresTitle || "Includes:"}
+                </p>
                 <ul className="space-y-4">
                   {plan.features.map((feature, idx) => (
                     <li key={idx} className="flex items-start gap-3">
-                      <Check className="w-5 h-5 text-[#FF7A00] shrink-0" />
-                      <span className="text-gray-600 text-sm leading-tight">{feature}</span>
+                      <Check className="w-5 h-5 text-[#0768C7] shrink-0" />
+                      <span className="text-slate-600 text-sm leading-tight">{feature}</span>
                     </li>
                   ))}
                 </ul>
@@ -135,13 +138,13 @@ export function PricingPlans() {
                 asChild 
                 className={`w-full rounded-full font-semibold py-6 ${
                   plan.popular 
-                    ? 'bg-[#FF7A00] hover:bg-[#E66900] text-white shadow-lg shadow-[#FF7A00]/20' 
-                    : 'bg-[#172554] hover:bg-[#1e3270] text-white'
+                    ? "bg-[#0768C7] hover:bg-[#0553A1] text-white shadow-lg shadow-[#0768C7]/20" 
+                    : "bg-[#0D2547] hover:bg-[#0768C7] text-white"
                 }`}
               >
-                <a href={plan.name === 'Managed IT' ? '/contact' : '#service-form'} className="flex items-center justify-center gap-2">
+                <Link href={plan.href} className="flex items-center justify-center gap-2">
                   {plan.ctaText} <ArrowRight className="w-4 h-4" />
-                </a>
+                </Link>
               </Button>
             </div>
           ))}

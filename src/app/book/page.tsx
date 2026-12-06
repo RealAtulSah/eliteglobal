@@ -9,12 +9,12 @@ import { BookCTA } from "@/components/book/BookCTA";
 
 export const metadata: Metadata = {
   title: "Book a Service | Elite Global IT Services",
-  description: "Request IT support for your business, including hardware, software, network, cloud, and cybersecurity services.",
+  description: "Request IT support for your business across all 12 service categories, including Managed IT, Networking, Server and Storage, Cloud, Cybersecurity, Hardware, and Consulting.",
 };
 
 export default function BookServicePage() {
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-screen bg-white">
       <BookHero />
       <ServiceSelection />
       <ServiceRequestForm />
