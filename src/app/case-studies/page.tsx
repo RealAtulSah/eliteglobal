@@ -13,8 +13,6 @@ import {
   Settings,
   Code2,
   MapPin,
-  ChevronDown,
-  CheckCircle2,
   Search,
   Stethoscope,
   Wrench,
@@ -25,12 +23,12 @@ import {
   Lock,
   Layers,
   BarChart3,
+  Sparkles,
 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import { ParticleNetwork } from "@/components/ui/ParticleNetwork";
 import { cn } from "@/lib/utils";
 
-/* ───────── CASE STUDY DATA ───────── */
+/* --------- CASE STUDY DATA --------- */
 
 const caseStudies = [
   {
@@ -67,7 +65,7 @@ const caseStudies = [
       "Faster resolution of equipment problems",
       "Better control over hardware replacement costs",
     ],
-    services: ["Hardware Support", "On-site Support", "Device Upgrades"],
+    services: ["Hardware Solutions", "On-site Support", "Device Upgrades"],
   },
   {
     id: "03",
@@ -121,11 +119,11 @@ const caseStudies = [
       "Improved support for remote employees",
       "Reduced disruption to daily work",
     ],
-    services: ["Remote Support", "Software Support", "Technical Assistance"],
+    services: ["Remote IT Support", "Software Troubleshooting", "Technical Assistance"],
   },
   {
     id: "06",
-    category: "Managed IT Services",
+    category: "Managed IT Support",
     title: "Moving From Reactive IT Support to Proactive Management",
     icon: Settings,
     challenge:
@@ -139,7 +137,7 @@ const caseStudies = [
       "Faster response to technical issues",
       "A more predictable IT support environment",
     ],
-    services: ["Managed IT Services", "Monitoring", "IT Support"],
+    services: ["Managed IT Support", "Monitoring", "Asset Management"],
   },
   {
     id: "07",
@@ -157,7 +155,7 @@ const caseStudies = [
       "Faster troubleshooting",
       "Better software configuration",
     ],
-    services: ["Software Support", "Application Support", "System Support"],
+    services: ["Software Troubleshooting", "Patch Management", "System Support"],
   },
   {
     id: "08",
@@ -175,7 +173,7 @@ const caseStudies = [
       "Improved workplace IT reliability",
       "Less disruption to employees",
     ],
-    services: ["On-site Support", "Hardware Support", "Network Support"],
+    services: ["On-site IT Support", "Hardware Solutions", "Network Setup"],
   },
 ];
 
@@ -235,18 +233,19 @@ const demonstrateItems = [
   },
   {
     title: "Practical IT Decisions",
-    desc: "Choose solutions based on actual business requirements—not unnecessary complexity.",
+    desc: "Choose solutions based on actual business requirements, not unnecessary complexity.",
     icon: BarChart3,
   },
 ];
 
-/* ───────── CASE STUDIES TABS ───────── */
+/* --------- CASE STUDIES TABS --------- */
 
 function CaseStudiesTabs() {
   const [activeTab, setActiveTab] = useState(0);
+  const currentStudy = caseStudies[activeTab];
 
   return (
-    <div className="flex flex-col lg:flex-row gap-6 md:gap-12 lg:gap-16 items-stretch w-full max-w-[1400px] mx-auto">
+    <div className="flex flex-col lg:flex-row gap-6 md:gap-10 lg:gap-12 items-start w-full max-w-[1400px] mx-auto">
       {/* Left Sidebar Menu */}
       <div className="w-full lg:w-[40%] flex flex-col gap-2.5">
         {caseStudies.map((study, index) => {
@@ -254,37 +253,44 @@ function CaseStudiesTabs() {
           return (
             <button
               key={study.id}
+              type="button"
               onClick={() => setActiveTab(index)}
               className={cn(
                 "group flex items-center justify-between w-full text-left py-3.5 px-5 md:py-4 md:px-6 rounded-2xl transition-all duration-300 relative border",
-                isActive 
-                  ? "bg-white border-[#FF7A00] border-l-[6px] shadow-[0_12px_32px_-4px_rgba(255,122,0,0.22),0_4px_12px_rgba(0,0,0,0.08)] z-10 ring-1 ring-[#FF7A00]/20 scale-[1.01]" 
-                  : "bg-white/95 backdrop-blur-xl border-white/80 hover:bg-white hover:border-[#FF7A00]/40 hover:shadow-lg hover:translate-x-1 shadow-sm"
+                isActive
+                  ? "bg-white border-[#0768C7]/40 border-l-[6px] border-l-[#0768C7] shadow-[0_12px_32px_-4px_rgba(7,104,199,0.16),0_4px_12px_rgba(13,37,71,0.06)] z-10 ring-1 ring-[#0768C7]/15"
+                  : "bg-white/85 border-slate-200/80 hover:bg-white hover:border-[#0768C7]/30 hover:shadow-md hover:translate-x-0.5 shadow-xs"
               )}
             >
-              <div className="flex items-center gap-4 md:gap-5">
-                <span className={cn(
-                  "text-xs md:text-sm font-black px-2.5 py-1 rounded-lg transition-colors shrink-0",
-                  isActive 
-                    ? "bg-[#FF7A00]/15 text-[#FF7A00]" 
-                    : "bg-slate-100 text-slate-700 group-hover:bg-[#FF7A00]/10 group-hover:text-[#FF7A00]"
-                )}>
+              <div className="flex items-center gap-4 min-w-0">
+                <span
+                  className={cn(
+                    "text-xs md:text-sm font-black px-2.5 py-1 rounded-lg transition-colors shrink-0",
+                    isActive
+                      ? "bg-[#0768C7] text-white"
+                      : "bg-[#E8F2FC] text-[#0768C7] group-hover:bg-[#0768C7]/15"
+                  )}
+                >
                   {study.id}
                 </span>
-                <span className={cn(
-                  "text-sm md:text-base font-bold transition-colors line-clamp-2 leading-snug",
-                  isActive ? "text-[#172554] font-extrabold" : "text-gray-800 group-hover:text-[#172554]"
-                )}>
+                <span
+                  className={cn(
+                    "text-sm md:text-base font-bold transition-colors line-clamp-2 leading-snug",
+                    isActive
+                      ? "text-[#0D2547] font-extrabold"
+                      : "text-[#0D2547]/80 group-hover:text-[#0D2547]"
+                  )}
+                >
                   {study.title}
                 </span>
               </div>
-              <ArrowRight 
+              <ArrowRight
                 className={cn(
-                  "w-5 h-5 text-[#FF7A00] flex-shrink-0 ml-3 transition-all duration-300",
-                  isActive 
-                    ? "opacity-100 translate-x-0" 
+                  "w-5 h-5 text-[#0768C7] flex-shrink-0 ml-3 transition-all duration-300",
+                  isActive
+                    ? "opacity-100 translate-x-0"
                     : "opacity-0 -translate-x-2 group-hover:opacity-70 group-hover:translate-x-0"
-                )} 
+                )}
               />
             </button>
           );
@@ -292,62 +298,78 @@ function CaseStudiesTabs() {
       </div>
 
       {/* Right Content Area */}
-      <div className="w-full lg:w-[60%] bg-[#F8FAFC] rounded-[2.5rem] p-6 md:p-8 lg:p-10 relative overflow-hidden flex flex-col min-h-[600px] border border-gray-100">
-        {/* Decorative background blur */}
-        <div className="absolute -bottom-32 -right-32 w-[400px] h-[400px] bg-[#FF7A00]/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="w-full lg:w-[60%] bg-white rounded-[2rem] p-6 md:p-8 lg:p-10 relative overflow-hidden flex flex-col border border-slate-200/90 shadow-[0_18px_48px_rgba(13,37,71,0.06)]">
+        <div className="absolute -bottom-32 -right-32 w-[360px] h-[360px] bg-[#0768C7]/[0.05] rounded-full blur-3xl pointer-events-none" />
 
-        <div className="relative flex-grow flex items-center h-full w-full">
+        <div className="relative flex-grow flex flex-col w-full">
           <AnimatePresence mode="wait">
-            <motion.div 
-              key={caseStudies[activeTab].id}
-              initial={{ opacity: 0, x: -48 }}
+            <motion.div
+              key={currentStudy.id}
+              initial={{ opacity: 0, x: -24 }}
               animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: 48 }}
-              transition={{ duration: 0.3 }}
-              className="absolute w-full left-0 top-1/2 -translate-y-1/2 flex flex-col"
+              exit={{ opacity: 0, x: 24 }}
+              transition={{ duration: 0.25 }}
+              className="w-full flex flex-col"
             >
-              
-              <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold text-[#172554] mb-4 tracking-tight leading-tight">
-                {caseStudies[activeTab].title}
+              <div className="flex items-center gap-2 mb-3">
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#E8F2FC] text-[#0768C7]">
+                  <currentStudy.icon className="w-3.5 h-3.5" />
+                  {currentStudy.category}
+                </span>
+              </div>
+
+              <h3 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-[#0D2547] mb-5 tracking-tight leading-tight">
+                {currentStudy.title}
               </h3>
-              
+
               <div className="space-y-4 mb-6">
                 <div>
-                  <h4 className="text-xs font-bold uppercase tracking-[0.15em] text-red-500 mb-2 flex items-center gap-2">
-                    <div className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
+                  <h4 className="text-xs font-bold uppercase tracking-[0.15em] text-[#0D2547] mb-2 flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-[#0D2547]" />
                     The Challenge
                   </h4>
-                  <p className="text-gray-600 text-sm md:text-base leading-relaxed bg-white p-4 rounded-2xl border border-gray-100 shadow-sm">
-                    {caseStudies[activeTab].challenge}
+                  <p className="text-slate-600 text-sm md:text-base leading-relaxed bg-[#F4F7FB] p-4 rounded-2xl border border-slate-200/70">
+                    {currentStudy.challenge}
                   </p>
                 </div>
 
                 <div>
-                  <h4 className="text-xs font-bold uppercase tracking-[0.15em] text-[#FFA800] mb-2 flex items-center gap-2">
+                  <h4 className="text-xs font-bold uppercase tracking-[0.15em] text-[#0768C7] mb-2 flex items-center gap-2">
                     <Search className="w-3.5 h-3.5" />
                     Our Approach
                   </h4>
-                  <p className="text-gray-600 text-sm md:text-base leading-relaxed bg-white p-4 rounded-2xl border border-gray-100 shadow-sm">
-                    {caseStudies[activeTab].approach.split("\n\n")[0]}
+                  <p className="text-slate-600 text-sm md:text-base leading-relaxed bg-[#F4F7FB] p-4 rounded-2xl border border-slate-200/70">
+                    {currentStudy.approach.split("\n\n")[0]}
                   </p>
                 </div>
 
                 <div>
-                  <h4 className="text-xs font-bold uppercase tracking-[0.15em] text-emerald-500 mb-2 flex items-center gap-2">
+                  <h4 className="text-xs font-bold uppercase tracking-[0.15em] text-[#0768C7] mb-2 flex items-center gap-2">
                     <TrendingUp className="w-3.5 h-3.5" />
                     The Outcome
                   </h4>
-                  <ul className="space-y-2 mt-3">
-                    {caseStudies[activeTab].outcomes.slice(0, 3).map((outcome, i) => (
+                  <ul className="space-y-2.5 mt-3">
+                    {currentStudy.outcomes.map((outcome, i) => (
                       <li key={i} className="flex items-start gap-3">
-                        <div className="flex-shrink-0 mt-1.5 w-2 h-2 bg-[#FF7A00] rotate-45 rounded-[1px]" />
-                        <span className="text-gray-700 font-medium text-sm md:text-base leading-relaxed">
+                        <div className="flex-shrink-0 mt-2 w-2 h-2 bg-[#0768C7] rotate-45 rounded-[1px]" />
+                        <span className="text-[#0D2547] font-medium text-sm md:text-base leading-relaxed">
                           {outcome}
                         </span>
                       </li>
                     ))}
                   </ul>
                 </div>
+              </div>
+
+              <div className="flex flex-wrap gap-2 pt-4 border-t border-slate-100">
+                {currentStudy.services.map((srv) => (
+                  <span
+                    key={srv}
+                    className="text-xs font-semibold px-3 py-1 rounded-full bg-[#F4F7FB] text-[#0D2547] border border-slate-200"
+                  >
+                    {srv}
+                  </span>
+                ))}
               </div>
             </motion.div>
           </AnimatePresence>
@@ -357,120 +379,108 @@ function CaseStudiesTabs() {
   );
 }
 
-/* ───────── PAGE ───────── */
+/* --------- PAGE --------- */
 
 export default function CaseStudiesPage() {
   return (
-    <div className="flex flex-col min-h-screen">
-      {/* ═══════════ HERO ═══════════ */}
-      <section className="relative flex flex-col items-center justify-start md:justify-center min-h-0 md:min-h-screen pt-16 pb-12 md:pt-0 md:pb-0 overflow-hidden">
-        {/* Background Video */}
-        <video 
-          autoPlay 
-          loop 
-          muted 
-          playsInline 
-          preload="auto"
-          poster="/posters/11851036-hd_1920_1080_24fps.webp"
-          className="absolute inset-0 w-full h-full object-cover z-0"
-        >
-          <source src="/videos/11851036-hd_1920_1080_24fps.mp4" type="video/mp4" />
-        </video>
+    <div className="flex flex-col min-h-screen bg-white">
+      {/* =========== HERO (100% White Light Theme) =========== */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#FFFFFF] via-[#F4F7FB] to-[#E8F2FC] pt-28 pb-20 lg:pt-36 lg:pb-24 border-b border-slate-200/80">
+        <div
+          className="absolute inset-0 pointer-events-none opacity-60"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, rgba(13,37,71,0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(13,37,71,0.035) 1px, transparent 1px)",
+            backgroundSize: "48px 48px",
+          }}
+        />
+        <div className="absolute -top-24 right-0 w-[460px] h-[460px] bg-[#0768C7]/[0.08] rounded-full blur-3xl pointer-events-none" />
 
-        {/* Cinematic overlays tuned for 70% background brightness */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#040914]/50 via-[#071326]/25 to-[#040914]/50 z-[1] pointer-events-none" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#040914]/40 via-transparent to-[#040914]/25 z-[1] pointer-events-none" />
+        <div className="container relative z-10 mx-auto px-6 md:px-12 lg:px-16 text-center max-w-4xl">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#0768C7]/25 text-[#0768C7] text-xs font-bold uppercase tracking-wider shadow-xs mb-6">
+            <Sparkles className="w-3.5 h-3.5" />
+            Client Case Studies
+          </div>
 
-        {/* Gradient Orbs */}
-        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#FF7A00]/8 rounded-full blur-[150px] -translate-y-1/2 translate-x-1/4 pointer-events-none z-[1]" />
-        <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-primary/8 rounded-full blur-[120px] translate-y-1/3 -translate-x-1/4 pointer-events-none z-[1]" />
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] text-[#0D2547] mb-6">
+            Real IT Challenges.{" "}
+            <br className="hidden md:block" />
+            <span className="text-[#0768C7]">Practical Solutions.</span>{" "}
+            <br className="hidden md:block" />
+            Better Business Outcomes.
+          </h1>
 
-        <div className="container relative z-10 mx-auto px-6 md:px-12 lg:px-24 text-left">
-          <motion.div
-            initial={{ opacity: 1, y: 0 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] text-white mb-6">
-              Real IT Challenges.{" "}
-              <br className="hidden md:block" />
-              <span className="bg-gradient-to-r from-[#FFA800] to-[#FF7A00] bg-clip-text text-transparent">
-                Practical Solutions.
-              </span>{" "}
-              <br className="hidden md:block" />
-              <span className="whitespace-nowrap">Better Business Outcomes.</span>
-            </h1>
-          </motion.div>
+          <p className="text-base sm:text-lg md:text-xl text-slate-600 leading-relaxed max-w-3xl mx-auto mb-9">
+            See how structured diagnostics, proactive management, and hands-on engineering turn recurring IT disruptions into dependable operations.
+          </p>
+
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Button
+              size="lg"
+              asChild
+              className="text-base px-8 py-6 bg-[#0768C7] hover:bg-[#0553A1] text-white shadow-[0_10px_28px_rgba(7,104,199,0.28)] border-0"
+            >
+              <Link href="/book">
+                Discuss Your IT Challenge <ArrowRight className="ml-2 w-5 h-5" />
+              </Link>
+            </Button>
+            <Button
+              size="lg"
+              variant="outline"
+              asChild
+              className="text-base px-8 py-6 bg-white border-slate-300 text-[#0D2547] hover:bg-[#F4F7FB] hover:border-[#0768C7] hover:text-[#0768C7]"
+            >
+              <Link href="/services">Explore Our Services</Link>
+            </Button>
+          </div>
         </div>
-
-        {/* Fade to black to blend with the intro section below */}
-        <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-black to-transparent z-[2] pointer-events-none" />
       </section>
 
-      {/* ═══════════ INTRO SECTION ═══════════ */}
-      <section className="bg-black py-16 md:py-24">
+      {/* =========== INTRO SECTION (WHITE LIGHT THEME) =========== */}
+      <section className="bg-white py-16 md:py-20 border-b border-slate-200/70">
         <div className="container mx-auto px-6 max-w-4xl">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.6 }}
+            className="bg-[#F4F7FB] border border-slate-200/80 rounded-3xl p-8 md:p-10 text-center"
           >
-            <p className="text-lg md:text-xl text-white/70 leading-relaxed mb-6 text-justify">
-              Every business depends on technology differently. From unreliable
-              hardware and network interruptions to cloud challenges and
-              security risks, the right IT solution starts with understanding
-              the actual problem.
+            <p className="text-lg md:text-xl text-[#0D2547] font-medium leading-relaxed mb-5">
+              Every business depends on technology differently. From unreliable hardware and network interruptions to cloud challenges and security risks, the right IT solution starts with understanding the actual problem.
             </p>
-            <p className="text-lg md:text-xl text-white/70 leading-relaxed text-justify">
-              Explore how our IT services help businesses improve reliability,
-              resolve technical challenges, strengthen their infrastructure,
-              and create a more dependable technology environment.
+            <p className="text-base md:text-lg text-slate-600 leading-relaxed">
+              Explore how our IT services help businesses improve reliability, resolve technical challenges, strengthen their infrastructure, and create a more dependable technology environment.
             </p>
           </motion.div>
         </div>
       </section>
 
-      {/* ═══════════ FEATURED CASE STUDIES ═══════════ */}
-      <section className="py-20 md:py-28 relative bg-[url('/images/pexels-mahmoudramadan-34268918.jpg')] bg-cover bg-center bg-fixed bg-no-repeat">
-        
-        {/* Dark overlay to darken the background image */}
-        <div className="absolute inset-0 bg-black/60 z-0 pointer-events-none" />
-
-        {/* Fade to black to blend with the intro section above */}
-        <div className="absolute top-0 left-0 right-0 h-40 bg-gradient-to-b from-black to-transparent z-[1] pointer-events-none" />
-        {/* Subtle side glows */}
-        <div className="absolute top-1/4 left-0 w-[300px] h-[400px] bg-[#FF7A00]/5 rounded-full blur-[120px] pointer-events-none" />
-        <div className="absolute bottom-1/4 right-0 w-[300px] h-[400px] bg-primary/5 rounded-full blur-[120px] pointer-events-none" />
-
+      {/* =========== FEATURED CASE STUDIES =========== */}
+      <section className="py-20 md:py-28 relative bg-[#F4F7FB] border-b border-slate-200/80">
         <div className="container relative z-10 mx-auto px-4 md:px-6 max-w-[1400px]">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="text-center mb-16"
+            className="text-center mb-14"
           >
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-slate-200 text-[#0768C7] text-xs font-bold uppercase tracking-wider mb-4">
+              Selected Engagements
+            </span>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0D2547] leading-tight">
               How We Help Businesses{" "}
-              <span className="bg-gradient-to-r from-[#FFA800] to-[#FF7A00] bg-clip-text text-transparent">
-                Solve Real IT Problems
-              </span>
+              <span className="text-[#0768C7]">Solve Real IT Problems</span>
             </h2>
           </motion.div>
 
-          {/* Case Studies Tabs */}
-          <div className="w-full">
-            <CaseStudiesTabs />
-          </div>
+          <CaseStudiesTabs />
         </div>
-
-        {/* Fade to gray-50 to blend with the approach section below */}
-        <div className="absolute bottom-0 left-0 right-0 h-80 bg-gradient-to-t from-gray-50 via-gray-50/80 to-transparent z-[1] pointer-events-none" />
       </section>
 
-      {/* ═══════════ OUR APPROACH TO EVERY CHALLENGE ═══════════ */}
-      <section className="py-20 md:py-28 relative bg-gray-50 overflow-hidden">
+      {/* =========== OUR APPROACH TO EVERY CHALLENGE =========== */}
+      <section className="py-20 md:py-28 relative bg-white overflow-hidden">
         <div className="container mx-auto px-4 md:px-6 max-w-6xl">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -479,20 +489,17 @@ export default function CaseStudiesPage() {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-gray-900 leading-tight mb-4">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0D2547] leading-tight mb-4">
               Understand. Diagnose.{" "}
-              <span className="text-[#E86C14]">Solve.</span> Improve.
+              <span className="text-[#0768C7]">Solve.</span> Improve.
             </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto text-justify">
-              Every case is different, but our approach remains focused on
-              understanding the real problem and delivering a practical
-              solution.
+            <p className="text-lg text-slate-600 max-w-2xl mx-auto">
+              Every case is different, but our approach remains focused on understanding the real problem and delivering a practical solution.
             </p>
           </motion.div>
 
           {/* Steps Timeline */}
           <div className="relative">
-            {/* Connecting Line */}
             <div className="hidden md:block absolute top-[52px] left-[10%] right-[10%] h-[2px] bg-gradient-to-r from-transparent via-slate-200 to-transparent z-0" />
 
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-10 md:gap-4 relative z-10">
@@ -501,29 +508,28 @@ export default function CaseStudiesPage() {
                 return (
                   <motion.div
                     key={step.id}
-                    initial={{ opacity: 0, y: 30 }}
+                    initial={{ opacity: 0, y: 24 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: idx * 0.1 }}
-                    className="flex flex-col items-center text-center group cursor-pointer"
+                    transition={{ duration: 0.5, delay: idx * 0.08 }}
+                    className="flex flex-col items-center text-center group"
                   >
-                    {/* Squircle Badge */}
                     <div className="relative mb-5">
-                      <div className="absolute inset-0 rounded-[22px] bg-gradient-to-b from-[#FFA126] to-[#E85B0A] blur-xl opacity-30 group-hover:opacity-70 group-hover:scale-125 transition-all duration-500 -z-10 pointer-events-none" />
-                      <div className="w-[76px] h-[76px] rounded-[22px] bg-gradient-to-b from-[#FFA126] via-[#FF7B00] to-[#E8590C] border-t border-white/30 flex items-center justify-center relative z-10 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.4),0_10px_24px_-6px_rgba(242,107,15,0.4)] group-hover:-translate-y-1.5 group-hover:scale-105 transition-all duration-300">
-                        <StepIcon className="w-8 h-8 text-white stroke-[2.2] drop-shadow-[0_2px_4px_rgba(0,0,0,0.15)]" />
+                      <div className="absolute inset-0 rounded-[22px] bg-gradient-to-b from-[#3B95F2] to-[#0768C7] blur-xl opacity-25 group-hover:opacity-60 group-hover:scale-125 transition-all duration-500 -z-10 pointer-events-none" />
+                      <div className="w-[76px] h-[76px] rounded-[22px] bg-gradient-to-b from-[#2B8AF0] via-[#0768C7] to-[#0D2547] border-t border-white/30 flex items-center justify-center relative z-10 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.4),0_10px_24px_-6px_rgba(7,104,199,0.4)] group-hover:-translate-y-1.5 group-hover:scale-105 transition-all duration-300">
+                        <StepIcon className="w-8 h-8 text-white stroke-[2.2]" />
                       </div>
-                      <div className="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-white border-2 border-[#FF7A00] flex items-center justify-center shadow-md z-20">
-                        <span className="text-[10px] font-extrabold text-[#FF7A00]">
+                      <div className="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-white border-2 border-[#0768C7] flex items-center justify-center shadow-md z-20">
+                        <span className="text-[10px] font-extrabold text-[#0768C7]">
                           {step.id}
                         </span>
                       </div>
                     </div>
 
-                    <h4 className="text-lg font-bold text-gray-900 mb-1.5 tracking-tight group-hover:text-[#E86C14] transition-colors duration-300">
+                    <h3 className="text-lg font-bold text-[#0D2547] mb-1.5 tracking-tight group-hover:text-[#0768C7] transition-colors duration-300">
                       {step.title}
-                    </h4>
-                    <p className="text-sm text-gray-500 leading-relaxed max-w-[200px]">
+                    </h3>
+                    <p className="text-sm text-slate-600 leading-relaxed max-w-[200px]">
                       {step.desc}
                     </p>
                   </motion.div>
@@ -534,152 +540,135 @@ export default function CaseStudiesPage() {
         </div>
       </section>
 
-      {/* ═══════════ WHAT OUR CASE STUDIES DEMONSTRATE (LIGHT THEME) ═══════════ */}
-      <section className="py-20 md:py-28 relative bg-[#F4F6F9] overflow-hidden">
+      {/* =========== WHAT OUR CASE STUDIES DEMONSTRATE (LIGHT THEME) =========== */}
+      <section className="py-20 md:py-28 relative bg-[#F4F7FB] border-t border-slate-200/80 overflow-hidden">
         <div className="container relative z-10 mx-auto px-4 md:px-6 max-w-[1400px]">
-          <div className="flex flex-col lg:flex-row gap-12 xl:gap-20 items-start">
-            
+          <div className="flex flex-col lg:flex-row gap-12 xl:gap-16 items-start">
             {/* Left Side: Title & Description */}
-            <div className="lg:w-1/3 flex flex-col justify-center sticky top-32">
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#172554] leading-tight mb-6">
+            <div className="lg:w-1/3 flex flex-col justify-center lg:sticky lg:top-32">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0D2547] leading-tight mb-6">
                 Technology That <br />
-                <span className="text-[#F97316]">Supports the Business</span>
+                <span className="text-[#0768C7]">Supports the Business</span>
               </h2>
-              <p className="text-lg text-gray-600 leading-relaxed text-justify">
-                Our work is ultimately about more than fixing individual IT
-                problems. The goal is to create technology environments that are
-                reliable, secure, manageable, and ready to support business growth.
+              <p className="text-lg text-slate-600 leading-relaxed">
+                Our work is ultimately about more than fixing individual IT problems. The goal is to create technology environments that are reliable, secure, manageable, and ready to support business growth.
               </p>
             </div>
 
             {/* Right Side: Cards Container */}
-            <div className="lg:w-2/3 bg-white rounded-[40px] p-8 md:p-12 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.05)] border border-gray-100/50 relative w-full">
-              
-              {/* Grid of Cards */}
-              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 md:gap-8">
+            <div className="lg:w-2/3 bg-white rounded-[32px] p-6 sm:p-8 md:p-12 shadow-[0_20px_50px_rgba(13,37,71,0.05)] border border-slate-200/80 relative w-full">
+              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
                 {demonstrateItems.map((item, idx) => {
                   const DemoIcon = item.icon;
-                  const numStr = String(idx + 1).padStart(2, '0');
-                  
-                  // Color cycling for numbers and icons (Orange, Green, Dark Blue)
+                  const numStr = String(idx + 1).padStart(2, "0");
+
                   const colors = [
-                    { 
-                      text: "text-[#F97316]", 
-                      iconText: "text-[#F97316]", 
-                      blobBg: "bg-orange-100", 
-                      circleBorder: "border-orange-100" 
+                    {
+                      text: "text-[#0768C7]",
+                      iconText: "text-[#0768C7]",
+                      blobBg: "bg-[#E8F2FC]",
+                      circleBorder: "border-[#0768C7]/20",
                     },
-                    { 
-                      text: "text-[#10B981]", 
-                      iconText: "text-[#10B981]", 
-                      blobBg: "bg-emerald-100", 
-                      circleBorder: "border-emerald-100" 
+                    {
+                      text: "text-[#0D2547]",
+                      iconText: "text-[#0D2547]",
+                      blobBg: "bg-slate-100",
+                      circleBorder: "border-slate-200",
                     },
-                    { 
-                      text: "text-[#172554]", 
-                      iconText: "text-[#172554]", 
-                      blobBg: "bg-slate-200", 
-                      circleBorder: "border-slate-200" 
+                    {
+                      text: "text-[#0553A1]",
+                      iconText: "text-[#0553A1]",
+                      blobBg: "bg-sky-50",
+                      circleBorder: "border-sky-200",
                     },
                   ];
                   const color = colors[idx % colors.length];
-                  
+
                   return (
                     <motion.div
-                      key={idx}
+                      key={item.title}
                       initial={{ opacity: 0, y: 20 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
-                      transition={{ duration: 0.5, delay: idx * 0.1 }}
-                      className="relative overflow-hidden bg-white rounded-[32px] p-6 md:p-8 border border-gray-100 hover:border-gray-200 transition-all hover:shadow-[0_8px_30px_rgba(0,0,0,0.04)] flex flex-col h-full"
+                      transition={{ duration: 0.45, delay: idx * 0.08 }}
+                      className="relative overflow-hidden bg-white rounded-[24px] p-6 border border-slate-200/90 hover:border-[#0768C7]/40 transition-all hover:shadow-[0_12px_30px_rgba(7,104,199,0.08)] flex flex-col h-full"
                     >
-                      {/* Decorative Background Blob (Top Right) */}
-                      <div className={`absolute -top-10 -right-10 w-36 h-36 rounded-[2rem] rotate-12 ${color.blobBg} opacity-60 pointer-events-none`} />
-                      
-                      {/* Decorative Background Circle Outline (Bottom Right) */}
-                      <div className={`absolute -bottom-6 -right-6 w-24 h-24 rounded-full border-[1.5px] ${color.circleBorder} bg-transparent pointer-events-none`} />
-                      
+                      <div
+                        className={`absolute -top-10 -right-10 w-32 h-32 rounded-[2rem] rotate-12 ${color.blobBg} opacity-80 pointer-events-none`}
+                      />
+                      <div
+                        className={`absolute -bottom-6 -right-6 w-20 h-20 rounded-full border-[1.5px] ${color.circleBorder} bg-transparent pointer-events-none`}
+                      />
+
                       <div className="flex justify-between items-start mb-6 relative z-10">
-                        <span className={`text-6xl font-black tracking-tighter ${color.text}`}>
+                        <span
+                          className={`text-5xl font-black tracking-tighter ${color.text}`}
+                        >
                           {numStr}
                         </span>
-                        <div className={`w-12 h-12 rounded-full flex items-center justify-center bg-white shadow-[0_4px_12px_rgba(0,0,0,0.05)] border border-gray-50 mt-1 mr-1`}>
+                        <div className="w-11 h-11 rounded-full flex items-center justify-center bg-white shadow-sm border border-slate-200 mt-1 mr-1">
                           <DemoIcon className={`w-5 h-5 ${color.iconText}`} />
                         </div>
                       </div>
-                      
-                      <h3 className="text-lg sm:text-xl font-bold text-[#172554] mb-3 leading-tight relative z-10">
+
+                      <h3 className="text-lg sm:text-xl font-bold text-[#0D2547] mb-2.5 leading-tight relative z-10">
                         {item.title}
                       </h3>
-                      <p className="text-[15px] text-gray-500 leading-relaxed font-medium relative z-10">
+                      <p className="text-sm text-slate-600 leading-relaxed font-medium relative z-10">
                         {item.desc}
                       </p>
                     </motion.div>
                   );
                 })}
               </div>
-
             </div>
-
           </div>
         </div>
       </section>
 
-      {/* ═══════════ FINAL CTA ═══════════ */}
-      <section className="py-24 relative overflow-hidden bg-gradient-to-br from-orange-600 via-[#D95F12] to-orange-900">
-        <div className="absolute inset-0 bg-[url('/images/noise.png')] opacity-10 mix-blend-overlay" />
+      {/* =========== FINAL CTA (WHITE LIGHT THEME) =========== */}
+      <section className="py-20 bg-white border-t border-slate-200/80">
+        <div className="container mx-auto px-6 md:px-12 lg:px-16 max-w-5xl">
+          <div className="rounded-[32px] bg-gradient-to-br from-[#FFFFFF] via-[#F4F7FB] to-[#E8F2FC] border border-slate-200 p-10 md:p-16 text-center shadow-[0_20px_50px_rgba(13,37,71,0.06)]">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+            >
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#0D2547] mb-6">
+                Let&apos;s Build a More Reliable{" "}
+                <span className="text-[#0768C7]">IT Environment.</span>
+              </h2>
+              <p className="text-lg sm:text-xl text-slate-600 max-w-3xl mx-auto mb-10 leading-relaxed">
+                Whether you are dealing with an immediate technical problem or planning a larger IT improvement, our team can help you identify the right approach.
+              </p>
+            </motion.div>
 
-        {/* Decorative elements */}
-        <div className="absolute top-0 left-0 w-[400px] h-[400px] bg-white/5 rounded-full blur-[100px] -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
-        <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-black/10 rounded-full blur-[100px] translate-x-1/2 translate-y-1/2 pointer-events-none" />
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+              <Button
+                size="lg"
+                className="rounded-full font-bold px-8 py-6 bg-[#0768C7] hover:bg-[#0553A1] text-white shadow-[0_8px_24px_rgba(7,104,199,0.25)] border-0"
+                asChild
+              >
+                <Link href="/book" className="flex items-center gap-2">
+                  Get Support Now <ArrowRight className="w-4 h-4" />
+                </Link>
+              </Button>
+              <Button
+                size="lg"
+                variant="outline"
+                className="rounded-full font-bold px-8 py-6 bg-white border-slate-300 text-[#0D2547] hover:border-[#0768C7] hover:text-[#0768C7] hover:bg-white"
+                asChild
+              >
+                <Link href="/services">Explore Our Services</Link>
+              </Button>
+            </div>
 
-        <div className="container relative z-10 mx-auto px-6 md:px-12 lg:px-24 text-center max-w-5xl">
-          <motion.div
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-          >
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white mb-6">
-              Let&apos;s Build a More Reliable{" "}
-              <span className="text-white/90">IT Environment.</span>
-            </h2>
-            <p className="text-xl text-white/85 max-w-3xl mx-auto mb-10 leading-relaxed text-justify">
-              Whether you&apos;re dealing with an immediate technical problem or
-              planning a larger IT improvement, our team can help you identify
-              the right approach.
+            <p className="mt-8 text-[#0768C7] font-semibold text-base sm:text-lg">
+              Reliable Technology. Responsive Support. Better Business.
             </p>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center items-center"
-          >
-            <Button
-              size="lg"
-              className="rounded-full font-semibold px-8 bg-white text-orange-600 hover:bg-gray-100 shadow-xl"
-              asChild
-            >
-              <Link href="/book" className="flex items-center gap-2">
-                Get Support Now <ArrowRight className="w-4 h-4" />
-              </Link>
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              className="rounded-full font-semibold px-8 border-2 border-white text-white hover:bg-white/10 hover:text-white"
-              asChild
-            >
-              <Link href="/book">Talk to Our IT Team</Link>
-            </Button>
-          </motion.div>
-
-          <p className="mt-8 text-white/70 font-medium text-lg">
-            Reliable Technology. Responsive Support. Better Business.
-          </p>
+          </div>
         </div>
       </section>
     </div>
