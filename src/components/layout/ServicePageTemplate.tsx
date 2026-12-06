@@ -41,9 +41,9 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
   const videoSrc = data.heroVideo || "";
 
   return (
-    <div className="bg-white text-[#0D2547]">
+    <div className="bg-white text-[#0D2547] overflow-x-clip">
       {/* HERO SECTION (White Light Theme) */}
-      <section className="relative pt-28 pb-16 md:pt-40 md:pb-24 flex flex-col items-center justify-center overflow-hidden bg-[#F4F7FB] border-b border-slate-200 text-[#0D2547]">
+      <section className="relative pt-24 pb-12 md:pt-36 md:pb-24 flex flex-col items-center justify-center overflow-hidden bg-[#F4F7FB] border-b border-slate-200 text-[#0D2547]">
         {videoSrc && (
           <video
             autoPlay
@@ -57,15 +57,15 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
           </video>
         )}
 
-        <div className="container relative z-10 mx-auto px-6 md:px-12 lg:px-24">
+        <div className="container relative z-10 mx-auto px-4 sm:px-6 md:px-12 lg:px-24">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="max-w-4xl text-center lg:text-left"
+            className="max-w-4xl text-left"
           >
             {catalogCategory && (
-              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 mb-5">
+              <div className="flex flex-wrap items-center justify-start gap-2.5 sm:gap-3 mb-4 sm:mb-5">
                 <p className="text-xs font-bold uppercase tracking-widest text-[#0768C7]">
                   Category {catalogCategory.categoryNumber} | {catalogCategory.title}
                 </p>
@@ -78,7 +78,7 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
               </div>
             )}
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] text-[#0D2547] mb-6 md:mb-8">
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] text-[#0D2547] mb-5 md:mb-8">
               {data.heroHeading.start}
               {data.heroHeading.highlight && (
                 <span className="text-[#0768C7]">
@@ -99,28 +99,28 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
               )}
             </h1>
 
-            <p className="text-lg md:text-xl text-slate-700 max-w-2xl leading-relaxed mx-auto lg:mx-0 mb-10 font-normal">
+            <p className="text-base sm:text-lg md:text-xl text-slate-700 max-w-2xl leading-relaxed mb-8 md:mb-10 font-normal text-left">
               {data.heroDescription}
             </p>
 
-            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-start gap-3 sm:gap-4">
               <Button
                 size="lg"
-                className="rounded-full font-semibold px-8 bg-[#0768C7] hover:bg-[#0553A1] text-white"
+                className="w-full sm:w-auto min-h-[48px] h-auto py-3 px-6 sm:px-8 rounded-full font-semibold bg-[#0768C7] hover:bg-[#0553A1] text-white whitespace-normal text-center"
                 asChild
               >
-                <Link href="/contact" className="flex items-center gap-2">
-                  Talk to an IT Expert <ArrowRight className="w-4 h-4" />
+                <Link href="/contact" className="inline-flex items-center justify-center gap-2">
+                  Talk to an IT Expert <ArrowRight className="w-4 h-4 shrink-0" />
                 </Link>
               </Button>
               {catalogCategory ? (
                 <Button
                   size="lg"
                   variant="outline"
-                  className="rounded-full font-semibold px-8 border-slate-300 text-[#0D2547] hover:bg-[#F4F7FB]"
+                  className="w-full sm:w-auto min-h-[48px] h-auto py-3 px-6 sm:px-8 rounded-full font-semibold border-slate-300 bg-white text-[#0D2547] hover:bg-[#F4F7FB] whitespace-normal text-center"
                   asChild
                 >
-                  <a href="#nested-services">
+                  <a href="#nested-services" className="inline-flex items-center justify-center">
                     Explore {catalogCategory.subServices.length} Included Services
                   </a>
                 </Button>
@@ -128,10 +128,12 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
                 <Button
                   size="lg"
                   variant="outline"
-                  className="rounded-full font-semibold px-8 border-slate-300 text-[#0D2547] hover:bg-[#F4F7FB]"
+                  className="w-full sm:w-auto min-h-[48px] h-auto py-3 px-6 sm:px-8 rounded-full font-semibold border-slate-300 bg-white text-[#0D2547] hover:bg-[#F4F7FB] whitespace-normal text-center"
                   asChild
                 >
-                  <Link href="/services">Explore All Services</Link>
+                  <Link href="/services" className="inline-flex items-center justify-center">
+                    Explore All Services
+                  </Link>
                 </Button>
               )}
             </div>
@@ -142,9 +144,9 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
       {/* OVERVIEW SECTION (Light Theme) */}
       <section className="relative overflow-hidden bg-white z-20">
         {data.overviewImage && (
-          <div className="container relative z-10 mx-auto px-4 flex justify-center mb-[-72px] md:mb-[-110px] pt-8">
+          <div className="container relative z-10 mx-auto px-4 flex justify-center mb-[-48px] sm:mb-[-72px] md:mb-[-110px] pt-6 sm:pt-8">
             <div className="w-full max-w-4xl">
-              <div className="relative w-full h-[260px] md:h-[420px]">
+              <div className="relative w-full h-[200px] sm:h-[260px] md:h-[420px]">
                 <Image
                   src={data.overviewImage}
                   alt={`${data.heroHeading.highlight || data.slug} Overview`}
@@ -157,12 +159,12 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
         )}
 
         <div
-          className={`bg-[#F4F7FB] border-y border-slate-200 relative z-0 px-6 text-center ${
-            data.overviewImage ? "pt-24 md:pt-36 pb-20" : "py-20"
+          className={`bg-[#F4F7FB] border-y border-slate-200 relative z-0 px-4 sm:px-6 text-left md:text-center ${
+            data.overviewImage ? "pt-16 sm:pt-24 md:pt-36 pb-12 md:pb-20" : "py-12 md:py-20"
           }`}
         >
-          <div className="max-w-4xl mx-auto flex flex-col items-center">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.15] text-[#0D2547]">
+          <div className="max-w-4xl mx-auto flex flex-col md:items-center">
+            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.15] text-[#0D2547]">
               {data.overviewHeading ? (
                 data.overviewHeading.split("*").map((part, i) =>
                   i % 2 === 1 ? (
@@ -182,12 +184,12 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
               )}
             </h2>
 
-            <p className="text-lg md:text-xl font-semibold text-[#0768C7] mt-5 mb-8">
+            <p className="text-base sm:text-lg md:text-xl font-semibold text-[#0768C7] mt-4 sm:mt-5 mb-6 sm:mb-8">
               {data.overviewSubtitle ||
                 "Reliable support for your most critical business systems."}
             </p>
 
-            <div className="space-y-5 text-slate-700 text-lg leading-relaxed max-w-3xl mx-auto text-left md:text-center">
+            <div className="space-y-4 sm:space-y-5 text-slate-700 text-base sm:text-lg leading-relaxed max-w-3xl mx-auto text-left md:text-center">
               {data.overviewText.map((paragraph, idx) => (
                 <p key={idx}>{paragraph}</p>
               ))}
@@ -200,32 +202,32 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
       {catalogCategory && catalogCategory.subServices.length > 0 && (
         <section
           id="nested-services"
-          className="py-20 bg-white text-[#0D2547] border-b border-slate-200 relative z-20"
+          className="py-12 md:py-20 bg-white text-[#0D2547] border-b border-slate-200 relative z-20"
         >
-          <div className="container mx-auto px-6 md:px-12 lg:px-24">
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div className="container mx-auto px-4 sm:px-6 md:px-12 lg:px-24">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6 mb-8 sm:mb-12">
               <div className="max-w-3xl">
-                <p className="text-xs font-bold uppercase tracking-widest text-[#0768C7] mb-3">
+                <p className="text-xs font-bold uppercase tracking-widest text-[#0768C7] mb-2.5 sm:mb-3">
                   Category {catalogCategory.categoryNumber} Services
                 </p>
-                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight text-[#0D2547]">
+                <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight text-[#0D2547]">
                   Included Services in{" "}
                   <span className="text-[#0768C7]">{catalogCategory.title}</span>
                 </h2>
-                <p className="mt-4 text-slate-600 text-lg leading-relaxed">
+                <p className="mt-3 sm:mt-4 text-slate-600 text-base sm:text-lg leading-relaxed">
                   {catalogCategory.summary}
                 </p>
               </div>
               <Link
                 href="/services"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[#0768C7] hover:text-[#0553A1] shrink-0"
+                className="min-h-[44px] inline-flex items-center gap-2 text-sm font-semibold text-[#0768C7] hover:text-[#0553A1] shrink-0"
               >
                 Browse full 12-category directory <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
 
             {catalogCategory.comingSoon && (
-              <div className="mb-10 rounded-2xl bg-[#E8F2FC] border border-[#0768C7]/25 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="mb-8 sm:mb-10 rounded-2xl bg-[#E8F2FC] border border-[#0768C7]/25 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="flex items-start gap-3">
                   <Clock className="w-5 h-5 text-[#0768C7] shrink-0 mt-0.5" />
                   <div>
@@ -239,23 +241,25 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
                 </div>
                 <Button
                   size="sm"
-                  className="rounded-full bg-[#0768C7] hover:bg-[#0553A1] text-white shrink-0"
+                  className="w-full sm:w-auto min-h-[44px] h-auto py-2 px-5 rounded-full bg-[#0768C7] hover:bg-[#0553A1] text-white shrink-0"
                   asChild
                 >
-                  <Link href="/contact">Notify Me</Link>
+                  <Link href="/contact" className="inline-flex items-center justify-center">
+                    Notify Me
+                  </Link>
                 </Button>
               </div>
             )}
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
               {catalogCategory.subServices.map((sub, subIdx) => (
                 <div
                   key={sub.id}
-                  className="bg-[#F4F7FB] rounded-2xl border border-slate-200 p-6 flex flex-col justify-between h-full hover:border-[#0768C7]/40 hover:bg-white transition-colors duration-200"
+                  className="bg-[#F4F7FB] rounded-2xl border border-slate-200 p-4 sm:p-6 flex flex-col justify-between h-full hover:border-[#0768C7]/40 hover:bg-white transition-colors duration-200"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-3 mb-2">
-                      <h3 className="text-lg font-bold text-[#0D2547] leading-snug">
+                      <h3 className="text-base sm:text-lg font-bold text-[#0D2547] leading-snug">
                         {sub.title}
                       </h3>
                       {sub.comingSoon && (
@@ -269,17 +273,17 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
                     </p>
                   </div>
 
-                  <div className="mt-5 pt-4 border-t border-slate-200/80 flex items-center justify-between gap-3">
+                  <div className="mt-4 sm:mt-5 pt-3 sm:pt-4 border-t border-slate-200/80 flex items-center justify-between gap-3">
                     <span className="text-xs font-medium text-slate-500">
                       {sub.keyDeliverables.length} deliverables
                     </span>
                     <button
                       type="button"
                       onClick={() => setActiveDialogIndex(subIdx)}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0768C7] hover:text-[#0553A1] transition-colors cursor-pointer"
+                      className="min-h-[44px] px-2 -mr-2 rounded-lg inline-flex items-center gap-1.5 text-sm font-semibold text-[#0768C7] hover:text-[#0553A1] transition-colors cursor-pointer"
                     >
                       <span>View scope &amp; deliverables</span>
-                      <ArrowRight className="w-4 h-4" />
+                      <ArrowRight className="w-4 h-4 shrink-0" />
                     </button>
                   </div>
                 </div>
@@ -301,10 +305,10 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
       )}
 
       {/* WHAT WE PROVIDE SECTION */}
-      <section className="py-24 bg-white text-[#0D2547] relative z-20">
-        <div className="container mx-auto px-6 md:px-12 lg:px-24">
-          <div className="text-center max-w-4xl mx-auto mb-16">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.15] text-[#0D2547]">
+      <section className="py-12 md:py-20 bg-white text-[#0D2547] relative z-20">
+        <div className="container mx-auto px-4 sm:px-6 md:px-12 lg:px-24">
+          <div className="text-left md:text-center max-w-4xl mx-auto mb-10 md:mb-16">
+            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.15] text-[#0D2547]">
               {data.whatWeProvideHeading ? (
                 data.whatWeProvideHeading.split("*").map((part, i) =>
                   i % 2 === 1 ? (
@@ -321,17 +325,17 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-8">
             {data.whatWeProvide.map((feature, idx) => (
               <div
                 key={idx}
-                className="group rounded-2xl border border-slate-200 bg-[#F4F7FB] hover:border-[#0768C7]/40 transition-colors duration-200 p-8"
+                className="group rounded-2xl border border-slate-200 bg-[#F4F7FB] hover:border-[#0768C7]/40 transition-colors duration-200 p-5 sm:p-8"
               >
                 {getFeatureIcon(idx)}
-                <h3 className="text-xl font-bold text-[#0D2547] mb-5">
+                <h3 className="text-lg sm:text-xl font-bold text-[#0D2547] mb-4 sm:mb-5">
                   {feature.title}
                 </h3>
-                <ul className="space-y-3">
+                <ul className="space-y-2.5 sm:space-y-3">
                   {feature.items.map((item, i) => (
                     <li
                       key={i}
@@ -350,13 +354,13 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
 
       {/* FEATURE LIST SECTION */}
       {data.featureListSection && (
-        <section className="py-24 bg-white text-[#0D2547] border-t border-slate-200 relative z-20">
-          <div className="container mx-auto px-6 md:px-12 lg:px-24">
-            <div className="text-center mb-16 max-w-4xl mx-auto">
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.15] text-[#0D2547]">
+        <section className="py-12 md:py-20 bg-white text-[#0D2547] border-t border-slate-200 relative z-20">
+          <div className="container mx-auto px-4 sm:px-6 md:px-12 lg:px-24">
+            <div className="text-left md:text-center mb-10 md:mb-16 max-w-4xl mx-auto">
+              <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.15] text-[#0D2547]">
                 {data.featureListSection.title.split("*").map((part, i) =>
                   i % 2 === 1 ? (
-                    <span key={i} className="text-[#0768C7] inline-block">
+                    <span key={i} className="text-[#0768C7]">
                       {part}
                     </span>
                   ) : (
@@ -365,7 +369,7 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
                 )}
               </h2>
               {data.featureListSection.subtitle && (
-                <div className="text-lg text-slate-600 leading-relaxed space-y-4 mt-6">
+                <div className="text-base sm:text-lg text-slate-600 leading-relaxed space-y-4 mt-4 sm:mt-6">
                   {data.featureListSection.subtitle
                     .split("\n\n")
                     .map((para, i) => (
@@ -373,7 +377,7 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
                         key={i}
                         className={
                           i === 0
-                            ? "font-semibold text-[#0D2547] text-xl"
+                            ? "font-semibold text-[#0D2547] text-lg sm:text-xl text-left md:text-center"
                             : "text-left md:text-center"
                         }
                       >
@@ -389,16 +393,16 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
               {data.featureListSection.features.map((feature, idx) => (
                 <div
                   key={idx}
-                  className="flex flex-col md:flex-row items-start md:items-center py-10 border-b border-slate-200 gap-6 md:gap-12"
+                  className="flex flex-col md:flex-row items-start md:items-center py-7 md:py-10 border-b border-slate-200 gap-4 md:gap-12"
                 >
-                  <div className="shrink-0 w-20 flex justify-start md:justify-center">
-                    <span className="text-4xl md:text-5xl font-extrabold text-[#0768C7]/25 select-none">
+                  <div className="shrink-0 w-16 md:w-20 flex justify-start md:justify-center">
+                    <span className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#0768C7]/25 select-none">
                       {feature.number}
                     </span>
                   </div>
 
                   <div className="flex-1">
-                    <h3 className="text-xl font-bold text-[#0D2547] mb-2">
+                    <h3 className="text-lg sm:text-xl font-bold text-[#0D2547] mb-2">
                       {feature.title}
                     </h3>
                     <div className="text-sm md:text-base text-slate-600 leading-relaxed space-y-2">
@@ -422,13 +426,13 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
 
       {/* FEATURE LIST SECTION 2 */}
       {data.featureListSection2 && (
-        <section className="py-24 bg-[#F4F7FB] text-[#0D2547] border-t border-slate-200 relative z-20">
-          <div className="container mx-auto px-6 md:px-12 lg:px-24">
-            <div className="text-center mb-16 max-w-4xl mx-auto">
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.15] text-[#0D2547]">
+        <section className="py-12 md:py-20 bg-[#F4F7FB] text-[#0D2547] border-t border-slate-200 relative z-20">
+          <div className="container mx-auto px-4 sm:px-6 md:px-12 lg:px-24">
+            <div className="text-left md:text-center mb-10 md:mb-16 max-w-4xl mx-auto">
+              <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.15] text-[#0D2547]">
                 {data.featureListSection2.title.split("*").map((part, i) =>
                   i % 2 === 1 ? (
-                    <span key={i} className="text-[#0768C7] inline-block">
+                    <span key={i} className="text-[#0768C7]">
                       {part}
                     </span>
                   ) : (
@@ -437,13 +441,13 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
                 )}
               </h2>
               {data.featureListSection2.subtitle && (
-                <div className="text-lg text-slate-600 leading-relaxed space-y-4 mt-6">
+                <div className="text-base sm:text-lg text-slate-600 leading-relaxed space-y-4 mt-4 sm:mt-6 text-left md:text-center">
                   {data.featureListSection2.subtitle
                     .split("\n\n")
                     .map((para, i) => (
                       <p
                         key={i}
-                        className={i === 0 ? "font-semibold text-[#0D2547] text-xl" : ""}
+                        className={i === 0 ? "font-semibold text-[#0D2547] text-lg sm:text-xl" : ""}
                       >
                         {para}
                       </p>
@@ -452,8 +456,8 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
               )}
             </div>
 
-            <div className="flex flex-col lg:flex-row gap-8 lg:gap-16 items-start relative w-full">
-              <div className="w-full lg:w-[32%] flex flex-col space-y-2 sticky top-24 z-30 bg-[#F4F7FB]/95 backdrop-blur-sm py-4 lg:py-0 lg:bg-transparent">
+            <div className="flex flex-col lg:flex-row gap-6 lg:gap-16 items-start relative w-full">
+              <div className="w-full lg:w-[32%] flex flex-col space-y-2 lg:sticky lg:top-28 z-20 lg:bg-transparent">
                 {data.featureListSection2.features.map((feature, idx) => {
                   const isActive = idx === activeFeature2Tab;
                   return (
@@ -469,14 +473,14 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
                           window.scrollTo({ top: y, behavior: "smooth" });
                         }
                       }}
-                      className={`w-full flex items-center gap-3 px-4 py-3.5 rounded-xl text-left transition-colors duration-200 border ${
+                      className={`w-full min-h-[44px] flex items-center gap-3 px-4 py-3 rounded-xl text-left transition-colors duration-200 border cursor-pointer ${
                         isActive
                           ? "bg-[#0768C7] border-[#0768C7] text-white"
                           : "bg-white border-slate-200 text-[#0D2547] hover:bg-[#E8F2FC]/60 hover:border-[#0768C7]/30"
                       }`}
                     >
                       <div
-                        className={`px-2.5 py-1 rounded-lg text-xs font-extrabold tracking-wide flex items-center justify-center ${
+                        className={`px-2.5 py-1 rounded-lg text-xs font-extrabold tracking-wide flex items-center justify-center shrink-0 ${
                           isActive
                             ? "bg-white/20 text-white"
                             : "bg-[#E8F2FC] text-[#0768C7]"
@@ -484,25 +488,25 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
                       >
                         {feature.number}
                       </div>
-                      <span className="font-semibold text-base">{feature.title}</span>
+                      <span className="font-semibold text-sm sm:text-base">{feature.title}</span>
                     </button>
                   );
                 })}
               </div>
 
-              <div className="w-full lg:w-[68%] flex flex-col gap-12 lg:gap-20 pb-12">
+              <div className="w-full lg:w-[68%] flex flex-col gap-6 lg:gap-14 pb-4 lg:pb-12">
                 {data.featureListSection2.features.map((feature, idx) => (
                   <motion.div
                     key={idx}
                     id={`feature2-step-${idx}`}
                     onViewportEnter={() => setActiveFeature2Tab(idx)}
                     viewport={{ margin: "-40% 0px -40% 0px", amount: "some" }}
-                    className="bg-white p-8 rounded-2xl border border-slate-200 shadow-xs"
+                    className="bg-white p-5 sm:p-8 rounded-2xl border border-slate-200 shadow-xs"
                   >
-                    <h3 className="text-2xl font-bold text-[#0D2547] mb-4 leading-snug">
+                    <h3 className="text-xl sm:text-2xl font-bold text-[#0D2547] mb-3 sm:mb-4 leading-snug">
                       {feature.title}
                     </h3>
-                    <div className="text-base md:text-lg text-slate-600 leading-relaxed space-y-4">
+                    <div className="text-sm sm:text-base md:text-lg text-slate-600 leading-relaxed space-y-3 sm:space-y-4">
                       {feature.description.split("\n\n").map((para, i) => (
                         <p key={i} className={i === 0 ? "font-semibold text-[#0768C7]" : ""}>
                           {para}
@@ -519,24 +523,24 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
 
       {/* DETAILED BENEFITS SECTION (Conditional) */}
       {data.detailedBenefits && (
-        <section className="py-24 bg-white text-[#0D2547] border-t border-slate-200 relative z-20">
-          <div className="container mx-auto px-6 md:px-12 lg:px-24">
-            <div className="text-center max-w-3xl mx-auto mb-16">
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.15] text-[#0D2547]">
+        <section className="py-12 md:py-20 bg-white text-[#0D2547] border-t border-slate-200 relative z-20">
+          <div className="container mx-auto px-4 sm:px-6 md:px-12 lg:px-24">
+            <div className="text-left md:text-center max-w-3xl mx-auto mb-10 md:mb-16">
+              <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.15] text-[#0D2547]">
                 {data.detailedBenefits.title}
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8">
               {data.detailedBenefits.items.map((item, idx) => (
                 <div
                   key={idx}
-                  className="bg-[#F4F7FB] p-8 rounded-2xl border border-slate-200 hover:border-[#0768C7]/40 transition-colors h-full"
+                  className="bg-[#F4F7FB] p-5 sm:p-8 rounded-2xl border border-slate-200 hover:border-[#0768C7]/40 transition-colors h-full"
                 >
-                  <h3 className="text-xl font-bold text-[#0D2547] mb-3">
+                  <h3 className="text-lg sm:text-xl font-bold text-[#0D2547] mb-2.5 sm:mb-3">
                     {item.title}
                   </h3>
-                  <p className="text-slate-600 leading-relaxed">{item.description}</p>
+                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed">{item.description}</p>
                 </div>
               ))}
             </div>
@@ -546,15 +550,15 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
 
       {/* MID SECTION (Conditional) */}
       {data.midSectionContent && (
-        <section className="py-24 w-full flex items-center justify-center relative px-6 bg-[#F4F7FB] border-y border-slate-200 text-[#0D2547]">
-          <div className="container relative z-10 mx-auto w-full max-w-5xl text-center">
+        <section className="py-12 md:py-20 w-full flex items-center justify-center relative px-4 sm:px-6 bg-[#F4F7FB] border-y border-slate-200 text-[#0D2547]">
+          <div className="container relative z-10 mx-auto w-full max-w-5xl text-left md:text-center">
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.6 }}
             >
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.15] text-[#0D2547] mb-6">
+              <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.15] text-[#0D2547] mb-5 sm:mb-6">
                 {data.midSectionContent.title
                   .split("\n")
                   .map((line, lineIdx, linesArray) => (
@@ -573,17 +577,17 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
                   ))}
               </h2>
               {data.midSectionContent.subtitle && (
-                <p className="text-xl md:text-2xl font-semibold text-[#0768C7] mb-6 leading-relaxed">
+                <p className="text-lg sm:text-xl md:text-2xl font-semibold text-[#0768C7] mb-4 sm:mb-6 leading-relaxed">
                   {data.midSectionContent.subtitle}
                 </p>
               )}
               {data.midSectionContent.description && (
-                <p className="text-lg text-slate-600 leading-relaxed mb-10 max-w-3xl mx-auto">
+                <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-8 sm:mb-10 max-w-3xl mx-auto">
                   {data.midSectionContent.description}
                 </p>
               )}
-              <div className="inline-block px-8 py-4 bg-white border border-slate-200 rounded-2xl shadow-sm">
-                <p className="text-lg font-semibold text-[#0D2547]">
+              <div className="inline-block w-full sm:w-auto px-5 sm:px-8 py-4 bg-white border border-slate-200 rounded-2xl shadow-sm">
+                <p className="text-base sm:text-lg font-semibold text-[#0D2547]">
                   {data.midSectionContent.footer}
                 </p>
               </div>
@@ -594,9 +598,9 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
 
       {/* BENEFITS SECTION (White Light Theme) */}
       <section className="relative w-full bg-[#F4F7FB] border-t border-slate-200 text-[#0D2547]">
-        <div className="container relative z-10 mx-auto px-6 md:px-12 lg:px-24 py-24">
-          <div className="text-center max-w-4xl mx-auto mb-14">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.15] text-[#0D2547]">
+        <div className="container relative z-10 mx-auto px-4 sm:px-6 md:px-12 lg:px-24 py-12 md:py-20">
+          <div className="text-left md:text-center max-w-4xl mx-auto mb-10 md:mb-14">
+            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.15] text-[#0D2547]">
               {data.benefitsHeading ? (
                 data.benefitsHeading.split("*").map((part, i) =>
                   i % 2 === 1 ? (
@@ -613,7 +617,7 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             {data.benefits.map((benefit, idx) => (
               <motion.div
                 key={idx}
@@ -621,7 +625,7 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.05, duration: 0.35 }}
-                className="flex items-center gap-4 bg-white p-6 rounded-2xl border border-slate-200 hover:border-[#0768C7]/40 transition-colors duration-200"
+                className="flex items-center gap-4 bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 hover:border-[#0768C7]/40 transition-colors duration-200"
               >
                 <div className="w-11 h-11 rounded-full bg-[#E8F2FC] flex items-center justify-center shrink-0 border border-[#0768C7]/20">
                   <Zap className="w-5 h-5 text-[#0768C7]" />
@@ -637,11 +641,11 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
 
       {/* APPROACH / PROCESS SECTION */}
       {data.bottomSectionContent?.enabled && (
-        <section className="relative w-full bg-white text-[#0D2547] z-10 py-24 border-t border-slate-200">
-          <div className="container mx-auto px-6 md:px-12 lg:px-24">
+        <section className="relative w-full bg-white text-[#0D2547] z-10 py-12 md:py-20 border-t border-slate-200">
+          <div className="container mx-auto px-4 sm:px-6 md:px-12 lg:px-24">
             {data.bottomSectionContent.title && (
-              <div className="mb-16 md:mb-24 text-center flex flex-col items-center">
-                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.15] text-[#0D2547]">
+              <div className="mb-10 md:mb-20 text-left md:text-center flex flex-col md:items-center">
+                <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.15] text-[#0D2547]">
                   {data.bottomSectionContent.title.split("*").map((part, i) =>
                     i % 2 === 1 ? (
                       <span key={i} className="text-[#0768C7]">
@@ -653,14 +657,14 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
                   )}
                 </h2>
                 {data.bottomSectionContent.subtitle && (
-                  <div className="mt-6 text-lg text-slate-600 max-w-4xl leading-relaxed mx-auto space-y-4">
+                  <div className="mt-4 sm:mt-6 text-base sm:text-lg text-slate-600 max-w-4xl leading-relaxed mx-auto space-y-4">
                     {data.bottomSectionContent.subtitle
                       .split("\n\n")
                       .map((para, i) => (
                         <p
                           key={i}
                           className={
-                            i === 0 ? "text-[#0D2547] font-semibold text-xl" : ""
+                            i === 0 ? "text-[#0D2547] font-semibold text-lg sm:text-xl" : ""
                           }
                         >
                           {para}
@@ -672,15 +676,15 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
             )}
 
             {data.bottomSectionContent.steps && (
-              <div className="flex flex-col lg:flex-row gap-12 lg:gap-20 relative">
+              <div className="flex flex-col lg:flex-row gap-10 lg:gap-20 relative">
                 <div className="lg:w-1/3 hidden lg:block">
-                  <div className="sticky top-32">
+                  <div className="lg:sticky lg:top-28">
                     <div className="space-y-4 relative ml-4">
                       {data.bottomSectionContent.steps.map((step, idx) => (
                         <button
                           key={idx}
                           type="button"
-                          className="w-full flex items-center gap-4 cursor-pointer group py-2 relative text-left"
+                          className="w-full min-h-[44px] flex items-center gap-4 cursor-pointer group py-2 relative text-left"
                           onClick={() => {
                             const el = document.getElementById(`approach-step-${idx}`);
                             if (el) {
@@ -724,20 +728,20 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
                       id={`approach-step-${idx}`}
                       onViewportEnter={() => setActiveStep(idx)}
                       viewport={{ margin: "-20% 0px -30% 0px" }}
-                      className="flex flex-col pb-16"
+                      className="flex flex-col pb-10 md:pb-16"
                     >
-                      {idx > 0 && <hr className="w-full border-slate-200 mb-14" />}
+                      {idx > 0 && <hr className="w-full border-slate-200 mb-8 md:mb-14" />}
 
-                      <div className="flex flex-col xl:flex-row gap-8 items-start">
-                        <div className="flex-1 flex gap-6 items-start">
-                          <span className="text-4xl md:text-5xl font-extrabold text-[#0768C7]/25 leading-none shrink-0 select-none pt-1">
+                      <div className="flex flex-col xl:flex-row gap-6 md:gap-8 items-start">
+                        <div className="flex-1 flex gap-4 sm:gap-6 items-start">
+                          <span className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#0768C7]/25 leading-none shrink-0 select-none pt-1">
                             {step.number}
                           </span>
-                          <div className="flex flex-col gap-2">
-                            <h3 className="text-2xl font-bold text-[#0D2547] mb-2 leading-snug">
+                          <div className="flex flex-col gap-2 min-w-0">
+                            <h3 className="text-xl sm:text-2xl font-bold text-[#0D2547] mb-1 sm:mb-2 leading-snug">
                               {step.title}
                             </h3>
-                            <div className="text-base text-slate-600 leading-relaxed space-y-2">
+                            <div className="text-sm sm:text-base text-slate-600 leading-relaxed space-y-2">
                               {step.description.split("\n").map((line, i) => {
                                 const trimmed = line.trim();
                                 if (!trimmed) return null;
@@ -755,7 +759,7 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
                                   return (
                                     <p
                                       key={i}
-                                      className="font-semibold text-[#0768C7] text-lg"
+                                      className="font-semibold text-[#0768C7] text-base sm:text-lg"
                                     >
                                       {trimmed}
                                     </p>
@@ -768,7 +772,7 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
                         </div>
 
                         {step.image && (
-                          <div className="w-full sm:w-64 sm:h-64 shrink-0 rounded-2xl flex items-center justify-center relative overflow-hidden bg-[#F4F7FB] border border-slate-200">
+                          <div className="w-full h-52 sm:w-64 sm:h-64 shrink-0 rounded-2xl flex items-center justify-center relative overflow-hidden bg-[#F4F7FB] border border-slate-200">
                             <Image
                               src={step.image}
                               alt={step.title}
@@ -789,27 +793,27 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
 
       {/* FAQ SECTION */}
       {data.faq && data.faq.length > 0 && (
-        <section className="py-24 bg-[#F4F7FB] text-[#0D2547] border-t border-slate-200">
-          <div className="container mx-auto px-6 md:px-12 lg:px-24">
-            <div className="text-center max-w-2xl mx-auto mb-14">
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.15] text-[#0D2547] mb-4">
+        <section className="py-12 md:py-20 bg-[#F4F7FB] text-[#0D2547] border-t border-slate-200">
+          <div className="container mx-auto px-4 sm:px-6 md:px-12 lg:px-24">
+            <div className="text-left md:text-center max-w-2xl mx-auto mb-10 md:mb-14">
+              <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.15] text-[#0D2547] mb-3 sm:mb-4">
                 Frequently Asked Questions
               </h2>
-              <p className="text-slate-600 text-lg">
+              <p className="text-slate-600 text-base sm:text-lg">
                 Have questions about our services? Find answers to common questions below.
               </p>
             </div>
-            <div className="max-w-3xl mx-auto space-y-5">
+            <div className="max-w-3xl mx-auto space-y-4 sm:space-y-5">
               {data.faq.map((item, idx) => (
                 <div
                   key={idx}
-                  className="bg-white p-7 rounded-2xl shadow-xs border border-slate-200 hover:border-[#0768C7]/30 transition-colors"
+                  className="bg-white p-5 sm:p-7 rounded-2xl shadow-xs border border-slate-200 hover:border-[#0768C7]/30 transition-colors"
                 >
-                  <h3 className="text-lg font-bold text-[#0D2547] mb-2.5 flex items-start gap-3">
-                    <HelpCircle className="w-5 h-5 text-[#0768C7] shrink-0 mt-1" />
+                  <h3 className="text-base sm:text-lg font-bold text-[#0D2547] mb-2 flex items-start gap-3">
+                    <HelpCircle className="w-5 h-5 text-[#0768C7] shrink-0 mt-0.5 sm:mt-1" />
                     <span>{item.question}</span>
                   </h3>
-                  <p className="text-slate-600 ml-8 leading-relaxed text-base">
+                  <p className="text-slate-600 ml-0 sm:ml-8 leading-relaxed text-sm sm:text-base">
                     {item.answer}
                   </p>
                 </div>
@@ -820,40 +824,40 @@ export function ServicePageTemplate({ data }: { data: ServiceData }) {
       )}
 
       {/* CTA SECTION (White Light Theme) */}
-      <section className="py-20 bg-white border-t border-slate-200">
-        <div className="container mx-auto px-6 md:px-12 lg:px-24">
-          <div className="rounded-3xl bg-[#F4F7FB] border border-slate-200 p-10 md:p-16 text-center">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.15] text-[#0D2547]">
+      <section className="py-12 md:py-20 bg-white border-t border-slate-200">
+        <div className="container mx-auto px-4 sm:px-6 md:px-12 lg:px-24">
+          <div className="rounded-2xl sm:rounded-3xl bg-[#F4F7FB] border border-slate-200 p-6 sm:p-10 md:p-16 text-left sm:text-center">
+            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.15] text-[#0D2547]">
               {data.ctaTitle}
             </h2>
-            <p className="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto mt-5 mb-9 leading-relaxed">
+            <p className="text-base sm:text-lg md:text-xl text-slate-600 max-w-2xl mx-auto mt-4 sm:mt-5 mb-7 sm:mb-9 leading-relaxed">
               {data.ctaText}
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-stretch sm:items-center">
               <Button
                 size="lg"
-                className="rounded-full font-semibold px-8 bg-[#0768C7] hover:bg-[#0553A1] text-white"
+                className="w-full sm:w-auto min-h-[48px] h-auto py-3 px-6 sm:px-8 rounded-full font-semibold bg-[#0768C7] hover:bg-[#0553A1] text-white whitespace-normal text-center"
                 asChild
               >
-                <Link href="/contact" className="flex items-center gap-2">
-                  {data.ctaButton} <ArrowRight className="w-4 h-4" />
+                <Link href="/contact" className="inline-flex items-center justify-center gap-2">
+                  {data.ctaButton} <ArrowRight className="w-4 h-4 shrink-0" />
                 </Link>
               </Button>
               {data.ctaButton2 && (
                 <Button
                   size="lg"
                   variant="outline"
-                  className="rounded-full font-semibold px-8 border-slate-300 bg-white text-[#0D2547] hover:bg-slate-50"
+                  className="w-full sm:w-auto min-h-[48px] h-auto py-3 px-6 sm:px-8 rounded-full font-semibold border-slate-300 bg-white text-[#0D2547] hover:bg-slate-50 whitespace-normal text-center"
                   asChild
                 >
-                  <Link href="/book" className="flex items-center gap-2">
+                  <Link href="/book" className="inline-flex items-center justify-center gap-2">
                     {data.ctaButton2}
                   </Link>
                 </Button>
               )}
             </div>
             {data.ctaSupportingText && (
-              <p className="mt-7 text-[#0768C7] font-semibold text-base">
+              <p className="mt-6 sm:mt-7 text-[#0768C7] font-semibold text-sm sm:text-base">
                 {data.ctaSupportingText}
               </p>
             )}
