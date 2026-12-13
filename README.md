@@ -109,7 +109,7 @@ flowchart TD
 
     D1[("D1: src/data/servicesCatalog.ts (12 categories, 97 items)")]
     D2[("D2: src/data/services.ts")]
-    D3[("D3: public/ Brand & Media Assets (44 files, 21.35 MB)")]
+    D3[("D3: public/ Brand & Media Assets (44 files, 8.18 MiB)")]
 
     User -->|"Search, filter, or select category"| P1
     User -->|"Filter & open ServiceDetailDialog"| P2
@@ -196,7 +196,7 @@ src/ (60 files)
 │       └── web-design-and-development/page.tsx
 ├── components/
 │   ├── SmoothScroll.tsx                # Lenis smooth scrolling wrapper
-│   ├── about/                          # InteractiveServices, SupportModelCards (updated with 4.20 MB coding-screen PNGs)
+│   ├── about/                          # InteractiveServices, SupportModelCards (with sharp-optimized coding-screen WebP visuals)
 │   ├── book/                           # BookHero, ServiceSelection, ServiceRequestForm, SupportOptions, WhyBookWithUs, BookFAQ, BookCTA
 │   ├── contact/                        # FAQSection, WhyContactUs, WhatHappensNext
 │   ├── home/                           # HeroSlider (5-slide accessible autoplay carousel)

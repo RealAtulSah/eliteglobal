@@ -85,7 +85,7 @@ const testimonials = [
     name: "Sarah Chen",
     role: "CTO",
     company: "Nexus Corp",
-    avatar: "/images/avatars/sarah.jpg",
+    avatar: "/images/avatars/sarah.webp",
   },
   {
     quote:
@@ -93,7 +93,7 @@ const testimonials = [
     name: "James Okafor",
     role: "VP of Operations",
     company: "Pinnacle Systems",
-    avatar: "/images/avatars/james.jpg",
+    avatar: "/images/avatars/james.webp",
   },
   {
     quote:
@@ -101,7 +101,7 @@ const testimonials = [
     name: "Maria Rodriguez",
     role: "IT Director",
     company: "Skyline Digital",
-    avatar: "/images/avatars/maria.jpg",
+    avatar: "/images/avatars/maria.webp",
   },
   {
     quote:
@@ -109,7 +109,7 @@ const testimonials = [
     name: "David Kim",
     role: "Founder",
     company: "Prism Analytics",
-    avatar: "/images/avatars/david.jpg",
+    avatar: "/images/avatars/david.webp",
   },
 ];
 
@@ -761,7 +761,7 @@ export default function Home() {
           <FadeIn className="w-full max-w-4xl">
             <div className="relative w-full h-[220px] sm:h-[300px] md:h-[460px]">
               <Image
-                src="/images/why-choose-us-person.png"
+                src="/images/why-choose-us-person.webp"
                 alt="Why Choose Elite Global IT Services"
                 fill
                 className="object-contain object-bottom"
@@ -815,7 +815,7 @@ export default function Home() {
       {/* -- MULTI-CLOUD SECTION -- */}
       <section className="py-12 sm:py-16 md:py-24 relative overflow-hidden bg-white text-[#0D2547] z-10">
         <Image
-          src="/images/multi-cloud-bg.png"
+          src="/images/multi-cloud-bg.webp"
           alt="Cloud Background Texture"
           fill
           className="object-cover opacity-[0.06]"

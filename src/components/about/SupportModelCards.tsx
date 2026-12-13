@@ -45,7 +45,7 @@ export function SupportModelCards() {
           }`}
         >
           <Image
-            src="/images/remote-support-model.png"
+            src="/images/remote-support-model.webp"
             alt="Remote Support"
             fill
             sizes="(max-width: 768px) 100vw, 50vw"
@@ -191,7 +191,7 @@ export function SupportModelCards() {
           }`}
         >
           <Image
-            src="/images/onsite-support-model.png"
+            src="/images/onsite-support-model.webp"
             alt="On-Site Support"
             fill
             sizes="(max-width: 768px) 100vw, 50vw"

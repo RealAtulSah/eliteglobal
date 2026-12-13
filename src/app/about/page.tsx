@@ -95,7 +95,7 @@ export default function AboutPage() {
           <div className="w-full max-w-4xl">
             <div className="relative w-full h-[210px] sm:h-[280px] md:h-[460px]">
               <Image
-                src="/images/about-who-we-are.png"
+                src="/images/about-who-we-are.webp"
                 alt="Who We Are"
                 fill
                 className="object-contain object-bottom"

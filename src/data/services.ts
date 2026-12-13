@@ -88,7 +88,7 @@ export const servicesData: Record<string, ServiceData> = {
     },
     heroDescription: "From desktops and laptops to servers, printers, and network equipment, our hardware support services help businesses maintain reliable, high-performing IT infrastructure. We diagnose hardware issues, resolve failures, manage devices, and provide ongoing support to reduce downtime and keep your teams productive.",
     heroVideo: "/videos/Modern_IT_hardware_workspace_setup_20260918152724.mp4",
-    overviewImage: "/images/overview-hardware.png",
+    overviewImage: "/images/overview-hardware.webp",
     overviewText: [
       "Hardware problems can bring business operations to a standstill. A failed workstation, malfunctioning printer, damaged server, or network device can prevent employees from doing their jobs and create unnecessary operational costs.",
       "Our Hardware Support Services provide businesses with dependable technical assistance for their complete IT hardware environment. Whether you need help troubleshooting an existing device, replacing faulty components, setting up new equipment, or maintaining your infrastructure, our team helps keep your technology reliable and operational."
@@ -244,7 +244,7 @@ export const servicesData: Record<string, ServiceData> = {
     },
     heroVideo: "/videos/software_support_hero.mp4",
     heroDescription: "Keep your business applications, operating systems, and software environment running smoothly with reliable software support. From installation and configuration to troubleshooting and updates, we help your teams work without unnecessary technical interruptions.",
-    overviewImage: "/images/software_support_overview.png",
+    overviewImage: "/images/software_support_overview.webp",
     overviewText: [
       "Software issues can be just as disruptive as hardware failures. Application crashes, compatibility problems, configuration errors, outdated software, and operating system issues can reduce productivity and create security risks.",
       "Our Software Support Services help businesses maintain a stable and efficient software environment. We troubleshoot application issues, configure software, assist users, manage updates, and help ensure your business applications perform as expected."
@@ -404,7 +404,7 @@ export const servicesData: Record<string, ServiceData> = {
     },
     heroVideo: "/videos/network_management_hero.mp4",
     heroDescription: "Build a faster, more secure, and dependable business network with proactive network management. We monitor, maintain, troubleshoot, and optimize your network infrastructure to keep your employees, systems, and applications connected.",
-    overviewImage: "/images/network_management_overview.png",
+    overviewImage: "/images/network_management_overview.webp",
     overviewHeading: "Keep Your Network Connected, Reliable, and Ready for Business.",
     overviewSubtitle: "Reliable network management for the systems, people, and applications your business depends on.",
     overviewText: [
@@ -559,7 +559,7 @@ export const servicesData: Record<string, ServiceData> = {
     },
     heroVideo: "/videos/cloud_services_hero.mp4",
     heroDescription: "Move beyond traditional infrastructure with cloud solutions designed around your business needs. We help organizations adopt, manage, secure, and optimize cloud environments while improving scalability, accessibility, and operational efficiency.",
-    overviewImage: "/images/cloud_services_overview.png",
+    overviewImage: "/images/cloud_services_overview.webp",
     overviewHeading: "Your Technology Should Support Your Business, *Not Slow It Down.*",
     overviewSubtitle: "Flexible cloud solutions built for reliable, secure, and scalable business operations.",
     overviewText: [
@@ -708,7 +708,7 @@ export const servicesData: Record<string, ServiceData> = {
     },
     heroVideo: "/videos/digital_shield_protecting_it_inf.mp4",
     heroDescription: "Strengthen your organization's security with proactive cybersecurity solutions designed to protect systems, networks, applications, and business data from modern cyber threats.",
-    overviewImage: "/images/cybersecurity_overview.png",
+    overviewImage: "/images/cybersecurity_overview.webp",
     overviewHeading: "Your Security Should Stay *Ahead of the Threat*.",
     overviewSubtitle: "Practical cybersecurity solutions designed to protect your business, data, and digital operations.",
     overviewText: [
@@ -890,7 +890,7 @@ export const servicesData: Record<string, ServiceData> = {
       end: " Without the Complexity"
     },
     heroDescription: "Let our IT experts manage your technology environment while you focus on growing your business. Our Managed IT Services provide proactive monitoring, maintenance, support, security, and strategic IT management under one comprehensive solution.",
-    overviewImage: "/images/managed_it_overview.png",
+    overviewImage: "/images/managed_it_overview.webp",
     overviewText: [
       "Managing IT internally can become expensive and complicated as your business grows. Hiring multiple specialists, maintaining infrastructure, responding to issues, and keeping systems secure can take valuable time away from your core business.",
       "Our Managed IT Services provide businesses with an experienced IT team that works as an extension of their organization. Instead of waiting for problems to occur, we take a proactive approach to maintaining your IT environment."
@@ -1036,7 +1036,7 @@ export const servicesData: Record<string, ServiceData> = {
     },
     heroVideo: "/videos/remote_support_hero.mp4",
     heroDescription: "Resolve technical issues quickly without waiting for an on-site visit. Our remote IT support services provide fast troubleshooting and assistance for employees, devices, applications, and systems from virtually anywhere.",
-    overviewImage: "/images/remote_support_overview.png",
+    overviewImage: "/images/remote_support_overview.webp",
     overviewHeading: "IT Support That Works *Wherever Your Team Does*.",
     overviewSubtitle: "Fast, reliable technical assistance without waiting for an on-site visit.",
     overviewText: [
@@ -1183,7 +1183,7 @@ export const servicesData: Record<string, ServiceData> = {
     },
     heroVideo: "/videos/onsite_support_hero.mp4",
     heroDescription: "When an issue requires hands-on assistance, our on-site IT support team provides practical technical expertise directly at your workplace. From hardware problems to network infrastructure, we help resolve complex issues where remote support isn't enough.",
-    overviewImage: "/images/service_overview_custom.png",
+    overviewImage: "/images/service_overview_custom.webp",
     overviewText: [
       "Not every IT problem can be solved remotely. Hardware failures, network infrastructure issues, server problems, device deployments, and complex technical environments often require an engineer to be physically present.",
       "Our On-site IT Support Services provide businesses with hands-on technical assistance at their location."

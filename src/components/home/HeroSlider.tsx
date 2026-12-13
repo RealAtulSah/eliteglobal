@@ -36,7 +36,7 @@ const HERO_SLIDES: HeroSlide[] = [
     headline: "Complete Managed IT Support: From Setup to Scale",
     subtitle:
       "Expert proactive monitoring, desktop support, server management, and user helpdesk keeping your daily operations seamless.",
-    image: "/images/managed-it.png",
+    image: "/images/managed-it.webp",
     imageAlt:
       "Managed IT support engineers monitoring workstations, servers, and helpdesk operations",
   },
@@ -48,7 +48,7 @@ const HERO_SLIDES: HeroSlide[] = [
     headline: "Advanced Networking & Structured Cabling",
     subtitle:
       "Robust Wi-Fi deployments, high-performance switches, routers, firewalls, and certified cabling for zero-downtime connectivity.",
-    image: "/images/network-management.png",
+    image: "/images/network-management.webp",
     imageAlt:
       "Enterprise network switches, structured cabling, routers, and wireless access points",
   },
@@ -60,7 +60,7 @@ const HERO_SLIDES: HeroSlide[] = [
     headline: "Hybrid Cloud & Server Infrastructure",
     subtitle:
       "Seamless Microsoft 365, Google Workspace, AWS/Azure integration, file servers, Active Directory, and automated backups.",
-    image: "/images/cloud-services.png",
+    image: "/images/cloud-services.webp",
     imageAlt:
       "Hybrid cloud infrastructure with enterprise servers, storage, and automated backups",
   },
@@ -72,7 +72,7 @@ const HERO_SLIDES: HeroSlide[] = [
     headline: "Enterprise Cybersecurity & Endpoint Protection",
     subtitle:
       "Multi-layered defense, continuous malware protection, firewalls, threat monitoring, and proactive vulnerability assessments.",
-    image: "/images/cybersecurity.png",
+    image: "/images/cybersecurity.webp",
     imageAlt:
       "Multi-layered cybersecurity defense shield, firewall protection, and threat monitoring",
   },

@@ -22,7 +22,7 @@
 
 ## 2. Current Project State
 
-- **Current Status**: Complete White Light Theme redesign, brand logo (enlarged `h-16 sm:h-20` in Footer) and multi-size favicons, 5-slide auto-rotating `HeroSlider`, `98.79% SLA` site-wide metric, `SHOW_TESTIMONIALS = false` toggle, 12-category / 97-item nested catalog, `/services` directory, `/services/[slug]` pages, Web & App Services elevation, native `<dialog>` service inspector (`ServiceDetailDialog`), updated `"Talk to Expert"` + 6 IST slot + no-back-date booking flow, sharp-optimized coding-screen PNGs (`4.20 MB`), mobile-first responsive optimization, and Hostinger Webpack build readiness are implemented and verified (`eliteglobal-hostinger-deploy.zip` scheduled for regeneration after doc sync).
+- **Current Status**: Complete White Light Theme redesign, brand logo (enlarged `h-16 sm:h-20` in Footer) and multi-size favicons, 5-slide auto-rotating `HeroSlider`, `98.79% SLA` site-wide metric, `SHOW_TESTIMONIALS = false` toggle, 12-category / 97-item nested catalog, `/services` directory, `/services/[slug]` pages, Web & App Services elevation, native `<dialog>` service inspector (`ServiceDetailDialog`), updated `"Talk to Expert"` + 6 IST slot + no-back-date booking flow, sharp/ffmpeg-compressed `public/` media assets (`8.18 MiB` / `8,579,008` bytes across `44` files), mobile-first responsive optimization, and Hostinger Webpack build readiness are implemented and verified (`eliteglobal-hostinger-deploy.zip` regenerated).
 - **Completed Features**:
   - Unified 12-category catalog (`src/data/servicesCatalog.ts`) covering all 12 Sheet 2 categories and 97 nested sub-services from `Services of Elite.xlsx`.
   - Filterable `/services` directory (`src/app/services/page.tsx`, `src/components/services/ServicesDirectoryClient.tsx`) with `16px` mobile-safe search input, wrapped category filter tabs (collapsible on mobile), Coming Soon tags, and equal-height service cards opening `ServiceDetailDialog`.
@@ -33,7 +33,7 @@
   - Mobile-first optimization: restored `16px` root font-size on mobile, `overflow-x: clip`, `44px-48px` touch targets, `sm:hidden` mobile comparison cards on Homepage and Pricing, tap-interactive `SupportModelCards`, `lg:sticky` desktop-only sidebars, and `text-base sm:text-sm` form controls.
   - Guided Booking flow (`src/components/book/*`): `"Talk to Expert"` option (replacing `"Not Sure"`) across `ServiceSelection.tsx`, `ServiceRequestForm.tsx`, and `BookFAQ.tsx`, 6 non-overlapping 4-hour IST `<select>` slots with helper copy, and hydration-safe local `minDateStr` + React Hook Form validation rejecting past dates.
   - Redesigned flat white `Header.tsx` with two-column Nested Services menu (desktop) and expandable nested accordions (mobile), plus redesigned 4-column `Footer.tsx` featuring an enlarged `h-16 sm:h-20` brand lockup.
-  - Hostinger Node.js production readiness (`next build --webpack`, `poweredByHeader: false`, `compress: true`, `engines.node >= 20.0.0`, `GET /api/health`, `SITE_URL` env config, `.env.example`, and sharp-optimized `public/images/` coding-screen PNGs).
+  - Hostinger Node.js production readiness (`next build --webpack`, `poweredByHeader: false`, `compress: true`, `engines.node >= 20.0.0`, `GET /api/health`, `SITE_URL` env config, `.env.example`, sharp-optimized `.webp`/`.png` assets in `public/images/` & `public/posters/` at `4,928,679` bytes, and `ffmpeg`-compressed `.mp4` loops in `public/videos/` at `3,650,329` bytes).
 - **In Progress**:
   - Local working tree changes (dialog cards, Hostinger webpack config, asset cleanup, mobile-first updates, and documentation sync) are ready to be committed and pushed to `origin` when requested.
 - **Current Known Issues**:
@@ -47,7 +47,7 @@
   - Footer must preserve `Developed by Atul Sah` linking to `https://atulsah.in/`.
   - Keep placeholder contact and pricing values (`sales@hyphenet.net`, `support@yourcompany.com`, `+91 XXXXX XXXXX`, `₹X / month`) until real values are explicitly provided.
   - Keep `"build": "next build --webpack"` in `package.json` to avoid Turbopack child-process spawn panics on Hostinger build containers.
-- **Current Architecture Summary**: Static-first Next.js 16 App Router platform (`60` files under `src/`, `44` media/brand assets totaling `21.35 MB` under `public/`) driven by typed catalog data (`src/data/servicesCatalog.ts` and `src/data/services.ts`), `HeroSlider`, shared layout primitives, `ServicePageTemplate`, `ServiceDetailDialog`, and `/api/health`.
+- **Current Architecture Summary**: Static-first Next.js 16 App Router platform (`60` files under `src/`, `44` media/brand assets totaling `8.18 MiB` / `8,579,008` bytes under `public/`) driven by typed catalog data (`src/data/servicesCatalog.ts` and `src/data/services.ts`), `HeroSlider`, shared layout primitives, `ServicePageTemplate`, `ServiceDetailDialog`, and `/api/health`.
 - **Current Recommended Next Step**: Commit and push the latest local improvements to `origin/main`, upload `eliteglobal-hostinger-deploy.zip` to Hostinger, and wire `/contact` and `/book` forms to a live email/CRM API with real business contact/pricing values when provided.
 
 ---
@@ -98,13 +98,13 @@
 - **Description**: Replaced legacy dark/orange visual tokens with `#FFFFFF`, `#F4F7FB`, `#E8F2FC`, `#0D2547`, and `#0768C7`/`#0553A1`, aligned with the cropped brand logo and favicons; removed custom cursor and AI-slop patterns; optimized typography, touch targets, comparison cards, modals, and forms for `360px+` mobile phones.
 
 ### Feature: Hostinger Production Build & Deployment Packaging
-- **Status**: Implemented | Verified (build & HTTP checks); `.zip` archive queued for refresh
-- **Description**: Switched `npm run build` to `next build --webpack` to prevent Hostinger Turbopack IPC spawn panics, added `SITE_URL` config + `/api/health`, purged unused `public/` and `src/` files, replaced 6 support images with sharp-optimized coding-screen PNGs (`4.20 MB` total, removing temporary `png images/`), and packages clean `eliteglobal-hostinger-deploy.zip` excluding `node_modules/`, `.next/`, `.git/`, `png images/`, `*.xlsx`, and `*.zip`.
+- **Status**: Implemented | Verified (build, HTTP checks, and regenerated `eliteglobal-hostinger-deploy.zip`)
+- **Description**: Switched `npm run build` to `next build --webpack` to prevent Hostinger Turbopack IPC spawn panics, added `SITE_URL` config + `/api/health`, purged unused `public/` and `src/` files, compressed `public/` to `44` files (`8,579,008` bytes / `8.18 MiB`: `3,650,329` bytes in `public/videos/` + `4,928,679` bytes in `public/images/` & `public/posters/`), removed temporary `png images/`, and packages clean `eliteglobal-hostinger-deploy.zip` excluding `node_modules/`, `.next/`, `.git/`, `png images/`, `*.xlsx`, and `*.zip`.
 
 ### Feature: Client Revision Batch (Hero Slider, 98.79% SLA, Testimonials Toggle, Footer Logo, Booking Controls & Media)
 - **Status**: Implemented | Verified
-- **Description**: Replaced the static homepage hero with 5-slide `HeroSlider.tsx` and fixed CTA/Stats bars, updated all site-wide SLA guarantees to `98.79% SLA`, hid Testimonials via `SHOW_TESTIMONIALS = false`, enlarged Footer brand logo to `h-16 sm:h-20`, updated Booking to `"Talk to Expert"` + 6 IST 4-hour `<select>` slots + local no-back-date validation, and refreshed the 6 support PNGs.
-- **Related Files**: `src/components/home/HeroSlider.tsx`, `src/app/page.tsx`, `src/components/layout/Footer.tsx`, `src/components/book/ServiceSelection.tsx`, `src/components/book/ServiceRequestForm.tsx`, `src/components/book/BookFAQ.tsx`, `public/images/*.png`
+- **Description**: Replaced the static homepage hero with 5-slide `HeroSlider.tsx` and fixed CTA/Stats bars, updated all site-wide SLA guarantees to `98.79% SLA`, hid Testimonials via `SHOW_TESTIMONIALS = false`, enlarged Footer brand logo to `h-16 sm:h-20`, updated Booking to `"Talk to Expert"` + 6 IST 4-hour `<select>` slots + local no-back-date validation, and refreshed the 6 coding-screen support assets (now compressed `.webp`).
+- **Related Files**: `src/components/home/HeroSlider.tsx`, `src/app/page.tsx`, `src/components/layout/Footer.tsx`, `src/components/book/ServiceSelection.tsx`, `src/components/book/ServiceRequestForm.tsx`, `src/components/book/BookFAQ.tsx`, `public/images/*.webp`, `public/images/elite-global-brand-logo.png`, `public/posters/*.webp`, `public/videos/*.mp4`
 
 ---
 
@@ -147,7 +147,7 @@
   - **Status**: Active
 
 - **2026-12-13 - Client Revisions 1-9 (Hero Slider, 98.79% SLA, Testimonials Gate, Footer Logo & Booking Guardrails)**
-  - **Decision**: Add `HeroSlider.tsx` above fixed CTA/Stats bars, standardize all SLA percentages to `98.79%`, gate Testimonials with `SHOW_TESTIMONIALS = false` without deleting underlying code, enlarge Footer logo to `h-16 sm:h-20`, rename `"Not Sure"` to `"Talk to Expert"` in `/book`, enforce 6 fixed 4-hour IST `<select>` slots + local calendar `minDateStr` no-back-date validation in `ServiceRequestForm.tsx`, and replace 6 support PNGs with sharp-optimized coding-screen assets (`4.20 MB`).
+  - **Decision**: Add `HeroSlider.tsx` above fixed CTA/Stats bars, standardize all SLA percentages to `98.79%`, gate Testimonials with `SHOW_TESTIMONIALS = false` without deleting underlying code, enlarge Footer logo to `h-16 sm:h-20`, rename `"Not Sure"` to `"Talk to Expert"` in `/book`, enforce 6 fixed 4-hour IST `<select>` slots + local calendar `minDateStr` no-back-date validation in `ServiceRequestForm.tsx`, and replace 6 support images with sharp-optimized coding-screen visuals (subsequently converted to `.webp` during the media compression pass).
   - **Reason**: Client review alignment on brand presence, realistic `98.79% SLA` figure, authentic pre-review layout, consistent IST scheduling slots, and updated coding-screen visuals without bloating payload.
   - **Status**: Active
 
@@ -181,7 +181,7 @@
 | `src/app/pricing/page.tsx` & `src/components/pricing/*` | White Light Theme Pricing page with mobile comparison cards |
 | `src/app/contact/page.tsx` & `src/components/contact/*` | White Light Theme Contact form (`16px` mobile inputs) and FAQ updated with 12 categories |
 | `src/app/book/page.tsx` & `src/components/book/*` | White Light Theme Booking flow with `"Talk to Expert"`, 6 IST `<select>` slots, and local no-back-date validation |
-| `public/images/elite-global-brand-logo.png` | Cropped full brand lockup logo (paired with 43 additional active media assets in `public/`, `21.35 MB` total) |
+| `public/images/elite-global-brand-logo.png` | Cropped full brand lockup logo (paired with 43 additional active WebP/MP4 media assets in `public/`, `8.18 MiB` / `8,579,008` bytes total) |
 | `src/app/icon.png`, `apple-icon.png`, `favicon.ico` | Cropped square emblem favicons |
 | `next.config.ts`, `package.json`, `.env.example`, `.gitignore` | Hostinger Node `20+` engine, `next build --webpack`, security/cache headers, `*.xlsx`/`*.zip` ignores |
 | `eliteglobal-hostinger-deploy.zip` | Clean production zip package for Hostinger upload (git-ignored, excludes `node_modules/`, `.next/`, `.git/`, `png images/`, `*.xlsx`, `*.zip`) |
@@ -272,6 +272,17 @@
   - `npm.cmd run build` (`next build --webpack`): Passed (`BUILD_EXIT=0`).
   - Live `next start -p 3094` HTTP verification: Passed (`HTTP 200` on `/`, `/book`, `/services`, `/pricing`, `/about`, and `/api/health` with verified updated copy and zero `99.9%` matches across `src/`).
   - Guardrails scan across `src/` and docs: `0` em dashes (`\u2014`) and `0` UI emojis.
+
+### 2026-12-13 - Public Media Compression Batch (WebP Images, Palette Brand PNG & H.264 Video Optimization)
+- **User Request**: Compress all `public/images/`, `public/posters/`, and `public/videos/` assets tightly with zero noticeable visual quality loss, update `.png`/`.jpg` references to `.webp` across `src/`, refresh docs, and rebuild `eliteglobal-hostinger-deploy.zip`.
+- **Work Completed**:
+  - Compressed `public/videos/` (`9` `.mp4` files) from `10,400,767` bytes down to `3,650,329` bytes (`-64.9%`) via `ffmpeg` (`libx264` `-crf 26` `-preset veryslow` capped at `1280px` on 1080p clips, and lossless `-c:v copy -an` audio stripping on 720p hero loops).
+  - Compressed `public/images/` (`34` files: `11,895,929` -> `4,847,273` bytes, `-59.25%`) and `public/posters/` (`1` file: `86,670` -> `81,406` bytes, `-6.07%`) via `sharp`: kept `public/images/elite-global-brand-logo.png` as palette PNG (`144,814` -> `46,749` bytes), converted all `21` other `.png` files (`<=1400px`, `quality: 88` with `smartSubsample: false` for the 6 coding-screen assets, `quality: 84` for photographic assets) and `4` `.jpg` avatars (`<=400px`, `quality: 84`) to `.webp` while deleting replaced originals, and re-encoded the `9` existing `.webp` files where strictly smaller.
+  - Updated all corresponding `/images/...png` and `/images/avatars/...jpg` paths to `.webp` across `src/app/page.tsx`, `src/app/about/page.tsx`, `src/components/about/InteractiveServices.tsx`, `src/components/about/SupportModelCards.tsx`, `src/components/home/HeroSlider.tsx`, and `src/data/services.ts` (keeping `elite-global-brand-logo.png` untouched).
+  - Reduced total `public/` footprint (`44` files) to `8,579,008` bytes (`8.18 MiB`), updated `eliteglobal-editing.md` and `README.md`, and regenerated `eliteglobal-hostinger-deploy.zip`.
+- **Verification Status**:
+  - `sharp().metadata()` + `sharp().stats()` verified on all `35` image/poster files; all `42` `/images/` and `/posters/` references across `src/` resolved on disk (`0` broken refs).
+  - `npx.cmd tsc --noEmit`: Passed (`TSC_EXIT=0`).
 
 ---
 
