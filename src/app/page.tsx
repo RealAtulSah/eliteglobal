@@ -6,7 +6,6 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
-  Server,
   Shield,
   Cloud,
   Cpu,
@@ -32,8 +31,11 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { CTASection } from "@/components/layout/CTASection";
+import { HeroSlider } from "@/components/home/HeroSlider";
 import { servicesCatalog } from "@/data/servicesCatalog";
 import { cn } from "@/lib/utils";
+
+const SHOW_TESTIMONIALS = false; // Client request: hidden until real verified client reviews are supplied
 
 /* --------- DATA --------- */
 
@@ -55,25 +57,7 @@ const CATEGORY_ICON_MAP: Record<string, LucideIcon> = {
 const heroHighlights = [
   { label: "Service Categories", value: "12 Core Pillars" },
   { label: "Response SLA", value: "Under 15 Mins" },
-  { label: "Uptime Guarantee", value: "99.9% SLA" },
-];
-
-const heroServicePreview = [
-  {
-    icon: HeadphonesIcon,
-    title: "Managed IT & Helpdesk",
-    detail: "24x7 Remote + On-Site Support",
-  },
-  {
-    icon: Server,
-    title: "Networks, Servers & Cloud",
-    detail: "Azure, AWS, M365 & Storage",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Security & Infrastructure",
-    detail: "Firewalls, MFA, Backups & Projects",
-  },
+  { label: "Uptime Guarantee", value: "98.79% SLA" },
 ];
 
 const comparisonRows = [
@@ -89,7 +73,7 @@ const certifications = [
   { name: "ISO 27001 Aligned", detail: "Information Security Management" },
   { name: "SOC 2 Type II Ready", detail: "Audited Operational Controls" },
   { name: "GDPR Compliant", detail: "Data Privacy & Governance" },
-  { name: "99.9% Uptime SLA", detail: "Guaranteed Availability" },
+  { name: "98.79% Uptime SLA", detail: "Guaranteed Availability" },
   { name: "PCI DSS Controls", detail: "Payment & Endpoint Security" },
   { name: "Microsoft & Cloud Certified", detail: "M365, Azure & AWS Engineers" },
 ];
@@ -712,98 +696,44 @@ export default function Home() {
   return (
     <>
       {/* -- HERO (White Light Theme) -- */}
-      <section className="bg-gradient-to-b from-[#FFFFFF] to-[#F4F7FB] pt-24 pb-12 sm:pt-28 sm:pb-16 lg:pt-36 lg:pb-24 border-b border-slate-200">
+      <section className="bg-gradient-to-b from-[#FFFFFF] to-[#F4F7FB] pt-24 pb-12 sm:pt-28 sm:pb-16 lg:pt-32 lg:pb-20 border-b border-slate-200">
         <div className="container mx-auto px-4 sm:px-6 md:px-12 lg:px-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            {/* Hero Copy */}
-            <div className="lg:col-span-7 text-left sm:text-left">
-              <p className="text-xs font-bold uppercase tracking-widest text-[#0768C7] mb-3 sm:mb-4">
-                24x7 Enterprise IT Support &amp; Managed Services
-              </p>
+          <HeroSlider />
 
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#0D2547] mb-5 sm:mb-6 leading-[1.12] sm:leading-[1.08]">
-                Complete IT Support:{" "}
-                <br className="hidden xl:block" />
-                <span className="text-[#0768C7]">Hardware to Cloud</span>,
-                <br />
-                On-site to Remote.
-              </h1>
-
-              <p className="text-base sm:text-lg text-slate-600 mb-7 sm:mb-9 max-w-xl lg:mx-0 leading-relaxed text-left">
-                End-to-end IT support, cybersecurity, infrastructure projects, and cloud management. We keep your technology reliable 24x7 so your teams stay productive.
-              </p>
-
-              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-start mb-8 sm:mb-10">
-                <Button
-                  size="lg"
-                  asChild
-                  className="w-full sm:w-auto min-h-[48px] text-base px-6 sm:px-8 py-3 bg-[#0768C7] hover:bg-[#0553A1] text-white border-0 shadow-xs"
-                >
-                  <Link href="/book">
-                    Talk to an Expert <ArrowRight className="ml-2 w-5 h-5" />
-                  </Link>
-                </Button>
-                <Button
-                  size="lg"
-                  variant="outline"
-                  asChild
-                  className="w-full sm:w-auto min-h-[48px] text-base px-6 sm:px-8 py-3 bg-white border-slate-300 text-[#0D2547] hover:bg-[#F4F7FB] hover:border-[#0768C7] hover:text-[#0768C7]"
-                >
-                  <Link href="/services">Explore Solutions</Link>
-                </Button>
-              </div>
-
-              {/* Metrics Row */}
-              <div className="grid grid-cols-3 gap-2.5 sm:gap-5 max-w-lg lg:mx-0 pt-5 sm:pt-6 border-t border-slate-200">
-                {heroHighlights.map((item) => (
-                  <div key={item.label}>
-                    <div className="text-sm sm:text-lg font-extrabold text-[#0D2547]">
-                      {item.value}
-                    </div>
-                    <div className="text-[11px] sm:text-xs font-medium text-slate-500">
-                      {item.label}
-                    </div>
-                  </div>
-                ))}
-              </div>
+          {/* Fixed Primary CTA Bar & Stats Bar directly beneath the slider */}
+          <div className="mt-6 sm:mt-8 pt-6 sm:pt-7 border-t border-slate-200 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-start">
+              <Button
+                size="lg"
+                asChild
+                className="w-full sm:w-auto min-h-[48px] text-base px-6 sm:px-8 py-3 bg-[#0768C7] hover:bg-[#0553A1] text-white border-0 shadow-xs"
+              >
+                <Link href="/book">
+                  Talk to an Expert <ArrowRight className="ml-2 w-5 h-5" />
+                </Link>
+              </Button>
+              <Button
+                size="lg"
+                variant="outline"
+                asChild
+                className="w-full sm:w-auto min-h-[48px] text-base px-6 sm:px-8 py-3 bg-white border-slate-300 text-[#0D2547] hover:bg-[#F4F7FB] hover:border-[#0768C7] hover:text-[#0768C7]"
+              >
+                <Link href="/services">Explore Solutions</Link>
+              </Button>
             </div>
 
-            {/* Hero Right Visual Frame */}
-            <div className="lg:col-span-5">
-              <div className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs">
-                <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-[#F4F7FB] border border-slate-200 mb-4">
-                  <Image
-                    src="/images/services/managed_it_services.webp"
-                    alt="Elite Global Managed IT Support Team"
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 42vw"
-                    className="object-cover"
-                  />
+            {/* Metrics Row */}
+            <div className="grid grid-cols-3 gap-3 sm:gap-8 lg:gap-10">
+              {heroHighlights.map((item) => (
+                <div key={item.label}>
+                  <div className="text-sm sm:text-lg font-extrabold text-[#0D2547]">
+                    {item.value}
+                  </div>
+                  <div className="text-[11px] sm:text-xs font-medium text-slate-500">
+                    {item.label}
+                  </div>
                 </div>
-
-                <div className="space-y-2.5">
-                  {heroServicePreview.map((card) => {
-                    const CardIcon = card.icon;
-                    return (
-                      <div
-                        key={card.title}
-                        className="flex items-center gap-3.5 p-3 rounded-xl bg-[#F4F7FB] border border-slate-200"
-                      >
-                        <div className="w-9 h-9 rounded-lg bg-white border border-slate-200 text-[#0768C7] flex items-center justify-center shrink-0">
-                          <CardIcon className="w-4 h-4" />
-                        </div>
-                        <div className="min-w-0">
-                          <div className="text-sm font-bold text-[#0D2547]">
-                            {card.title}
-                          </div>
-                          <div className="text-xs text-slate-600">{card.detail}</div>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
+              ))}
             </div>
           </div>
         </div>
@@ -905,7 +835,7 @@ export default function Home() {
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 text-left sm:mx-auto max-w-3xl mb-8 sm:mb-12">
               {[
                 "Microsoft 365, Google Workspace, Azure & AWS certified engineers",
-                "99.9% uptime SLA across cloud and hybrid environments",
+                "98.79% uptime SLA across cloud and hybrid environments",
                 "24x7 cloud monitoring, backup, and automated scaling",
                 "License management and cost optimization up to 35% savings",
               ].map((item) => (
@@ -961,25 +891,32 @@ export default function Home() {
       </section>
 
       {/* -- TESTIMONIALS -- */}
-      <section className="py-12 sm:py-16 md:py-24 bg-[#F4F7FB] border-y border-slate-200">
-        <div className="container mx-auto px-4">
-          <FadeIn className="text-left sm:text-center max-w-3xl sm:mx-auto mb-8 sm:mb-12">
-            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#0D2547] mb-3">
-              What <span className="text-[#0768C7]">Our Clients</span> Say
-            </h2>
-            <p className="text-base sm:text-lg text-slate-600">
-              Feedback from operations leaders and IT teams across industries.
-            </p>
-          </FadeIn>
+      {SHOW_TESTIMONIALS && (
+        <section className="py-12 sm:py-16 md:py-24 bg-[#F4F7FB] border-y border-slate-200">
+          <div className="container mx-auto px-4">
+            <FadeIn className="text-left sm:text-center max-w-3xl sm:mx-auto mb-8 sm:mb-12">
+              <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#0D2547] mb-3">
+                What <span className="text-[#0768C7]">Our Clients</span> Say
+              </h2>
+              <p className="text-base sm:text-lg text-slate-600">
+                Feedback from operations leaders and IT teams across industries.
+              </p>
+            </FadeIn>
 
-          <FadeIn>
-            <TestimonialSlider />
-          </FadeIn>
-        </div>
-      </section>
+            <FadeIn>
+              <TestimonialSlider />
+            </FadeIn>
+          </div>
+        </section>
+      )}
 
       {/* -- WHO WE SERVE -- */}
-      <section className="py-12 sm:py-16 md:py-24 bg-white text-[#0D2547]">
+      <section
+        className={cn(
+          "py-12 sm:py-16 md:py-24 bg-white text-[#0D2547]",
+          !SHOW_TESTIMONIALS && "border-t border-slate-200"
+        )}
+      >
         <div className="container mx-auto px-4 sm:px-6 md:px-12 lg:px-16 max-w-7xl">
           <div className="text-left sm:text-center max-w-4xl sm:mx-auto mb-8 sm:mb-14">
             <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#0D2547]">

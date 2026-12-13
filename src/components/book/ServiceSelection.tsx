@@ -15,7 +15,7 @@ import {
   Briefcase,
   Layers,
   ArrowRight,
-  HelpCircle,
+  MessageSquare,
 } from "lucide-react";
 import { servicesCatalog } from "@/data/servicesCatalog";
 import { Button } from "@/components/ui/Button";
@@ -59,7 +59,7 @@ export function ServiceSelection() {
             Tell Us What You Need
           </h2>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-            Click any category or nested service below to pre-fill your request, or select &quot;Not Sure&quot; if you want our team to recommend the right fit.
+            Click any category or nested service below to pre-fill your request, or select &quot;Talk to Expert&quot; if you want our team to recommend the right fit.
           </p>
         </div>
 
@@ -130,15 +130,15 @@ export function ServiceSelection() {
           })}
         </div>
 
-        {/* Not Sure Option Card */}
+        {/* Talk to Expert Option Card */}
         <div className="mt-8 bg-[#E8F2FC] rounded-2xl p-5 sm:p-8 border border-[#0768C7]/25 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-5 sm:gap-6">
           <div className="flex items-start sm:items-center gap-4">
             <div className="w-12 h-12 rounded-2xl bg-white border border-[#0768C7]/20 text-[#0768C7] flex items-center justify-center shrink-0">
-              <HelpCircle className="w-6 h-6" />
+              <MessageSquare className="w-6 h-6" aria-hidden="true" />
             </div>
             <div>
               <h3 className="text-lg sm:text-xl font-bold text-[#0D2547] mb-1">
-                Not Sure Which Service Fits Best?
+                Talk to Expert
               </h3>
               <p className="text-slate-600 text-sm sm:text-base">
                 Tell us about your requirement and our team will identify the appropriate IT services for your business.
@@ -147,10 +147,11 @@ export function ServiceSelection() {
           </div>
           <Button
             type="button"
-            onClick={() => selectAndScroll("not-sure")}
+            aria-label="Talk to Expert - pre-fill service request form"
+            onClick={() => selectAndScroll("talk-to-expert")}
             className="w-full md:w-auto min-h-[48px] shrink-0 rounded-full font-bold px-7 py-3.5 bg-[#0768C7] hover:bg-[#0553A1] text-white cursor-pointer"
           >
-            Select &quot;Not Sure&quot; <ArrowRight className="ml-2 w-4 h-4" />
+            Talk to Expert <ArrowRight className="ml-2 w-4 h-4" aria-hidden="true" />
           </Button>
         </div>
       </div>

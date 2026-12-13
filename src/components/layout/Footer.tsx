@@ -122,14 +122,14 @@ export function Footer() {
             <Link
               href="/"
               aria-label="Elite Global Homepage"
-              className="inline-block mb-4"
+              className="inline-flex items-center mb-4 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0768C7]"
             >
               <Image
                 src="/images/elite-global-brand-logo.png"
                 alt="Elite Global IT Support"
                 width={500}
                 height={409}
-                className="h-12 md:h-14 w-auto object-contain hover:opacity-90 transition-opacity"
+                className="h-16 sm:h-20 w-auto object-contain hover:opacity-90 transition-opacity"
               />
             </Link>
             <p className="text-sm text-slate-600 leading-relaxed max-w-sm mb-6">

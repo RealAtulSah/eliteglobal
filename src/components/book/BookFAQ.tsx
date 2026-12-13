@@ -7,7 +7,7 @@ import { ChevronDown } from "lucide-react";
 const faqs = [
   {
     question: "Can I book a service without knowing exactly what I need?",
-    answer: "Yes. Select \"Not Sure\" in the service category dropdown and describe your requirement. Our team can discuss the appropriate service options with you."
+    answer: "Yes. Select \"Talk to Expert\" in the service category dropdown and describe your requirement. Our team can discuss the appropriate service options with you."
   },
   {
     question: "Can I request remote support?",
